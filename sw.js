@@ -1,5 +1,5 @@
 // Service Worker - 离线缓存
-const CACHE = 'calendar-v55';
+const CACHE = 'calendar-v56';
 const ASSETS = ['./', './index.html', './mobile.html', './manifest.json', './icon-192.png', './icon-512.png', './crest.png', './supabase-js.min.js'];
 
 self.addEventListener('install', (e) => {

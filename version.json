@@ -1,7 +1,7 @@
 {
-  "version": "2.11.7",
-  "versionCode": 55,
+  "version": "2.12.0",
+  "versionCode": 56,
   "downloadUrl": "https://deliciouskfc.github.io/calendar-reminder/app-release-signed.apk",
-  "updateLog": "iPad/iPhone 打开 PDF 等文件改为带实时进度下载（显示百分比和 MB），下载完成后本地预览，不再白屏干等",
+  "updateLog": "新增「保持登录」：登录时勾选后，以后打开应用免输密码直接进入课表；退出登录会取消",
   "forceUpdate": false
 }
