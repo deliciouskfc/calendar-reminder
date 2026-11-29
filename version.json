@@ -1,7 +1,7 @@
 {
-  "version": "2.12.0",
-  "versionCode": 56,
+  "version": "2.13.0",
+  "versionCode": 57,
   "downloadUrl": "https://deliciouskfc.github.io/calendar-reminder/app-release-signed.apk",
-  "updateLog": "新增「保持登录」：登录时勾选后，以后打开应用免输密码直接进入课表；退出登录会取消",
+  "updateLog": "日程支持备注、全天和截止；桌面与手机共用一套脚本；界面改为更疏朗的排版。旧课表不用迁移。",
   "forceUpdate": false
 }

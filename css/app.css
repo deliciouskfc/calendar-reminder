@@ -1,0 +1,1059 @@
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    color: #2c3e50;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(50, 60, 120, 0.1);
+    overflow: hidden;
+  }
+
+  /* ===== Header ===== */
+  header {
+    background: linear-gradient(135deg, #5a6fd6 0%, #6a4f9e 100%);
+    color: #fff;
+    padding: 16px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  header h1 { font-size: 19px; font-weight: 700; }
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .btn {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: rgba(255,255,255,0.3); }
+  /* 检查更新按钮（渐变高亮款） */
+  .btn.btn-update {
+    background: linear-gradient(135deg, #5a6fd6, #6a4f9e);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(90, 111, 214, 0.35);
+  }
+  .btn.btn-update:hover { background: linear-gradient(135deg, #4d61c9, #5d4490); }
+  .btn.btn-update:active { transform: scale(0.96); box-shadow: 0 2px 6px rgba(90, 111, 214, 0.3); }
+  .btn.btn-update:disabled { opacity: 0.75; transform: none; }
+  .btn-primary { background: #4e5db0; border-color: #4e5db0; }
+  .btn-primary:hover { background: #3e4d9e; }
+  .btn-danger { background: #e74c3c; border-color: #e74c3c; }
+
+  /* ===== View Tabs ===== */
+  .view-tabs {
+    display: flex;
+    padding: 12px 28px 0;
+    gap: 2px;
+    background: #fff;
+    border-bottom: 1px solid #eef0f5;
+  }
+  .view-tab {
+    padding: 8px 18px;
+    border: none;
+    background: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: #95a5a6;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .view-tab:hover { color: #5a6fd6; background: #f5f6fa; }
+  .view-tab.active {
+    color: #5a6fd6;
+    background: #f5f6fa;
+    font-weight: 600;
+  }
+  .view-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: linear-gradient(90deg, #5a6fd6, #6a4f9e);
+    border-radius: 3px 3px 0 0;
+  }
+
+  /* ===== Main Layout（左月历 + 右侧当日详情，均匀分栏）===== */
+  .main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+    gap: 16px;
+    padding: 18px 20px;
+    background: #f3f5fa;
+    align-items: stretch;
+    min-height: calc(100vh - 210px);
+  }
+  @media (max-width: 900px) {
+    .main { grid-template-columns: minmax(0, 1.2fr) minmax(260px, 1fr); gap: 12px; padding: 12px; }
+  }
+  @media (max-width: 768px) {
+    .main { grid-template-columns: 1fr; gap: 0; padding: 0; background: #fff; }
+    .app-header { padding: 10px 12px; }
+    .app-title { font-size: 18px; }
+    .header-btn { padding: 6px 12px; font-size: 13px; }
+    .calendar-section { padding: 10px; border: none; border-radius: 0; }
+    .schedule-section { padding: 10px; }
+    .calendar-title { font-size: 16px; }
+    .day { min-height: 48px; padding: 2px; border-radius: 5px; }
+    .day-number { font-size: 12px; font-weight: 600; }
+    .day-week-tag { font-size: 7px; padding: 0 2px; top: 1px; right: 1px; line-height: 1.4; }
+    .day-holiday-label { display: none; }
+    .day-event-pill { display: none; }
+    .weekday { font-size: 11px; padding: 4px 0; }
+    .nav-btn { width: 28px; height: 28px; font-size: 14px; }
+    .btn-tool { padding: 4px 8px; font-size: 11px; }
+    .schedule-tools { gap: 4px; }
+    .app-toast { bottom: 24px; font-size: 12px; }
+    .events-section { padding: 10px; border: none; border-radius: 0; border-top: 1px solid #eef0f5; }
+    body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+    .container { padding: 0; }
+    .view-tabs { padding: 6px 10px; }
+    .view-tab { font-size: 13px; padding: 6px 14px; }
+    .calendar-header { margin-bottom: 10px; }
+    .weekdays { gap: 2px; }
+    .days { gap: 2px; }
+    .day.events::after { display: none; }
+  }
+  @media (max-width: 480px) {
+    .app-title { font-size: 16px; }
+    .app-subtitle { font-size: 11px; }
+    .day { min-height: 42px; padding: 1px; border-radius: 4px; }
+    .day-number { font-size: 11px; }
+    .day-week-tag { font-size: 6px; }
+    .calendar-title { font-size: 15px; }
+    .header-actions { gap: 4px; }
+    .header-btn { padding: 5px 10px; font-size: 12px; }
+    .nav-btn { width: 26px; height: 26px; font-size: 13px; }
+    .weekday { font-size: 10px; padding: 3px 0; }
+  }
+  .hidden { display: none !important; }
+
+  /* ===== Calendar View ===== */
+  .calendar-section {
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #eef0f5;
+    border-radius: 14px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .calendar-title { font-size: 19px; font-weight: 700; color: #2c3e50; }
+  .nav-buttons { display: flex; gap: 6px; }
+  .nav-btn {
+    background: #f0f2f8;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #5a6fd6;
+    transition: background 0.15s;
+  }
+  .nav-btn:hover { background: #e2e5f0; }
+
+  .weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .weekday {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #95a5a6;
+    padding: 6px 0;
+  }
+  .weekday.weekend { color: #e74c3c; }
+
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    flex: 1;
+    grid-auto-rows: 1fr;
+    align-content: stretch;
+    min-height: 360px;
+  }
+  .day {
+    min-height: 72px;
+    border: 1px solid #eef0f5;
+    border-radius: 8px;
+    padding: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .day:hover {
+    border-color: #5a6fd6;
+    box-shadow: 0 2px 8px rgba(90,111,214,0.15);
+  }
+  .day.other-month { background: #fafbfc; color: #cbd5db; }
+  .day.past { background: #fafbfc; color: #cbd5db; cursor: default; }
+  .day.past:hover { border-color: #eef0f5; box-shadow: none; }
+  .day.today {
+    background: linear-gradient(135deg, rgba(90,111,214,0.1), rgba(106,79,158,0.1));
+    border-color: #5a6fd6;
+    font-weight: 700;
+  }
+  .day.selected {
+    border-color: #6a4f9e;
+    box-shadow: 0 0 0 2px rgba(106,79,158,0.18);
+  }
+  .day.has-events::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    width: 6px;
+    height: 6px;
+    background: #e74c3c;
+    border-radius: 50%;
+  }
+  /* 节假日底色 */
+  .day.holiday {
+    background: linear-gradient(135deg, #ffeaea, #ffd6d6);
+    border-color: #f5b7b1;
+  }
+  .day.holiday .day-number::before {
+    content: none;
+  }
+  /* 考试期底色 */
+  .day.exam {
+    background: linear-gradient(135deg, #fef9e7, #fdebd0);
+    border-color: #f5cba7;
+  }
+  .day.exam .day-number::before {
+    content: none;
+  }
+  /* 独立探索期 */
+  .day.independent {
+    background: linear-gradient(135deg, #e8f8f5, #d1f2eb);
+    border-color: #a9dfbf;
+  }
+  /* 补课日 */
+  .day.makeup {
+    background: linear-gradient(135deg, #f5eef8, #e8daef);
+    border-color: #d2b4de;
+  }
+  .day.makeup .day-number::before {
+    content: none;
+  }
+  /* 周次标签 - 移到右上角避免与日期重叠 */
+  .day-week-tag {
+    position: absolute;
+    top: 2px;
+    right: 3px;
+    font-size: 9px;
+    color: #8e44ad;
+    font-weight: 600;
+    background: rgba(142,68,173,0.12);
+    padding: 0 3px;
+    border-radius: 3px;
+    line-height: 1.3;
+    z-index: 2;
+  }
+  .day-holiday-label {
+    position: absolute;
+    bottom: 2px;
+    left: 4px;
+    font-size: 9px;
+    color: #c0392b;
+    font-weight: 500;
+    background: rgba(255,255,255,0.7);
+    padding: 0 3px;
+    border-radius: 3px;
+    line-height: 1.3;
+    max-width: calc(100% - 8px);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .day-number { font-size: 13px; margin-bottom: 2px; padding-left: 2px; }
+  .day-events { font-size: 10px; display: flex; flex-direction: column; gap: 1px; }
+  .day-event-pill {
+    color: #fff;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 10px;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pill-exam   { background: #e74c3c; }
+  .pill-event  { background: #95a5a6; }
+  .pill-course { background: #3f9d5c; }
+
+  /* ===== Events Sidebar（右侧当日详情）===== */
+  .events-section {
+    background: #f8f9fc;
+    padding: 20px;
+    border: 1px solid #eef0f5;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .events-section h2 {
+    font-size: 15px;
+    margin-bottom: 2px;
+    color: #2c3e50;
+    font-weight: 700;
+  }
+  .selected-date-label {
+    font-size: 11px;
+    color: #95a5a6;
+    margin-bottom: 12px;
+  }
+  .jump-schedule-btn {
+    display: none;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    background: #5a6fd6;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.15s;
+  }
+  .jump-schedule-btn:hover { background: #4a5cc5; }
+  .events-list { display: flex; flex-direction: column; gap: 8px; flex: 1; overflow-y: auto; }
+  .event-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px 12px;
+    border-left: 3px solid #5a6fd6;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .event-card.exam { border-left-color: #e74c3c; }
+  .event-card.course { border-left-color: #2e7d32; }
+  .event-title { font-weight: 600; font-size: 13px; margin-bottom: 2px; color: #2c3e50; }
+  .event-time { font-size: 11px; color: #7f8c8d; }
+  .event-location { font-size: 11px; color: #5a6fd6; margin-top: 1px; }
+  .event-actions {
+    margin-top: 6px;
+    display: flex;
+    gap: 6px;
+  }
+  .event-actions button {
+    background: #f0f2f8;
+    border: none;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    cursor: pointer;
+    color: #5a6fd6;
+  }
+  .event-actions button:hover { background: #e2e5f0; }
+  .event-actions .delete-btn { background: #fde8e7; color: #e74c3c; }
+  .event-actions .delete-btn:hover { background: #f8d4d2; }
+  .empty-state {
+    text-align: center;
+    color: #b2bec3;
+    padding: 24px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .empty-state small { display: block; margin-top: 6px; font-size: 11px; }
+
+  /* ===== Schedule View (HKU style) ===== */
+  .schedule-section {
+    padding: 20px 24px 24px;
+    overflow-x: auto;
+  }
+  .schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .schedule-title { font-size: 17px; font-weight: 700; color: #2c3e50; }
+  .schedule-nav { display: flex; gap: 6px; align-items: center; }
+  .schedule-nav .nav-btn { width: 32px; height: 32px; }
+  .week-label { font-size: 12px; color: #7f8c8d; font-weight: 500; padding: 0 6px; }
+
+  /* HKU-style timetable */
+  .tt-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 70px repeat(7, 1fr);
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: visible;
+    min-width: 780px;
+    gap: 1px;
+    border: 1px solid #d0d0d0;
+  }
+  /* 网格背景层（用于斑马纹） */
+  .tt-bg {
+    position: absolute;
+    top: 48px;
+    left: 70px;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-auto-rows: 28px;
+    gap: 1px;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .tt-bg > div {
+    background: #fafbfc;
+  }
+  .tt-bg > div:nth-child(even) {
+    background: #f2f4f8;
+  }
+  /* 课表节假日底色 */
+  .tt-bg .bg-holiday {
+    background: linear-gradient(135deg, #ffeaea, #ffd6d6) !important;
+  }
+  .tt-bg .bg-exam {
+    background: linear-gradient(135deg, #fef9e7, #fdebd0) !important;
+  }
+  .tt-bg .bg-independent {
+    background: linear-gradient(135deg, #e8f8f5, #d1f2eb) !important;
+  }
+  .tt-bg .bg-makeup {
+    background: linear-gradient(135deg, #f5eef8, #e8daef) !important;
+  }
+  /* 课表表头节假日标记 */
+  .tt-header.holiday-col {
+    background: linear-gradient(180deg, #fadbd8, #e8edf5) !important;
+    color: #c0392b;
+  }
+  .tt-header.exam-col {
+    background: linear-gradient(180deg, #fdebd0, #e8edf5) !important;
+    color: #b7950b;
+  }
+  .tt-header.independent-col {
+    background: linear-gradient(180deg, #d1f2eb, #e8edf5) !important;
+    color: #16a085;
+  }
+  .tt-header.makeup-col {
+    background: linear-gradient(180deg, #e8daef, #e8edf5) !important;
+    color: #8e44ad;
+  }
+  .tt-header {
+    background: #e8edf5;
+    text-align: center;
+    font-weight: 600;
+    padding: 10px 4px;
+    font-size: 12px;
+    color: #3a4a6a;
+    border-bottom: 2px solid #c5cdd8;
+  }
+  .tt-header.weekend { color: #c0392b; }
+  .tt-header.today-col {
+    background: linear-gradient(180deg, #d4e4ff, #e8edf5);
+    color: #5a6fd6;
+    font-weight: 700;
+  }
+  .tt-header-date {
+    font-weight: 400;
+    font-size: 10px;
+    color: #7f8c8d;
+    margin-top: 2px;
+  }
+  .tt-time-label {
+    background: #f5f6fa;
+    text-align: right;
+    padding: 2px 8px 2px 0;
+    font-size: 10.5px;
+    color: #6c7a89;
+    font-weight: 500;
+  }
+  .tt-course {
+    position: absolute;
+    background: #d4edda;
+    border: 1px solid #82c98c;
+    border-radius: 4px;
+    padding: 5px 8px;
+    color: #2d3d2f;
+    font-size: 11px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: box-shadow 0.15s, transform 0.15s;
+    z-index: 2;
+    box-sizing: border-box;
+    touch-action: pan-y;   /* 允许纵向滚动；拖拽由长按激活后 JS 阻止 */
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;   /* 防长按弹出系统菜单 */
+    user-select: none;
+  }
+  .tt-course:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transform: scale(1.01);
+    z-index: 10;
+  }
+  /* ===== 拖拽换位 ===== */
+  .tt-course.dragging {
+    transition: none;
+    opacity: 0.92;
+    z-index: 100;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    cursor: grabbing;
+  }
+  .tt-drop-target {
+    outline: 2px dashed #5a6fd6;
+    outline-offset: -2px;
+    filter: brightness(0.96);
+  }
+  .tt-drag-hint {
+    position: fixed;
+    z-index: 10001;
+    pointer-events: none;
+    font-size: 12px;
+    color: #fff;
+    background: rgba(74,88,180,0.95);
+    padding: 4px 12px;
+    border-radius: 14px;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    transform: translate(-50%, -170%);
+  }
+  /* ===== 一键退课/加课 ===== */
+  .schedule-tools { display: flex; gap: 6px; }
+  .btn-tool {
+    background: #fff;
+    border: 1px solid #d5d9e2;
+    color: #5a6fd6;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .btn-tool:hover { background: #f0f2fa; border-color: #5a6fd6; }
+  .btn-tool.danger { color: #e74c3c; }
+  .btn-tool.danger:hover { background: #fdf0ef; border-color: #e74c3c; }
+  .tt-select { padding: 5px 8px; font-size: 12px; border: 1px solid #dfe2eb; border-radius: 8px; background: #fff; color: #2c3550; max-width: 160px; }
+  .tt-select:focus { outline: none; border-color: #6a5acd; }
+  /* 更多菜单（折叠式） */
+  .more-menu-wrap { position: relative; display: inline-block; }
+  .more-dropdown {
+    position: absolute; top: calc(100% + 4px); right: 0; z-index: 200;
+    background: #fff; border: 1px solid #e0e3ec; border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15); min-width: 180px; padding: 6px;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .more-row { display: flex; align-items: center; gap: 6px; padding: 6px 8px; }
+  .more-row label { font-size: 13px; color: #2c3550; white-space: nowrap; }
+  .more-row .tt-select { flex: 1; min-width: 0; padding: 5px 6px; font-size: 13px; }
+  .more-item {
+    background: none; border: none; text-align: left; padding: 8px 10px;
+    font-size: 14px; color: #2c3550; border-radius: 7px; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .more-item:hover { background: #f0f2fa; }
+  .more-item.danger { color: #e74c3c; }
+  .more-item.danger:hover { background: #fdecea; }
+  .more-sep { height: 1px; background: #e8eaf2; margin: 4px 0; }
+  /* 校历设置弹窗 */
+  .cal-settings-modal { max-width: 420px; }
+  .cal-settings-modal .modal-body { max-height: 70vh; overflow-y: auto; }
+  .cal-settings-modal h4 { margin: 0 0 8px; font-size: 14px; color: #2c3550; }
+  .holiday-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .holiday-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #f8f9fc; border-radius: 8px; border: 1px solid #e8eaf2; }
+  .holiday-item .holiday-name { flex: 1; font-size: 13px; font-weight: 600; color: #2c3550; }
+  .holiday-item .holiday-dates { font-size: 12px; color: #888; }
+  .holiday-item .holiday-del { background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 16px; padding: 0 4px; }
+  .holiday-form { display: flex; gap: 6px; flex-wrap: wrap; }
+  .holiday-form input { flex: 1; min-width: 80px; padding: 7px 8px; font-size: 13px; border: 1px solid #dfe2eb; border-radius: 8px; }
+  .holiday-form input:focus { outline: none; border-color: #6a5acd; }
+  /* ===== 退课列表 ===== */
+  .drop-list { max-height: 46vh; overflow-y: auto; }
+  .drop-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-bottom: 1px solid #f0f0f5;
+    cursor: pointer; transition: background 0.12s;
+  }
+  .drop-item:hover { background: #f8f9fc; }
+  .drop-item:last-child { border-bottom: none; }
+  .drop-checkbox {
+    width: 20px; height: 20px; border: 2px solid #d5d9e2;
+    border-radius: 5px; display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0; transition: all 0.12s;
+  }
+  .drop-item.checked .drop-checkbox {
+    background: #e74c3c; border-color: #e74c3c; color: #fff;
+  }
+  .drop-item.checked .drop-checkbox::after { content: '✓'; font-size: 13px; font-weight: 700; }
+  .drop-info { flex: 1; min-width: 0; }
+  .drop-name { font-size: 13px; font-weight: 600; color: #2c3e50; }
+  .drop-meta { font-size: 11px; color: #95a5a6; margin-top: 1px; }
+  /* ===== 星期多选 chips ===== */
+  .weekday-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .wd-chip {
+    position: relative; cursor: pointer; display: inline-flex;
+    align-items: center; justify-content: center;
+    width: 38px; height: 34px; border: 2px solid #e0e3eb;
+    border-radius: 8px; font-size: 14px; font-weight: 600;
+    color: #95a5a6; transition: all 0.12s; user-select: none;
+  }
+  .wd-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .wd-chip:has(input:checked) {
+    background: #5a6fd6; border-color: #5a6fd6; color: #fff;
+  }
+  .wd-chip:hover { border-color: #5a6fd6; }
+  /* ===== Toast 提示 ===== */
+  .app-toast {
+    position: fixed; left: 50%; bottom: 48px;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(40,50,80,0.92); color: #fff;
+    padding: 10px 22px; border-radius: 22px;
+    font-size: 13px; z-index: 11000; opacity: 0;
+    transition: all 0.3s; pointer-events: none;
+    max-width: 82vw; text-align: center;
+  }
+  .app-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  /* ===== 更新日志 ===== */
+  .changelog-list { max-height: 52vh; overflow-y: auto; text-align: left; padding-right: 4px; }
+  .cl-ver { margin-bottom: 14px; }
+  .cl-ver:last-child { margin-bottom: 0; }
+  .cl-ver-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .cl-version { font-weight: 700; color: #4e5db0; font-size: 14px; }
+  .cl-badge {
+    font-size: 10px; background: #e8ebf8; color: #4e5db0;
+    border-radius: 8px; padding: 1px 8px; font-weight: 600;
+  }
+  .cl-date { font-size: 11px; color: #95a5a6; margin-left: auto; }
+  .cl-ver ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: #2c3e50; line-height: 1.9; }
+  .tt-course .cc-code {
+    font-weight: 700;
+    font-size: 11.5px;
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+  .tt-course .cc-type {
+    font-size: 10px;
+    color: #5a7a60;
+    margin-bottom: 1px;
+  }
+  .tt-course .cc-time {
+    font-size: 10px;
+    color: #5a7a60;
+    margin-bottom: 1px;
+  }
+  .tt-course .cc-loc {
+    font-size: 10px;
+    color: #3d5a45;
+    font-weight: 500;
+  }
+  .tt-course.exam {
+    background: #fadbd8;
+    border-color: #ec7063;
+    color: #7b241c;
+  }
+  .tt-course.exam .cc-type,
+  .tt-course.exam .cc-time { color: #a93226; }
+  .tt-course.event {
+    background: #e8daef;
+    border-color: #bb8fce;
+    color: #4a235a;
+  }
+  .tt-course.event .cc-type,
+  .tt-course.event .cc-time { color: #7d3c98; }
+
+  .tt-legend {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #f8f9fc;
+    border-radius: 8px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #7f8c8d; }
+  .legend-dot { width: 14px; height: 14px; border-radius: 3px; border: 1px solid; }
+
+  /* ===== Modal ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(30, 30, 60, 0.45);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.15s ease;
+  }
+  .modal-overlay.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .modal {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    width: 92%;
+    max-width: 400px;
+    animation: slideUp 0.2s ease;
+    box-shadow: 0 16px 50px rgba(0,0,0,0.18);
+  }
+  .modal h3 { margin-bottom: 16px; font-size: 18px; color: #2c3e50; font-weight: 700; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+    color: #7f8c8d;
+    font-weight: 500;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid #e4e8f0;
+    border-radius: 7px;
+    font-size: 13px;
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    background: #fafbfc;
+  }
+  .form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: #5a6fd6;
+    box-shadow: 0 0 0 3px rgba(90,111,214,0.12);
+    background: #fff;
+  }
+  .form-row { display: flex; gap: 10px; }
+  .form-row .form-group { flex: 1; }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .reminder-status {
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: #f0f2f8;
+    border-radius: 7px;
+    font-size: 11px;
+    color: #7f8c8d;
+    text-align: center;
+  }
+  .reminder-status.enabled { background: #e8f5e9; color: #2e7d32; }
+
+  /* ===== 课程操作弹出菜单 ===== */
+  .popup-menu {
+    position: fixed;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+    padding: 6px;
+    min-width: 160px;
+    z-index: 200;
+    animation: popIn 0.12s ease;
+    border: 1px solid #eef0f5;
+  }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  .popup-menu .pm-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #2c3e50;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .popup-menu .pm-item:hover { background: #f0f2f8; }
+  .popup-menu .pm-item.danger { color: #e74c3c; }
+  .popup-menu .pm-item.danger:hover { background: #fde8e7; }
+  .popup-menu .pm-divider {
+    height: 1px;
+    background: #eef0f5;
+    margin: 4px 6px;
+  }
+  .popup-menu .pm-item .pm-icon { font-size: 14px; width: 16px; text-align: center; }
+  .popup-menu .pm-hint {
+    font-size: 11px;
+    color: #95a5a6;
+    padding: 4px 12px 8px;
+  }
+
+  /* 课程块有 url 时显示小链接图标 */
+  .tt-course.has-url::after {
+    content: '↗';
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 9px;
+  }
+
+  /* ===== 课件文件 ===== */
+  .cc-file-badge {
+    position: absolute; left: 3px; top: 2px;
+    font-size: 9px; line-height: 1; pointer-events: none;
+    background: rgba(255,255,255,0.75); border-radius: 6px; padding: 1px 3px;
+  }
+  .file-list { max-height: 50vh; overflow-y: auto; }
+  .file-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 12px; border-bottom: 1px solid #f0f0f5;
+    cursor: pointer; transition: background 0.12s;
+  }
+  .file-item:hover { background: #f4f6fa; }
+  .file-item:last-child { border-bottom: none; }
+  .file-icon {
+    width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: #fff;
+  }
+  .file-info { flex: 1; min-width: 0; }
+  .file-name { font-size: 13px; font-weight: 600; color: #2c3e50; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .file-meta { font-size: 11px; color: #95a5a6; margin-top: 1px; }
+  .file-del {
+    width: 30px; height: 30px; border: none; border-radius: 7px;
+    background: #fdecea; color: #e74c3c; font-size: 14px;
+    flex-shrink: 0; cursor: pointer;
+  }
+  .file-del:hover { background: #f9d2ce; }
+  .file-empty { padding: 26px 12px; text-align: center; color: #b2bec3; font-size: 13px; line-height: 1.8; }
+  .storage-info { margin-top: 10px; font-size: 11px; color: #95a5a6; text-align: center; }
+  .btn-file-add {
+    width: 100%; margin-top: 12px; padding: 12px;
+    border: 2px dashed #b8c0cf; border-radius: 10px;
+    background: #fafbfd; color: #5a6b85; font-size: 14px; font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-file-add:hover { background: #f0f3f8; }
+  .cloud-bar {
+    margin-top: 12px; padding: 10px 12px;
+    background: #f4f7ff; border: 1px solid #e3e9fb; border-radius: 10px;
+  }
+  .cloud-info { font-size: 12px; color: #5a6b85; line-height: 1.7; }
+  .cloud-info.on { color: #2f7d4f; }
+  .cloud-btns { display: flex; gap: 8px; margin-top: 8px; }
+  .cloud-btn {
+    flex: 1; padding: 9px 6px;
+    border: none; border-radius: 8px;
+    background: #e6ebfa; color: #3d4f9e;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .cloud-btn:hover { filter: brightness(0.94); }
+
+  /* ===== 开屏动画 ===== */
+  .splash-screen {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, #4f2e7e 0%, #6a4f9e 50%, #8e44ad 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.6s ease;
+  }
+  .splash-screen.hide {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .splash-content {
+    text-align: center;
+    animation: splashFadeIn 0.8s ease;
+    padding: 20px;
+  }
+  .splash-crest {
+    width: 180px;
+    height: 180px;
+    border-radius: 28px;
+    object-fit: cover;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35), 0 0 0 4px rgba(255,255,255,0.2);
+    animation: crestPop 0.7s cubic-bezier(0.2,1.2,0.4,1);
+  }
+  .splash-title {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 24px 0 6px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  .splash-sub {
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    margin-bottom: 0;
+    letter-spacing: 0.5px;
+  }
+  @keyframes splashFadeIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes crestPop {
+    0% { opacity: 0; transform: scale(0.6) rotate(-6deg); }
+    60% { transform: scale(1.08) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  @media (max-width: 480px) {
+    .splash-crest { width: 140px; height: 140px; border-radius: 22px; }
+    .splash-title { font-size: 20px; margin-top: 18px; }
+    .splash-sub { font-size: 12px; }
+  }
+  /* ===== 密码锁 ===== */
+  #lockOverlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(160deg, #4f8ef7, #6a4f9e);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  #lockOverlay.hidden { display: none; }
+  .lock-card {
+    background: #fff; border-radius: 18px; padding: 28px 24px;
+    width: 100%; max-width: 340px; text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+  .lock-logo { font-size: 40px; }
+  .lock-title { font-size: 18px; font-weight: 700; color: #2c3550; margin-top: 8px; }
+  .lock-sub { font-size: 12px; color: #8a93a8; margin: 6px 0 4px; line-height: 1.6; }
+  .lock-input {
+    width: 100%; box-sizing: border-box;
+    padding: 12px 14px; border: 1.5px solid #dfe3ee; border-radius: 10px;
+    font-size: 16px; margin-top: 10px; text-align: center; letter-spacing: 2px;
+  }
+  .lock-input:focus { outline: none; border-color: #4f8ef7; background: #f8faff; }
+  .lock-err { min-height: 18px; font-size: 12px; color: #e74c3c; margin-top: 8px; }
+  .lock-stay { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; font-size: 12px; color: #6b7488; cursor: pointer; user-select: none; }
+  .lock-stay input { accent-color: #4f8ef7; width: 15px; height: 15px; margin: 0; cursor: pointer; }
+  .lock-btn {
+    width: 100%; margin-top: 6px; padding: 12px; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, #4f8ef7, #6a4f9e); color: #fff;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(79, 142, 247, 0.35);
+  }
+  .lock-btn:active { transform: scale(0.97); }
+  .lock-reset {
+    background: none; border: none; margin-top: 14px;
+    font-size: 11px; color: #b0b7c6; text-decoration: underline; cursor: pointer;
+  }
+  /* 账户登录/注册选项卡 */
+  .auth-tabs { display: flex; gap: 6px; margin-top: 12px; background: #eef1f8; border-radius: 10px; padding: 4px; }
+  .auth-tab { flex: 1; border: none; background: transparent; padding: 9px 0; border-radius: 8px; font-size: 14px; font-weight: 600; color: #6b7488; cursor: pointer; }
+  .auth-tab.active { background: #fff; color: #2c3550; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+  /* 账户信息条（更新日志弹窗内） */
+  .account-bar { text-align: center; font-size: 12px; color: #8a93a8; padding: 8px 0 2px; border-top: 1px solid #eef0f6; margin-top: 10px; }
+
+
+  .btn-tool.syncing { opacity: 0.7; pointer-events: none; }
+
+
+  /* ===== 手机端布局（仅 mobile.html）。平板横屏恢复双栏 ===== */
+  body.page-mobile {
+    padding: 0;
+    background: #efece6;
+    -webkit-text-size-adjust: 100%;
+  }
+  body.page-mobile .container {
+    max-width: 100%;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  body.page-mobile .main { grid-template-columns: 1fr; min-height: 0; gap: 0; padding: 0; background: transparent; }
+  body.page-mobile header { padding: 14px 16px; flex-wrap: nowrap; gap: 8px; }
+  body.page-mobile header h1 { font-size: 18px; white-space: nowrap; }
+  body.page-mobile .brand-sub { display: none; }
+  body.page-mobile .header-actions { gap: 6px; flex-shrink: 0; }
+  body.page-mobile .btn { padding: 8px 12px; font-size: 13px; }
+  body.page-mobile .view-tabs { padding: 0 8px; }
+  body.page-mobile .view-tab { font-size: 14px; padding: 12px 18px; }
+  body.page-mobile .calendar-section { padding: 8px 12px 18px; border: none; border-radius: 0; background: transparent; }
+  body.page-mobile .schedule-section { padding: 12px 12px 20px; }
+  body.page-mobile .calendar-title { font-size: 20px; }
+  body.page-mobile .calendar-header { margin-bottom: 14px; }
+  body.page-mobile .nav-btn { width: 36px; height: 36px; font-size: 18px; }
+  body.page-mobile .schedule-header { gap: 8px; }
+  body.page-mobile .schedule-tools { order: 3; width: 100%; }
+  body.page-mobile .btn-tool { flex: 1; padding: 10px 8px; font-size: 13px; text-align: center; }
+  body.page-mobile .weekdays { gap: 4px; margin-bottom: 6px; }
+  body.page-mobile .weekday { font-size: 12px; padding: 6px 0; }
+  body.page-mobile .days { gap: 4px; }
+  body.page-mobile .day { min-height: 52px; padding: 4px; border-radius: 8px; }
+  body.page-mobile .day-number { font-size: 13px; font-weight: 600; }
+  body.page-mobile .day-week-tag { font-size: 8px; }
+  body.page-mobile .day-holiday-label { display: none; }
+  body.page-mobile .day-event-pill { display: none; }
+  body.page-mobile .events-section {
+    padding: 16px 16px 24px; border: none; border-radius: 0;
+    border-top: 1px solid #e6e1d8; background: transparent;
+  }
+  body.page-mobile .events-section h2 { font-size: 16px; }
+  body.page-mobile .events-list { max-height: none; }
+  body.page-mobile .jump-schedule-btn { display: block; margin: 4px 0 14px; padding: 12px; font-size: 14px; }
+  body.page-mobile .event-card { padding: 14px 14px 12px; }
+  body.page-mobile .schedule-section { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  body.page-mobile .tt-grid { min-width: 760px; }
+  body.page-mobile .modal-overlay { align-items: flex-end; }
+  body.page-mobile .modal {
+    width: 100%; max-width: 100%; max-height: 92vh; margin: 0;
+    border-radius: 18px 18px 0 0; padding: 20px 18px 24px; overflow-y: auto;
+  }
+  body.page-mobile .form-row { flex-direction: column; gap: 0; }
+  body.page-mobile .form-group input,
+  body.page-mobile .form-group select,
+  body.page-mobile .form-group textarea { padding: 12px; font-size: 16px; }
+  body.page-mobile .modal-actions .btn { flex: 1; padding: 12px 16px; font-size: 15px; }
+  body.page-mobile { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  @media (min-width: 820px) and (orientation: landscape) {
+    body.page-mobile .brand-sub { display: block; }
+    body.page-mobile .main {
+      grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr);
+      gap: 16px; padding: 16px; background: transparent;
+      min-height: calc(100vh - 150px); align-items: stretch;
+    }
+    body.page-mobile .calendar-section,
+    body.page-mobile .events-section {
+      padding: 18px; border: 1px solid #e6e1d8; border-radius: 16px; background: #fffcf8;
+    }
+    body.page-mobile .days { gap: 6px; min-height: 340px; }
+    body.page-mobile .day { min-height: 64px; padding: 6px; }
+    body.page-mobile .day-event-pill { display: block; }
+    body.page-mobile .events-list { max-height: none; }
+  }
+  @media (min-width: 820px) and (orientation: portrait) {
+    body.page-mobile .main { gap: 16px; padding: 16px; background: transparent; }
+    body.page-mobile .calendar-section,
+    body.page-mobile .events-section {
+      padding: 18px; border: 1px solid #e6e1d8; border-radius: 16px; background: #fffcf8;
+    }
+    body.page-mobile .day { min-height: 72px; }
+    body.page-mobile .day-event-pill { display: block; }
+  }

@@ -1,8 +1,32 @@
 # memory.md — 项目实现备忘录
 
 > 目的：记录本项目所有实现方式。新会话先读本文件，避免重复探索代码。
-> **每次改完代码必须顺手更新本文件**（变更点 + 行号区间 + 版本号）。
-> 最后更新：v2.2.0（校历云端化 + 每账户自定义节假日）。
+> **每次改完代码必须顺手更新本文件**（变更点 + 版本号）。
+> 最后更新：**v2.13.0**（共用脚本、日程备注 / 全天 / 截止、界面重排）。
+> 下文「旧行号」来自拆分前的单文件页面，v2.13.0 起以文件名为准，不要再按 mobile.html 的旧行号改代码。
+
+## 零、当前结构（v2.13.0）
+- 版本：`2.13.0` / versionCode `57` / `sw.js` 缓存名 `calendar-v57`。三处必须一起改：`js/app.js` 的 `APP_VERSION` 与 `APP_VERSION_CODE`、`version.json`、`sw.js` 的 `CACHE`。
+- 纯静态 PWA，GitHub Pages：https://deliciouskfc.github.io/calendar-reminder/
+- **两个入口，一套逻辑**
+  - `index.html`：桌面。`<head>` 里一段内联脚本把 iOS / Android 转到 `mobile.html`（`sessionStorage.forceDesktop` 可留在桌面）
+  - `mobile.html`：手机。`<html data-page="mobile">`、`<body class="page-mobile">`
+  - 两页的 DOM 骨架相同（表单、弹窗、按钮 id 保持一致）。差异只在设备跳转和 `page-mobile` 布局
+- 样式：`css/app.css`（布局，含 `body.page-mobile` 单列 / 平板横屏双栏）+ `css/theme.css`（配色、字号、留白）。先 app 后 theme
+- 脚本（经典 script，不是 module；`let` 不能跨文件）：
+  - `js/model.js` → 全局 `CalendarModel`。纯函数：接纳旧 JSON、展示用视图、校验并生成要写入的字段
+  - `js/app.js` → 校历、渲染、拖拽、账户、课件、留言、提醒。顶层状态 `events` / `courses` / `sb` 都在这里
+- 数据仍是整包 JSON，**不改 Supabase 表结构**：
+  - localStorage `calendar_events_v5` = `{ events, courses }`
+  - `timetables.data` = `{ events, courses, savedAt }`
+  - 载入用 `CalendarModel.adoptTimetable`，**不给旧记录补 notes / allDay**，避免一登录就把整包写回云端
+  - 只有用户保存某一条时，才把 `notes`、`allDay` 写进那一条
+- 事件类型 `type`：`event` | `exam` | `deadline`。课程仍是另一数组，按 `weekday` 每周重复
+- 全天：`allDay: true`，同时存 `start: "00:00"`、`end: "23:59"`，旧客户端要求结束晚于开始时仍能过。界面显示「全天」，不画进课表格子，放在表头。提醒锚点当天 09:00
+- 截止：可以只有一个时刻（`end === start`），或勾选全天。普通事项仍要求结束晚于开始
+- 备注：`notes` 字符串，课程和事项都有
+- 微信提醒：`check.py` 读仓库 `schedule.json`。主人账户保存后，`syncScheduleJsonToRepo()`（桌面和手机都会走，需本机 `calendar_gh_token`）把 `courses` 和 `events` 写回该文件。全天日程在 09:00 前 30 分钟内推送。没有 token 时静默跳过，不碰数据库
+- 测试：`node tests/model.test.js`，`python3 tests/test_check.py`
 
 ## 一、项目概览
 - 纯静态 PWA 课程表/日历提醒应用，部署 GitHub Pages：https://deliciouskfc.github.io/calendar-reminder/
@@ -127,4 +151,5 @@
 - v1.5.1 (09-08)：课表主界面一键「☁️ 云同步」按钮
 - v1.6.0 (09-08)：**应用密码锁**（两页通用）：`calendar_pw_hash`（SHA-256 hex，`sha256Hex()`，非安全上下文有 djb2 兜底 'fb' 前缀）+ `calendar_unlocked`（sessionStorage 会话免锁）。`initLock()` IIFE 同步启动（body 顶部静态 #lockOverlay + script 末尾渲染）：无 hash → setup 模式（两输入框，两遍校验 + 最少 4 位）；有 hash 且会话未解锁 → unlock 模式（单输入框 + 忘记密码重置链接，双 confirm 后 localStorage.clear()+IDB 删除+reload）。锁屏渐变背景 #4f8ef7→#6a4f9e
 - v2.4.0 (09-08)：**留言板**（Supabase `messages` 表 + RLS，见 supabase_message_board.sql）：管理员（2214077724@qq.com / 3057278447@qq.com，`is_admin()` security definer 按 auth.users 邮箱判断）可给任何用户留言、通过 `list_all_users()` RPC 查看所有注册账户及只读课表（timetables/user_settings 加管理员 select 策略）；普通用户可回复 + `list_admins()` 联系管理员；未读角标 60s 轮询；入口在「☰ 更多」菜单
-- 当前版本：v2.4.0 / versionCode 30 / sw cache calendar-v30
+- v2.13.0：桌面/手机共用 `css/` 与 `js/app.js`；`js/model.js` 负责日程与课程的兼容读取。新增备注、全天、截止。微信提醒同步 `schedule.json` 的 events。见文首「零、当前结构」
+- 当前版本：v2.13.0 / versionCode 57 / sw cache calendar-v57

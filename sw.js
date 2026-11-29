@@ -1,6 +1,6 @@
 // Service Worker - 离线缓存
-const CACHE = 'calendar-v56';
-const ASSETS = ['./', './index.html', './mobile.html', './manifest.json', './icon-192.png', './icon-512.png', './crest.png', './supabase-js.min.js'];
+const CACHE = 'calendar-v57';
+const ASSETS = ['./', './index.html', './mobile.html', './manifest.json', './icon-192.png', './icon-512.png', './crest.png', './supabase-js.min.js', './css/app.css', './css/theme.css', './js/model.js', './js/app.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
