@@ -4,8 +4,8 @@
    数据形状与校验在 js/model.js（CalendarModel）。
    顶层 let/const 只在本文件可见，所以渲染、账户、提醒留在这里。
 ================================================================ */
-const APP_VERSION = '2.13.0';
-const APP_VERSION_CODE = 57;
+const APP_VERSION = '2.14.0';
+const APP_VERSION_CODE = 58;
 if (!window.CalendarModel) throw new Error('js/model.js 未加载');
 const Model = window.CalendarModel;
 const VERSION_CHECK_URL = './version.json';
@@ -42,6 +42,10 @@ let undoStack = [];
 
 // 更新日志
 const CHANGELOG = [
+  { version: 'v2.14.0', date: '2026-11-29', items: [
+    '月历上能点的日期和不能点的日期分开：过去的日子和上下月溢出的格子变淡，且没有悬停',
+    '新增和编辑弹窗改成统一的标题、表单和按钮，手机上从底部弹出'
+  ]},
   { version: 'v2.13.0', date: '2026-11-29', items: [
     '桌面和手机改为共用样式与脚本，日程和课程的数据规则单独放在 js/model.js',
     '事项可以记备注，也可以设为全天或截止；旧课表缺这些字段时按原来的方式显示，不会改写未编辑的记录',
@@ -449,7 +453,8 @@ function renderCalendar() {
   for (let i = startWeekday - 1; i >= 0; i--) {
     const d = daysPrevMonth - i;
     const cell = document.createElement('div');
-    cell.className = 'day other-month';
+    cell.className = 'day is-closed other-month';
+    cell.setAttribute('aria-disabled', 'true');
     cell.innerHTML = `<div class="day-number">${d}</div>`;
     grid.appendChild(cell);
   }
@@ -463,10 +468,10 @@ function renderCalendar() {
     const info = getDateInfo(date);
 
     const cell = document.createElement('div');
-    cell.className = 'day';
-    if (isPast) cell.classList.add('past');
+    cell.className = 'day ' + (isPast ? 'is-closed past' : 'is-open');
+    if (isPast) cell.setAttribute('aria-disabled', 'true');
     if (isToday) cell.classList.add('today');
-    if (isSelected) cell.classList.add('selected');
+    if (isSelected && !isPast) cell.classList.add('selected');
 
     // 特殊周底色（优先级：假期 > 考试 > 独立 > 补课）
     if (info.holiday) cell.classList.add('holiday');
@@ -513,7 +518,8 @@ function renderCalendar() {
   const tail = (7 - (totalCells % 7)) % 7;
   for (let i = 1; i <= tail; i++) {
     const cell = document.createElement('div');
-    cell.className = 'day other-month';
+    cell.className = 'day is-closed other-month';
+    cell.setAttribute('aria-disabled', 'true');
     cell.innerHTML = `<div class="day-number">${i}</div>`;
     grid.appendChild(cell);
   }
@@ -1745,6 +1751,7 @@ document.getElementById('jumpScheduleBtn').onclick = () => {
 
 document.getElementById('addBtn').onclick = () => openModal(null, null);
 document.getElementById('cancelBtn').onclick = closeModal;
+document.getElementById('modalCloseBtn').onclick = closeModal;
 document.getElementById('saveBtn').onclick = saveItem;
 document.getElementById('eventType').onchange = updateModalFields;
 document.getElementById('eventAllDay').onchange = updateModalFields;
@@ -1794,6 +1801,7 @@ document.getElementById('clearCoursesBtn').onclick = () => {
 };
 document.getElementById('undoBtn').onclick = undoLastDrag;
 document.getElementById('dropCancelBtn').onclick = () => dropOverlay.classList.remove('active');
+document.getElementById('dropCloseBtn').onclick = () => dropOverlay.classList.remove('active');
 dropOverlay.onclick = (e) => { if (e.target === dropOverlay) dropOverlay.classList.remove('active'); };
 document.getElementById('dropConfirmBtn').onclick = () => {
   if (dropSelected.size === 0) { showToast('请至少勾选一节课'); return; }
@@ -1824,6 +1832,7 @@ document.getElementById('restoreCoursesBtn').onclick = () => {
   setTimeout(() => document.getElementById('newCourseName').focus(), 100);
 };
 document.getElementById('addCourseCancelBtn').onclick = () => addCourseOverlay.classList.remove('active');
+document.getElementById('addCourseCloseBtn').onclick = () => addCourseOverlay.classList.remove('active');
 addCourseOverlay.onclick = (e) => { if (e.target === addCourseOverlay) addCourseOverlay.classList.remove('active'); };
 document.getElementById('addCourseSaveBtn').onclick = () => {
   const name = document.getElementById('newCourseName').value.trim();
@@ -2048,15 +2057,15 @@ async function loadCalendarFromCloud() {
         if (old) old.remove();
         const modal = document.createElement('div');
         modal.id = 'calChoiceModal';
-        modal.className = 'modal-overlay';
+        modal.className = 'modal-overlay active';
         modal.innerHTML = `
-          <div class="modal" style="max-width:360px;">
-            <div class="modal-header"><h3>📅 选择初始校历</h3></div>
-            <div class="modal-body" style="text-align:center; padding:20px 16px;">
-              <p style="margin:0 0 16px; font-size:14px; color:#2c3550;">首次使用，请选择初始校历类型：</p>
-              <div style="display:flex; flex-direction:column; gap:10px;">
-                <button class="btn-tool" id="choiceDefault" style="padding:14px; font-size:14px;">📚 CUHK 默认校历<br><span style="font-size:12px; color:#888;">含学期/节假日/考试期</span></button>
-                <button class="btn-tool" id="choiceEmpty" style="padding:14px; font-size:14px;">📄 空白校历<br><span style="font-size:12px; color:#888;">从零开始自定义</span></button>
+          <div class="modal">
+            <header class="modal-head"><h3>选择初始校历</h3></header>
+            <div class="modal-body">
+              <p class="modal-lead">第一次使用，选一种校历。</p>
+              <div class="choice-stack">
+                <button type="button" class="choice-btn" id="choiceDefault">港中深默认校历<span>含学期、节假日和考试周</span></button>
+                <button type="button" class="choice-btn" id="choiceEmpty">空白校历<span>从零开始</span></button>
               </div>
             </div>
           </div>
@@ -2207,24 +2216,23 @@ function openIconSettings() {
   const curIcon = (last && last.id === currentUser.id && last.iconUrl) || '';
   const modal = document.createElement('div');
   modal.id = 'iconSettingsModal';
-  modal.className = 'modal-overlay';
-  modal.setAttribute('style', 'display:flex; z-index:99999; position:fixed; inset:0; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; padding:16px;');
+  modal.className = 'modal-overlay active';
   modal.innerHTML = `
-    <div style="background:#fff; border-radius:14px; width:100%; max-width:380px; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.3);">
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid #eee;">
-        <h3 style="margin:0; font-size:17px;">🖼 自定义开屏图标</h3>
-        <button id="iconSetClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888;">✕</button>
-      </div>
-      <div style="padding:20px 16px; text-align:center;">
+    <div class="modal">
+      <header class="modal-head">
+        <h3>开屏图标</h3>
+        <button type="button" class="modal-close" id="iconSetClose">关闭</button>
+      </header>
+      <div class="modal-body modal-center">
         <img id="iconPreview" src="${curIcon || DEFAULT_ICON}" alt="图标预览"
           style="width:120px; height:120px; border-radius:22px; object-fit:cover; box-shadow:0 6px 20px rgba(0,0,0,0.18); border:1px solid #eee;"
           onerror="this.onerror=null;this.src='${DEFAULT_ICON}';">
         <p style="margin:12px 0 4px; font-size:13px; color:#2c3550; font-weight:600;">当前账户：${escapeHtml(currentUser.email)}</p>
         <p style="margin:0 0 16px; font-size:12px; color:#98a0b3; line-height:1.6;">上传方形图片最佳；会自动居中裁剪为 256×256。<br>不上传则默认显示 CUHK 校徽。</p>
         <input type="file" id="iconFileInput" accept="image/*" style="display:none;">
-        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-          <button id="iconPickBtn" style="flex:1; min-width:140px; padding:11px 14px; border:none; background:linear-gradient(135deg,#5a6fd6,#6a4f9e); color:#fff; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer;">📷 选择图片上传</button>
-          <button id="iconResetBtn" style="flex:1; min-width:140px; padding:11px 14px; border:1px solid #f2c6c6; background:#fff5f5; color:#c0392b; border-radius:10px; font-size:14px; cursor:pointer;">↩️ 恢复默认 CUHK 图标</button>
+        <div class="choice-stack">
+          <button type="button" class="btn btn-primary" id="iconPickBtn">选择图片</button>
+          <button type="button" class="btn btn-danger" id="iconResetBtn">恢复默认校徽</button>
         </div>
       </div>
     </div>`;
@@ -2248,7 +2256,7 @@ function openIconSettings() {
       modal.remove();
     } catch (e) {
       showToast('⚠️ 上传失败：' + (e.message || e));
-      btn.disabled = false; btn.textContent = '📷 选择图片上传';
+      btn.disabled = false; btn.textContent = '选择图片';
     }
   };
   document.getElementById('iconResetBtn').onclick = async () => {
@@ -2269,39 +2277,38 @@ function openTutorial() {
   if (old) old.remove();
   const modal = document.createElement('div');
   modal.id = 'tutorialModal';
-  modal.className = 'modal-overlay';
-  modal.setAttribute('style', 'display:flex; z-index:99999; position:fixed; inset:0; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; padding:16px;');
+  modal.className = 'modal-overlay active';
   modal.innerHTML = `
-    <div style="background:#fff; border-radius:14px; width:100%; max-width:440px; max-height:85vh; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.3);">
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid #eee;">
-        <h3 style="margin:0; font-size:17px;">📖 使用教程</h3>
-        <button id="tutorialClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888;">✕</button>
-      </div>
-      <div style="padding:16px; max-height:70vh; overflow-y:auto; font-size:14px; line-height:1.7; color:#2c3550;">
-        <h4 style="margin:10px 0 4px; font-size:15px;">📝 添加课程</h4>
-        <p style="margin:0 0 10px;">点击课表工具栏的「➕ 加课」按钮，填写课程名、星期、时间、地点等即可。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">🗑 退课</h4>
-        <p style="margin:0 0 10px;">点击「🗑 退课」勾选要删除的课程，确认后删除。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">✋ 拖动换课</h4>
-        <p style="margin:0 0 10px;">在课表上<strong>长按课程块约 0.3 秒</strong>（手机会震动），拖动到目标时间段即可。直接滑动不会误触。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">↩ 撤销</h4>
-        <p style="margin:0 0 10px;">拖动换课后，「↩ 撤销」按钮会出现，可撤销上一次拖动。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">📚 多课表</h4>
-        <p style="margin:0 0 10px;">工具栏「☰ 更多」菜单可切换/新建/重命名/删除课表。每个课表独立保存到云端。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">📎 课件文件</h4>
-        <p style="margin:0 0 10px;">点击课程块 → 「📎 课件文件」可上传 PDF/图片等。同名课程（如 CSC 1001-L02 的周一/周三）共享同一批课件。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">☁️ 课件云同步</h4>
-        <p style="margin:0 0 10px;">登录账户后，添加的课件自动上传云端，手机 / iPad 登录同一账户自动同步，无需任何配置。在课件弹窗底部可手动「立即同步」。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">📅 校历设置</h4>
-        <p style="margin:0 0 10px;">「☰ 更多」→「📅 校历设置」可添加/删除节假日。校历数据保存在云端，只影响当前账户。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">💬 留言板</h4>
-        <p style="margin:0 0 10px;">点击右上角「💬」打开留言板，选择联系人后可收发留言，消息实时推送秒级到达。<strong>长按（手机）或右键（电脑）</strong>消息气泡可<strong>复制</strong>或<strong>转发</strong>给其他联系人。未读消息有红点提醒，已读后自动消失。管理员可给所有已注册用户留言。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">🖼 自定义开屏图标</h4>
-        <p style="margin:0 0 10px;">「☰ 更多」→「🖼 自定义开屏图标」可上传自己的图标（自动居中裁剪压缩），上传后开屏动画和浏览器标签页都会显示你的图标。不设置默认 CUHK 校徽，下次打开按上次登录账户显示对应图标。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">🔐 账户与密码</h4>
-        <p style="margin:0 0 10px;">登录时勾选「保持登录」后，打开应用免输密码直接进入（退出登录会取消）。「☰ 更多」→「⏻ 退出登录」可切换账户。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">🔄 检查更新</h4>
-        <p style="margin:0 0 10px;">点击顶部「📜 日志」→「🔄 检查更新」，有新版本会自动刷新应用。</p>
+    <div class="modal modal-wide">
+      <header class="modal-head">
+        <h3>使用说明</h3>
+        <button type="button" class="modal-close" id="tutorialClose">关闭</button>
+      </header>
+      <div class="modal-body tutorial-body">
+        <h4>添加课程</h4>
+        <p>在课表工具栏点「加课」，填写课程名、星期、时间和地点。</p>
+        <h4>退课</h4>
+        <p>点「退课」，勾选要删除的课，再确认。</p>
+        <h4>拖动换课</h4>
+        <p>在课表上长按课程块约 0.3 秒（手机会震动），拖到目标时间。直接滑动不会误触。</p>
+        <h4>撤销</h4>
+        <p>拖动之后会出现「撤销」，可以退回上一次。</p>
+        <h4>多课表</h4>
+        <p>「更多」里可以切换、新建、重命名或删除课表。每份课表单独存在云端。</p>
+        <h4>课件</h4>
+        <p>点课程块，再点「课件」，可以上传 PDF 或图片。同名课程的不同时间段共用这些文件。</p>
+        <h4>课件同步</h4>
+        <p>登录之后，课件会上传到当前账户，其他设备登录同一账户就能看到。</p>
+        <h4>校历</h4>
+        <p>「更多」里的「校历设置」可以增删节假日，只影响当前账户。</p>
+        <h4>留言</h4>
+        <p>右上角「留言」可以收发消息。长按或右键一条消息可以复制或转发。</p>
+        <h4>开屏图标</h4>
+        <p>「更多」里的「开屏图标」可以换成自己的图片。不设置就用校徽。</p>
+        <h4>账户</h4>
+        <p>登录时勾选「保持登录」，下次打开不用再输密码。退出登录会取消这项。</p>
+        <h4>检查更新</h4>
+        <p>打开「日志」，点「检查更新」。有新版本会刷新页面。</p>
       </div>
     </div>
   `;
@@ -2315,27 +2322,26 @@ function openCalendarSettings() {
   if (old) old.remove();
   const modal = document.createElement('div');
   modal.id = 'calSettingsModal';
-  modal.className = 'modal-overlay';
-  modal.setAttribute('style', 'display:flex; z-index:99999; position:fixed; inset:0; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; padding:16px;');
+  modal.className = 'modal-overlay active';
   const showLoadDefault = SEMESTERS.length === 0;
   modal.innerHTML = `
-    <div style="background:#fff; border-radius:14px; width:100%; max-width:440px; max-height:85vh; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.3);">
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid #eee;">
-        <h3 style="margin:0; font-size:17px;">📅 校历设置</h3>
-        <button id="calSettingsClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888;">✕</button>
-      </div>
-      <div style="padding:16px; max-height:70vh; overflow-y:auto;">
-        <h4 style="margin:0 0 8px; font-size:15px; color:#2c3550;">🌴 节假日</h4>
+    <div class="modal modal-wide">
+      <header class="modal-head">
+        <h3>校历设置</h3>
+        <button type="button" class="modal-close" id="calSettingsClose">关闭</button>
+      </header>
+      <div class="modal-body">
+        <h4>节假日</h4>
         <div id="holidayList" style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;"></div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <input type="text" id="newHolidayName" placeholder="名称（如：元旦）" style="flex:1; min-width:80px; padding:7px 8px; font-size:13px; border:1px solid #dfe2eb; border-radius:8px;" />
           <input type="date" id="newHolidayStart" style="flex:1; min-width:80px; padding:7px 8px; font-size:13px; border:1px solid #dfe2eb; border-radius:8px;" />
           <input type="date" id="newHolidayEnd" style="flex:1; min-width:80px; padding:7px 8px; font-size:13px; border:1px solid #dfe2eb; border-radius:8px;" />
-          <button id="addHolidayBtn" style="padding:7px 12px; font-size:13px; border:1px solid #dfe2eb; border-radius:8px; background:#6a5acd; color:#fff; cursor:pointer;">＋ 添加</button>
+          <button type="button" class="btn btn-primary" id="addHolidayBtn">添加</button>
         </div>
-        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="loadDefaultCalBtn" style="${showLoadDefault ? '' : 'display:none;'}padding:8px 12px; font-size:13px; border:1px solid #dfe2eb; border-radius:8px; background:#fff; cursor:pointer;">📥 加载 CUHK 默认校历</button>
-          <button id="resetCalendarBtn" style="${showLoadDefault ? 'display:none;' : ''}padding:8px 12px; font-size:13px; border:1px solid #e74c3c; border-radius:8px; background:#fff; color:#e74c3c; cursor:pointer;">↺ 重置为默认校历</button>
+        <div class="choice-stack">
+          <button type="button" class="btn" id="loadDefaultCalBtn" style="${showLoadDefault ? '' : 'display:none;'}">加载港中深默认校历</button>
+          <button type="button" class="btn btn-danger" id="resetCalendarBtn" style="${showLoadDefault ? 'display:none;' : ''}">重置为默认校历</button>
         </div>
       </div>
     </div>
@@ -2986,22 +2992,21 @@ function openMessageBoard() {
   if (old) old.remove();
   const modal = document.createElement('div');
   modal.id = 'msgBoardModal';
-  modal.className = 'modal-overlay';
-  modal.setAttribute('style', 'display:flex; z-index:99999; position:fixed; inset:0; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; padding:16px;');
+  modal.className = 'modal-overlay active';
   modal.innerHTML = `
-    <div style="background:#fff; border-radius:14px; width:100%; max-width:520px; height:82vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.3);">
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid #eee; flex-shrink:0; gap:8px;">
-        <h3 id="msgTitle" style="margin:0; font-size:17px; cursor:pointer; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">💬 留言板</h3>
-        <button id="msgClearThreadBtn" style="display:none; flex-shrink:0; padding:6px 10px; border:1px solid #f2c6c6; background:#fff5f5; color:#c0392b; border-radius:8px; font-size:12px; cursor:pointer;">🗑 清空</button>
-        <button id="msgClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888; flex-shrink:0;">✕</button>
-      </div>
+    <div class="modal modal-chat">
+      <header class="modal-head">
+        <h3 id="msgTitle">留言板</h3>
+        <button type="button" class="btn btn-danger" id="msgClearThreadBtn" style="display:none;">清空</button>
+        <button type="button" class="modal-close" id="msgClose">关闭</button>
+      </header>
       <div id="msgListView" style="flex:1; overflow-y:auto; padding:12px 14px; display:flex; flex-direction:column; gap:8px; -webkit-overflow-scrolling:touch;"></div>
       <div id="msgThreadView" style="flex:1; overflow:hidden; display:none; flex-direction:column;">
         <div id="msgThreadList" style="flex:1; overflow-y:auto; padding:12px 14px; display:flex; flex-direction:column; gap:8px; background:#f7f8fc; -webkit-overflow-scrolling:touch; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;"></div>
         <div style="display:flex; gap:8px; padding:10px 12px; border-top:1px solid #eee; flex-shrink:0; align-items:center;">
           <input id="msgReplyInput" type="text" placeholder="输入留言内容..." style="flex:1; padding:10px 12px; font-size:15px; border:1px solid #dfe2eb; border-radius:10px; outline:none;" />
-          <label id="msgFileBtn" style="padding:10px 12px; border:none; background:#f0f3fa; color:#6a4f9e; border-radius:10px; font-size:18px; cursor:pointer; line-height:1; display:flex; align-items:center; gap:2px;" title="发送图片/文件">📎<input type="file" id="msgFileInput" style="display:none;" accept="image/*,application/pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip" /></label>
-          <button id="msgSendBtn" style="padding:10px 18px; border:none; background:linear-gradient(135deg,#5a6fd6,#6a4f9e); color:#fff; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer;">发送</button>
+          <label id="msgFileBtn" class="btn" title="发送文件">文件<input type="file" id="msgFileInput" style="display:none;" accept="image/*,application/pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip" /></label>
+          <button type="button" class="btn btn-primary" id="msgSendBtn">发送</button>
         </div>
       </div>
       <div id="msgFooter" style="padding:10px 14px; border-top:1px solid #eee; display:flex; gap:8px; flex-wrap:wrap; flex-shrink:0;"></div>
@@ -3055,7 +3060,7 @@ function showMsgList() {
   const threadView = document.getElementById('msgThreadView');
   const footer = document.getElementById('msgFooter');
   if (!listView || !threadView) return;
-  document.getElementById('msgTitle').textContent = '💬 留言板';
+  document.getElementById('msgTitle').textContent = '留言板';
   const cbtnL = document.getElementById('msgClearThreadBtn');
   if (cbtnL) cbtnL.style.display = 'none';
   threadView.style.display = 'none';
@@ -3502,14 +3507,14 @@ async function showAdminUsersModal() {
   if (old) old.remove();
   const modal = document.createElement('div');
   modal.id = 'adminUsersModal';
-  modal.setAttribute('style', 'display:flex; z-index:99999; position:fixed; inset:0; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; padding:16px;');
+  modal.className = 'modal-overlay active';
   modal.innerHTML = `
-    <div style="background:#fff; border-radius:14px; width:100%; max-width:520px; max-height:85vh; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.3); display:flex; flex-direction:column;">
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid #eee;">
-        <h3 style="margin:0; font-size:17px;">👥 用户管理</h3>
-        <button id="adminUsersClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888;">✕</button>
-      </div>
-      <div id="adminUsersBody" style="flex:1; overflow-y:auto; padding:14px 16px;"></div>
+    <div class="modal modal-wide">
+      <header class="modal-head">
+        <h3>用户管理</h3>
+        <button type="button" class="modal-close" id="adminUsersClose">关闭</button>
+      </header>
+      <div class="modal-body" id="adminUsersBody"></div>
     </div>
   `;
   document.body.appendChild(modal);
