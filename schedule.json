@@ -18,6 +18,7 @@
     { "name": "DAI 1000-L05", "weekday": 3, "start": "08:30", "end": "09:20", "location": "Teaching C Bldg 106", "type": "Lecture", "instructor": "R. LIAO", "crn": "4257" },
     { "name": "PED 1109-L01", "weekday": 2, "start": "08:30", "end": "10:20", "location": "Track Field", "type": "Lecture", "instructor": "Y. ZHANG", "crn": "4290" }
   ],
+  "events": [],
   "special_dates": [
     { "date": "2026-10-23", "type": "exam", "name": "CSC考试" }
   ],

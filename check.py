@@ -2,10 +2,9 @@
 """课表提醒脚本 - 提前 30 分钟推送通知到微信"""
 import json
 import os
-import sys
 import urllib.request
 import urllib.parse
-from datetime import datetime, timedelta
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Asia/Shanghai")
@@ -47,10 +46,15 @@ def get_school_day(date_str, cal):
             return None, "学期内"
     return None, "非学期"
 
-def find_upcoming():
-    sched = load_schedule()
-    now = datetime.now(TZ)
-    target = now + timedelta(minutes=30)
+def _clock(value, fallback):
+    try:
+        return datetime.strptime(value or fallback, "%H:%M").time()
+    except ValueError:
+        return datetime.strptime(fallback, "%H:%M").time()
+
+def find_upcoming(sched=None, now=None):
+    sched = load_schedule() if sched is None else sched
+    now = now or datetime.now(TZ)
     notify_before = sched.get("notify", {}).get("before_minutes", 30)
 
     date_str = now.strftime("%Y-%m-%d")
@@ -87,12 +91,30 @@ def find_upcoming():
     # 特殊日期（考试等）
     for sp in sched.get("special_dates", []):
         if sp["date"] == date_str:
-            t = datetime.strptime("00:00", "%H:%M").time()
             # 考试默认在上午，这里简化处理
             sp_dt = datetime.combine(now.date(), datetime.strptime("09:00", "%H:%M").time(), TZ)
             diff = (sp_dt - now).total_seconds() / 60
             if 0 < diff <= notify_before + 120:  # 考试提前2小时也提醒
                 upcoming.append(({"name": sp["name"], "start": "09:00", "end": "--", "location": "考场", "type": sp.get("type", "special")}, sp.get("name", "")))
+
+    # 云端同步进 schedule.json 的日程。全天 / 无时刻的截止按当天 09:00 提醒。
+    for ev in sched.get("events") or []:
+        if ev.get("date") != date_str:
+            continue
+        anchor = "09:00" if ev.get("allDay") else (ev.get("start") or "09:00")
+        ev_dt = datetime.combine(now.date(), _clock(anchor, "09:00"), TZ)
+        diff = (ev_dt - now).total_seconds() / 60
+        if 0 < diff <= notify_before:
+            start = "全天" if ev.get("allDay") else (ev.get("start") or "")
+            end = "全天" if ev.get("allDay") else (ev.get("end") or "")
+            upcoming.append(({
+                "name": ev.get("title") or "事项",
+                "start": start,
+                "end": end,
+                "location": ev.get("location") or "",
+                "type": ev.get("type") or "event",
+                "notes": ev.get("notes") or "",
+            }, "日程"))
 
     return upcoming, now
 
@@ -126,15 +148,15 @@ def main():
         return
 
     for course, reason in upcoming:
-        title = f"📚 {course['name']} 即将开始"
-        desp = f"""**{course['name']}**
-⏰ 时间：{course['start']} - {course['end']}
-📍 地点：{course['location']}
-🏷️ 类型：{course.get('type', 'Lecture')}
-📅 日期：{now.strftime('%Y-%m-%d')}（{reason}）
-
-请准时参加！"""
-        push(title, desp)
+        title = f"{course['name']} 即将开始"
+        when = course["start"] if course.get("end") in (None, "", "全天", "--") else f"{course['start']} - {course['end']}"
+        lines = [course["name"], f"时间：{when}"]
+        if course.get("location"):
+            lines.append(f"地点：{course['location']}")
+        if course.get("notes"):
+            lines.append(f"备注：{course['notes']}")
+        lines.append(f"日期：{now.strftime('%Y-%m-%d')}（{reason}）")
+        push(title, "\n".join(lines))
 
 if __name__ == "__main__":
     main()

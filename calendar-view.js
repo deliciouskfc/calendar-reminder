@@ -22,7 +22,8 @@ function renderCalendar() {
   for (let i = startWeekday - 1; i >= 0; i--) {
     const d = daysPrevMonth - i;
     const cell = document.createElement('div');
-    cell.className = 'day other-month';
+    cell.className = 'day is-closed other-month';
+    cell.setAttribute('aria-disabled', 'true');
     cell.innerHTML = `<div class="day-number">${d}</div>`;
     grid.appendChild(cell);
   }
@@ -36,15 +37,15 @@ function renderCalendar() {
     const info = getDateInfo(date);
 
     const cell = document.createElement(isPast ? 'div' : 'button');
-    cell.className = 'day';
+    cell.className = isPast ? 'day is-closed past' : 'day is-open';
     if (!isPast) {
       cell.type = 'button';
       cell.setAttribute('aria-label', key);
       cell.setAttribute('aria-pressed', String(Boolean(isSelected)));
     }
-    if (isPast) cell.classList.add('past');
+    if (isPast) cell.setAttribute('aria-disabled', 'true');
     if (isToday) cell.classList.add('today');
-    if (isSelected) cell.classList.add('selected');
+    if (isSelected && !isPast) cell.classList.add('selected');
 
     // 特殊周底色（优先级：假期 > 考试 > 独立 > 补课）
     if (info.holiday) cell.classList.add('holiday');
@@ -55,12 +56,12 @@ function renderCalendar() {
     // 事件 pills（电脑端日历只显示考试和事件，不显示课程）
     let pillsHtml = '';
     if (!isPast) {
-      const dayEvents = events.filter(e => e.date === key);
+      const dayEvents = events.filter(e => e.date === key).map(Model.presentEvent).sort(Model.compareEvents);
 
       if (dayEvents.length > 0) cell.classList.add('has-events');
       dayEvents.slice(0, 3).forEach(e => {
-        const cls = e.type === 'exam' ? 'pill-exam' : 'pill-event';
-        const label = e.title || (e.type === 'exam' ? '考试' : '事项');
+        const cls = 'pill-' + e.type;
+        const label = e.title || Model.typeLabel(e.type);
         pillsHtml += `<div class="day-event-pill ${cls}">${escapeHtml(label)}</div>`;
       });
       if (dayEvents.length > 3) {
@@ -91,7 +92,8 @@ function renderCalendar() {
   const tail = (7 - (totalCells % 7)) % 7;
   for (let i = 1; i <= tail; i++) {
     const cell = document.createElement('div');
-    cell.className = 'day other-month';
+    cell.className = 'day is-closed other-month';
+    cell.setAttribute('aria-disabled', 'true');
     cell.innerHTML = `<div class="day-number">${i}</div>`;
     grid.appendChild(cell);
   }
@@ -113,7 +115,7 @@ function renderInsights(entries, key) {
     <div class="day-tally"><strong>${entries.length}</strong> 项安排</div>
     <details class="day-gaps">
       <summary><strong>${gaps.length}</strong> 段可用空档</summary>
-      <div class="gap-list"><small>08:00–22:00 内至少 30 分钟的剩余空档</small></div>
+      <div class="gap-list"><small>按定时安排计算，显示 08:00–22:00 内至少 30 分钟的空档</small></div>
     </details>`;
   const list = panel.querySelector('.gap-list');
   for (const [from, to] of gaps) {
@@ -179,12 +181,13 @@ function renderEventsList() {
     const card = document.createElement('article');
     card.className = 'agenda-item';
     card.dataset.kind = kind;
-    const category = isCourse ? record.type || '课程' : kind === 'exam' ? '考试' : '事项';
+    const category = isCourse ? record.type : Model.typeLabel(kind);
     card.innerHTML = `
-      <div class="agenda-meta"><time>${escapeHtml(record.start)}–${escapeHtml(record.end)}</time>
+      <div class="agenda-meta"><time>${escapeHtml(Model.timeLabel(record))}</time>
         <span>${escapeHtml(category)}</span>${conflicts.has(entry) ? '<b>时间重叠</b>' : ''}</div>
       <div class="event-title">${escapeHtml(entry.title)}</div>
       ${record.location ? `<div class="event-location">${escapeHtml(record.location)}</div>` : ''}
+      ${record.notes ? `<div class="event-notes">${escapeHtml(record.notes)}</div>` : ''}
       ${record.remind > 0 ? `<small>提前${formatRemind(record.remind)}提醒</small>` : ''}
       <div class="event-actions"><button>编辑</button><button class="delete-btn">删除</button></div>`;
     const [edit, remove] = card.querySelectorAll('button');

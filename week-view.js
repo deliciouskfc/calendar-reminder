@@ -31,7 +31,14 @@ function renderSchedule() {
   const grid = document.getElementById('ttGrid');
   grid.innerHTML = '';
 
-  const HEADER_H = 48;
+  let alldayMax = 0;
+  dates.forEach(d => {
+    const dk = dateKey(d);
+    if (dk < todayKey) return;
+    const n = events.filter(e => e.allDay && e.date === dk).length;
+    if (n > alldayMax) alldayMax = n;
+  });
+  const HEADER_H = 46 + alldayMax * 18;
   const ROW_H = TT_ROW_H; // 28px
   const TIME_COL_W = 70;
   const TOTAL_H = HEADER_H + TT_ROW_COUNT * ROW_H;
@@ -61,12 +68,14 @@ function renderSchedule() {
       bg.appendChild(cell);
     }
   }
+  bg.style.top = HEADER_H + 'px';
   grid.appendChild(bg);
 
   // === 表头（grid 定位，行号是整数没问题）===
   const timeHeader = document.createElement('div');
   timeHeader.className = 'tt-header';
   timeHeader.style.gridRow = '1';
+  timeHeader.style.height = HEADER_H + 'px';
   timeHeader.style.gridColumn = '1';
   timeHeader.textContent = '时间';
   grid.appendChild(timeHeader);
@@ -87,12 +96,18 @@ function renderSchedule() {
     const h = document.createElement('div');
     h.className = `tt-header ${isWeekend ? 'weekend' : ''} ${isToday ? 'today-col' : ''} ${extraCls}`;
     h.style.gridRow = '1';
+    h.style.height = HEADER_H + 'px';
     h.style.gridColumn = i + 2;
-    let subLabel = `${d.getMonth()+1}月${d.getDate()}日`;
-    if (info.week) subLabel += ` · W${info.week}`;
+    let subLabel = `${d.getMonth()+1}/${d.getDate()}`;
+    if (info.week) subLabel += ` · ${info.week}周`;
     if (info.holiday) subLabel += ` · ${info.holiday}`;
-    if (info.makeup) subLabel += ` · 补课`;
-    h.innerHTML = `周${weekdays[i]}<div class="tt-header-date">${escapeHtml(subLabel)}</div>`;
+    if (info.makeup) subLabel += ' · 补课';
+    const chips = events
+      .filter(e => e.allDay && e.date === dk && dk >= todayKey)
+      .sort(Model.compareEvents)
+      .map(e => `<div class="tt-allday ${Model.presentEvent(e).type}">${escapeHtml(e.title || '')}</div>`)
+      .join('');
+    h.innerHTML = `周${weekdays[i]}<div class="tt-header-date">${escapeHtml(subLabel)}</div>${chips}`;
     grid.appendChild(h);
     headerCols.push(h);
   }
@@ -153,7 +168,7 @@ function renderSchedule() {
     block.style.width = pos.width + 'px';
     block.style.height = pos.height + 'px';
     block.innerHTML = `
-      <div class="cc-code">${escapeHtml(course.name)} ${course.url ? uiIcon('link') : ''}</div>
+      <div class="cc-code">${escapeHtml(course.name)}</div>
       <div class="cc-type">${escapeHtml(course.type || 'Lecture')}</div>
       <div class="cc-time">${course.start} - ${course.end}</div>
       ${course.location ? `<div class="cc-loc">${escapeHtml(course.location)}</div>` : ''}
@@ -169,34 +184,38 @@ function renderSchedule() {
     dayCourses.forEach(course => renderCourseBlock(course, column));
   });
 
-  // 事件块
+  // 有具体时间的事项画在格子里；全天事项已放在表头
   events.forEach(e => {
-    const ed = new Date(e.date + 'T00:00:00');
+    if (e.allDay) return;
+    const view = Model.presentEvent(e);
+    if (!view.date || !view.start) return;
+    const ed = new Date(view.date + 'T00:00:00');
     const dk = dateKey(ed);
     if (!dates.some(d => dateKey(d) === dk)) return;
     if (dk < todayKey) return;
 
     const wk = ed.getDay();
-    const startMin = timeToMinutes(e.start);
-    const endMin = timeToMinutes(e.end);
-    if (startMin < TT_START_MIN || endMin > TT_END_MIN) return;
+    let startMin = timeToMinutes(view.start);
+    let endMin = timeToMinutes(view.end || view.start);
+    if (view.type === 'deadline' && endMin <= startMin) endMin = startMin + 30;
+    if (endMin <= TT_START_MIN || startMin >= TT_END_MIN) return;
+    startMin = Math.max(startMin, TT_START_MIN);
+    endMin = Math.min(endMin, TT_END_MIN);
 
     const pos = positionBlock(wk, startMin, endMin);
     if (!pos || pos.height < 10) return;
 
-    const cls = e.type === 'exam' ? 'tt-course exam' : 'tt-course event';
     const block = document.createElement('div');
-    block.className = cls + (e.url ? ' has-url' : '');
+    block.className = 'tt-course ' + view.type + (view.url ? ' has-url' : '');
     block.style.top = pos.top + 'px';
     block.style.left = pos.left + 'px';
     block.style.width = pos.width + 'px';
     block.style.height = pos.height + 'px';
-    const typeLabel = e.type === 'exam' ? '考试' : '事项';
     block.innerHTML = `
-      <div class="cc-code">${escapeHtml(e.title)} ${e.url ? uiIcon('link') : ''}</div>
-      <div class="cc-type">${typeLabel}</div>
-      <div class="cc-time">${e.start} - ${e.end}</div>
-      ${e.location ? `<div class="cc-loc">${escapeHtml(e.location)}</div>` : ''}
+      <div class="cc-code">${escapeHtml(view.title)} ${view.url ? uiIcon('link') : ''}</div>
+      <div class="cc-type">${Model.typeLabel(view.type)}</div>
+      <div class="cc-time">${escapeHtml(Model.timeLabel(view))}</div>
+      ${view.location ? `<div class="cc-loc">${escapeHtml(view.location)}</div>` : ''}
     `;
     block.onclick = (ev) => showPopupEventMenu(ev, e);
     grid.appendChild(block);
@@ -209,13 +228,13 @@ function renderSchedule() {
 function renderLegend() {
   const legend = document.getElementById('ttLegend');
   legend.innerHTML = `
-    <div class="legend-item"><span class="legend-dot" style="background:#d4edda;border-color:#82c98c;"></span>课程</div>
-    <div class="legend-item"><span class="legend-dot" style="background:#fadbd8;border-color:#ec7063;"></span>考试</div>
-    <div class="legend-item"><span class="legend-dot" style="background:#e8daef;border-color:#bb8fce;"></span>其他事项</div>
-    <div style="width:1px;background:#ddd;margin:0 4px;"></div>
-    <div class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#ffeaea,#ffd6d6);border-color:#f5b7b1;"></span>假期</div>
-    <div class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#fef9e7,#fdebd0);border-color:#f5cba7;"></span>考试期</div>
-    <div class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#e8f8f5,#d1f2eb);border-color:#a9dfbf;"></span>独立探索期</div>
-    <div class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#f5eef8,#e8daef);border-color:#d2b4de;"></span>补课日</div>
+    <div class="legend-item"><span class="legend-dot course"></span>课程</div>
+    <div class="legend-item"><span class="legend-dot exam"></span>考试</div>
+    <div class="legend-item"><span class="legend-dot event"></span>事项</div>
+    <div class="legend-item"><span class="legend-dot deadline"></span>截止</div>
+    <div class="legend-item"><span class="legend-dot holiday"></span>假期</div>
+    <div class="legend-item"><span class="legend-dot exam-period"></span>考试周</div>
+    <div class="legend-item"><span class="legend-dot independent"></span>探索期</div>
+    <div class="legend-item"><span class="legend-dot makeup"></span>补课</div>
   `;
 }

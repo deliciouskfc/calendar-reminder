@@ -82,10 +82,16 @@ function coursesForDate(date, info, courses) {
 function agendaForDate(date, info, courses, events) {
   const classes = coursesForDate(date, info, courses);
   const key = dateKey(date);
-  return [
-    ...classes.map(record => ({ kind: 'course', title: record.name, record })),
-    ...events.filter(event => event.date === key).map(record => ({ kind: record.type, title: record.title, record }))
-  ].sort((a, b) => a.record.start.localeCompare(b.record.start));
+  const entries = classes.map(course => {
+    const record = Model.presentCourse(course);
+    return { kind: 'course', title: record.name, record };
+  });
+  for (const event of events) {
+    if (event.date !== key) continue;
+    const record = Model.presentEvent(event);
+    entries.push({ kind: record.type, title: record.title, record });
+  }
+  return entries.sort((a, b) => Model.compareEvents(a.record, b.record));
 }
 
 // Intervals are half-open. Back-to-back classes leave neither a gap nor a clash.
@@ -95,6 +101,8 @@ function analyzeAgenda(entries, windowStart = 480, windowEnd = 1320) {
   let cursor = windowStart;
   let active = [];
   for (const entry of entries) {
+    // 全天标记不提供忙碌时段，单点截止也没有持续时长。
+    if (entry.record.allDay) continue;
     const start = timeToMinutes(entry.record.start);
     const end = timeToMinutes(entry.record.end);
     if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) continue;

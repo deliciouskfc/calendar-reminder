@@ -1,3 +1,6 @@
+@import url('./css/app.css') layer(upstream);
+@import url('./css/theme.css') layer(upstream);
+
 :root {
   --ink: #192e28;
   --forest: #25694f;
@@ -20,12 +23,12 @@ button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline:
 .container header .app-wordmark h1 { font-size: 25px; font-weight: 760; letter-spacing: .045em; white-space: nowrap; color: var(--ink); margin: 0; }
 .brand-glyph { width: 37px; height: 37px; flex: none; }
 .app-descriptor { color: var(--muted); font-size: 12px; border-left: 1px solid #bec9bc; padding-left: 12px; white-space: nowrap; }
-header .view-tabs { display: flex; align-items: center; gap: 3px; padding: 4px; background: #e9ede4; border: 1px solid #dce2d6; border-radius: 10px; }
-.view-tab, .view-tab.active { white-space: nowrap; gap: 7px; display: inline-flex; align-items: center; padding: 8px 13px; border-radius: 7px; font-size: 13px; color: #536453; font-weight: 600; line-height: 1.1; }
+header .view-tabs { width: auto; display: flex; align-items: center; gap: 3px; padding: 4px; background: #e9ede4; border: 1px solid #dce2d6; border-radius: 10px; }
+.view-tab, .view-tab.active { margin-right: 0; white-space: nowrap; gap: 7px; display: inline-flex; align-items: center; padding: 8px 13px; border-radius: 7px; font-size: 13px; color: #536453; font-weight: 600; line-height: 1.1; }
 .view-tab:hover { background: #dce5d8; color: var(--ink); }
 .view-tab.active { background: var(--paper); color: var(--forest); box-shadow: 0 1px 3px #1d3b2421; }
 .view-tab.active::after { content: none; }
-.header-actions { margin-left: auto; gap: 6px; align-items: center; }
+.header-actions { width: auto; margin-left: auto; gap: 6px; align-items: center; }
 header .btn { display: inline-flex; gap: 6px; align-items: center; justify-content: center; min-height: 35px; padding: 7px 11px; background: transparent; color: var(--muted); border: 1px solid transparent; border-radius: 8px; font-size: 13px; font-weight: 560; }
 header .btn:hover { background: #e5ebe1; color: var(--ink); }
 header #todayBtn { border-color: #cdd6c9; color: var(--ink); background: var(--paper); }
@@ -53,9 +56,9 @@ header .btn-primary:hover { background: #174f38; }
 .weekdays { margin: 0; padding: 0; border-bottom: 1px solid var(--line); background: #f3f5ef; }
 .weekday { padding: 10px 0; font-size: 11px; font-weight: 600; color: var(--muted); }
 .weekday.weekend { color: #975634; }
-.days { grid-auto-rows: minmax(74px,auto); min-height: 0; flex: none; }
+.days { --cell-height: 74px; grid-auto-rows: minmax(var(--cell-height),auto); min-height: 0; flex: none; }
 .day, .day:is(.other-month,.past,.today,.selected,.holiday,.exam,.independent,.makeup) {
-  display: flex; flex-direction: column; align-items: stretch; box-sizing: border-box; justify-content: flex-start; gap: 3px; min-width: 0; min-height: 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; padding: 7px; background: transparent; text-align: left; color: var(--ink); box-shadow: none; font: inherit; transition: background .12s ease;
+  display: flex; flex-direction: column; align-items: stretch; box-sizing: border-box; justify-content: flex-start; gap: 3px; min-width: 0; min-height: var(--cell-height); border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; padding: 7px; background: transparent; text-align: left; color: var(--ink); box-shadow: none; font: inherit; transition: background .12s ease;
 }
 .day:nth-child(7n) { border-right: 0; }
 .day:nth-last-child(-n+7) { border-bottom: 0; }
@@ -69,6 +72,11 @@ header .btn-primary:hover { background: #174f38; }
 button.day:hover { background: #eaf0e5; box-shadow: none; }
 .day.today { color: var(--forest); }
 .day.selected { background: #e6efdf; box-shadow: inset 0 0 0 1.5px #598667; }
+.day.is-open { cursor: pointer; }
+.day.is-open:hover { background: #eaf0e5; }
+.day.is-open:active { background: #dce8d8; transform: none; }
+.day.is-closed { color: #788579; background: #f3f5ef; opacity: 1; cursor: default; }
+.day.is-closed :is(.day-week-tag,.day-holiday-label,.day-event-pill) { display: none; }
 .day:focus-visible { outline-offset: -3px; }
 .day-number { display: inline-grid; place-items: center; align-self: start; min-width: 25px; height: 24px; margin: 0; padding: 0; font: 600 15px/1 var(--sans); font-variant-numeric: tabular-nums; }
 .day.today .day-number { border-radius: 50%; background: var(--forest); color: white; }
@@ -77,6 +85,7 @@ button.day:hover { background: #eaf0e5; box-shadow: none; }
 .day.has-events::after { display: none; }
 .day-events { gap: 2px; }
 .day-event-pill { display: block; padding: 1px 5px; border-radius: 3px; text-align: left; font-size: 10px; }
+.pill-deadline { color: #6f511b; background: #f0e6c4; }
 .pill-event { color: #31533d; background: #dbe8d6; }
 .pill-exam { color: #854424; background: #f4dbc8; }
 .day-holiday-label { display: block; position: static; padding: 0 2px; background: transparent; color: #88583c !important; font-size: 9px; }
@@ -101,6 +110,8 @@ button.day:hover { background: #eaf0e5; box-shadow: none; }
 .events-list { gap: 9px; overflow: visible; max-height: none; }
 .agenda-item { border-top: 1px solid var(--line); padding: 12px 0 1px 10px; position: relative; overflow-wrap: anywhere; }
 .agenda-item::before { content:''; position: absolute; left: 0; top: 15px; height: 22px; width: 3px; border-radius: 2px; background: #689078; }
+.agenda-item[data-kind=deadline]::before { background: #ac873e; }
+.agenda-item .event-notes { white-space: pre-wrap; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .agenda-item[data-kind=exam]::before { background: #bd7443; }
 .agenda-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
 .agenda-meta time { color: var(--forest); font-weight: 650; }
@@ -133,7 +144,7 @@ button.day:hover { background: #eaf0e5; box-shadow: none; }
   .month-kicker { font-size: 10px; }
   .month-context { font-size: 11px; }
   .calendar-header { padding: 12px; min-height: auto; }
-  .days { grid-auto-rows: minmax(56px,auto); }
+  .days { grid-auto-rows: minmax(var(--cell-height),auto); --cell-height: 56px; }
   .day, .day:is(.other-month,.past,.today,.selected,.holiday,.exam,.independent,.makeup) { padding: 4px 2px; }
   .day-week-tag { font-size: 7px; top: 4px; right: 2px; }
   .day-number { font-size: 13px; min-width: 22px; height: 22px; }
