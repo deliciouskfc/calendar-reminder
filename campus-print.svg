@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 445" fill="none" aria-hidden="true">
+  <defs>
+    <pattern id="sun-lines" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 5.5H6" stroke="#89452f" stroke-width=".8" opacity=".3"/>
+    </pattern>
+    <pattern id="ridge-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <path d="M1 0V8" stroke="#a0bea4" stroke-width="1"/>
+    </pattern>
+    <pattern id="facade" width="12" height="20" patternUnits="userSpaceOnUse">
+      <path d="M3 2v13h4V2z" fill="#385849"/>
+      <path d="M5 2v13" stroke="#a5b89a"/>
+    </pattern>
+    <pattern id="side" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+      <path d="M0 0v8" stroke="#547661" stroke-width="2"/>
+    </pattern>
+    <pattern id="grain" width="11" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="3" r=".5" fill="white" opacity=".45"/><circle cx="8" cy="10" r=".65" fill="#233e32" opacity=".4"/>
+    </pattern>
+    <g id="cypress">
+      <path d="M0 0C-3-12-7-14-5-26c.5-7 1-20 5-32 4 12 5 21 6 31C8-17 5-7 0 0Z" fill="#233e31"/>
+      <path d="M0 4v-43m0 17 3-8m-3 3-2-7" stroke="#8fa081" stroke-width=".9"/>
+    </g>
+    <g id="tree">
+      <path d="M1 0v-26M1-12l-9-10M1-18l7-8" stroke="#3c5243" stroke-width="2"/>
+      <path d="M-15-27c-4-6 0-13 5-15-1-8 8-13 15-10 5 1 8 5 8 10 8 2 9 13 4 18-3 5-12 6-16 3-6 4-14 1-16-6Z" fill="#74917b"/>
+      <path d="M1-15v-28m0 13 8-9m-8 3-5-6" stroke="#3d5e4a" stroke-width="1.5"/>
+    </g>
+    <g id="arcade">
+      <path d="M0 26V0h44v26h-7V14c0-8-8-8-8 0v12h-5V14c0-8-8-8-8 0v12h-5V14c0-8-8-8-8 0v12Z" fill="#e7dfbc"/>
+    </g>
+  </defs>
+  <circle cx="496" cy="94" r="55" fill="#eb9058"/>
+  <circle cx="496" cy="94" r="55" fill="url(#sun-lines)"/>
+  <g stroke="#a6b9a0" opacity=".62" stroke-width="1.4" stroke-linecap="round">
+    <path d="M329 76q6-5 12 0 5-6 11-4m-52 16q4-3 8 .5 4-4.5 8-3.5m50-34q4-4 9 0 3-4 8-3"/>
+  </g>
+  <path d="M0 219c49-23 85-64 136-81 29-10 44-7 72-28l25-17c18-10 28 8 50 15l46 10c27 9 56 36 81 36 43 1 110-74 132-66 14 5 27 20 41 20 21 0 52-19 97-40v230H0Z" fill="#658773"/>
+  <path d="M0 223c76-25 125-73 165-74 49-2 63-44 87-43-44 26-49 57-91 75-33 14-46 30-57 53l-104 39zm360-18c39-42 93-25 126-68 19-24 36-37 52-39-19 18-15 34-41 57-15 14-25 42-30 63Z" fill="url(#ridge-hatch)" opacity=".65"/>
+  <path d="M0 209c77-49 129-34 171-36s68-18 117-13c49 4 72 36 113 36 45 0 56-26 89-36 32-10 79-1 115-27 27-18 49-26 75-19v135H0Z" fill="#90a88b"/>
+  <path d="M0 230c73-15 102-41 146-42 45-1 72 28 117 28 42 0 65-26 111-20 34 5 66 20 98 13 37-7 68-29 115-29 39 0 69 5 93 2v104H0Z" fill="#bbbf98"/>
+  <path d="M0 256c88-15 151-30 226-20 94 13 158 28 241 14 67-12 127-29 213-22v217H0Z" fill="#cfd1aa"/>
+  <path d="M0 288c110-20 191-15 273 4 94 22 175 12 263-4s120-12 144-7v164H0Z" fill="#a8b899"/>
+  <path d="M0 340c98-41 230-24 308 0 67 21 187 13 255-1 43-8 81-10 117-8v114H0Z" fill="#91a88b"/>
+  <g stroke="#d8dabe" fill="none" opacity=".85" stroke-width="1">
+    <path d="M-20 300q119-31 248-9m-218 14q104-22 183-12m356 10q72-17 150-15m-134 20q74-12 134-9m-661 45q100-22 195 3m327-81q72-22 144-19"/>
+  </g>
+  <!-- Low library wing, looking along its south colonnade. -->
+  <path d="m43 254 36-22 151-5-25 20z" fill="#ece6cb"/>
+  <path d="m43 254 162-7v33l-162 12z" fill="#dddbbb"/>
+  <path d="m205 247 25-20v31l-25 22z" fill="#607f68"/>
+  <path d="m49 256 150-6v22l-150 11z" fill="#42604e"/>
+  <g transform="matrix(.98,-.052,0,1,51,255)">
+    <use href="#arcade"/><use href="#arcade" x="44"/><use href="#arcade" x="88"/><path d="M132 26V0h16v26h-3V14c0-8-9-8-9 0v12Z" fill="#e7dfbc"/>
+  </g>
+  <path d="m37 251 166-7 33-22-157 5z" fill="#b97753"/>
+  <path d="m37 251 166-7 33-22M37 251v3l166-7 33-22v-3" fill="#694d3b"/>
+  <!-- Academic block and its stepped observation tower. -->
+  <path d="m252 181 33-27 65 2-28 29z" fill="#e6dfc3"/>
+  <path d="m252 181 70 4v82l-70-9z" fill="#d9d7b6"/>
+  <path d="m322 185 28-29v87l-28 24z" fill="#79947d"/>
+  <path d="m322 185 28-29v87l-28 24z" fill="url(#side)"/>
+  <path d="m260 187 54 3v58l-54-5z" fill="url(#facade)"/>
+  <path d="m269 177 2-26 16-13 34 2v22l-13 17Z" fill="#d8d5b5"/>
+  <path d="m270 152 34 2v25l-35-3z" fill="#f1e8cc"/>
+  <path d="m304 154 17-14v22l-17 17z" fill="#73907a"/>
+  <path d="m268 151 18-16 38 2-19 18z" fill="#675843"/>
+  <path d="m290 139 1-34" stroke="#dcd9b9" stroke-width="1.8"/>
+  <path d="m292 106 17 5-17 4z" fill="#c77f56"/>
+  <path d="m181 258 51-46 249 16-48 57z" fill="#e1dfbd"/>
+  <path d="m181 258 252 27v44l-252-39z" fill="#e8dfbd"/>
+  <path d="m433 285 48-57v38l-48 63z" fill="#7d987e"/>
+  <path d="m433 285 48-57v38l-48 63z" fill="url(#side)"/>
+  <path d="m177 257 54-49 255 16-51 62z" fill="#ddc6a1"/>
+  <path d="m177 257 258 29 51-62v5l-51 63-258-30z" fill="#71654d"/>
+  <path d="m231 212 245 15-43 53-247-25z" fill="#c29a77"/>
+  <g stroke="#ac896a" stroke-width="1">
+    <path d="m234 215 232 14m-235-11 230 14m-234-10 230 14m-235-10 231 14m-236-10 232 14m-238-10 235 14m-239-10 235 15m-240-10 236 15m-242-11 237 16m-242-12 238 17"/>
+  </g>
+  <path d="m189 265 235 28v30l-235-35z" fill="#456657"/>
+  <g transform="matrix(1.05,.145,0,1,191,264)">
+    <use href="#arcade"/><use href="#arcade" x="44"/><use href="#arcade" x="88"/><use href="#arcade" x="132"/><use href="#arcade" x="176"/>
+  </g>
+  <path d="m177 289 257 39 52-65v4l-52 67-257-40z" fill="#627359"/>
+  <path d="m171 295 265 42 49-65-46 73-273-45z" fill="#cdd0a9"/>
+  <path d="M520 237 545 212l94 1-22 30z" fill="#d8d1ad"/>
+  <path d="m520 237 97 6v28l-97-10z" fill="#e2dcbc"/>
+  <path d="m617 243 22-30v25l-22 33z" fill="#65856f"/>
+  <path d="m527 242 82 4v16l-82-7z" fill="url(#facade)"/>
+  <path d="m517 235 26-26 99 2-23 32z" fill="#a77757"/>
+  <g>
+    <use href="#tree" transform="translate(28 287) scale(.86)"/>
+    <use href="#tree" transform="translate(64 306) scale(.62)"/>
+    <use href="#cypress" transform="translate(156 288) scale(.63)"/>
+    <use href="#cypress" transform="translate(146 288) scale(.49)"/>
+    <use href="#cypress" transform="translate(363 211) scale(.55)"/>
+    <use href="#cypress" transform="translate(374 214) scale(.44)"/>
+    <use href="#cypress" transform="translate(501 264) scale(.65)"/>
+    <use href="#cypress" transform="translate(510 261) scale(.45)"/>
+    <use href="#tree" transform="translate(652 256) scale(.8)"/>
+    <use href="#tree" transform="translate(595 317) scale(.64)"/>
+    <use href="#tree" transform="translate(578 325) scale(.83)"/>
+  </g>
+  <path d="M0 389c79-7 128-34 190-46 74-15 150 1 204 19 31 11 63 14 98 13-28 9-77 11-116 1-77-20-132-31-194-16-48 12-91 38-139 54L0 421Z" fill="#ddd7b7"/>
+  <path d="M0 423c85-14 139-50 231-49 100 2 158 30 245 24 88-7 146-44 204-52v99H0Z" fill="#66836b"/>
+  <path d="M0 433c104 4 157-32 251-26 81 6 153 23 240 8 63-10 140-26 189-24v54H0Z" fill="#436453"/>
+  <path d="M-10 413q61-12 131-40m462 18q61-20 111-21m-502 38q22-3 54-1m49 7q32 5 66 6" stroke="#d7cead" opacity=".55"/>
+  <path d="M0 445V292h680v153z" fill="url(#grain)" opacity=".28"/>
+</svg>

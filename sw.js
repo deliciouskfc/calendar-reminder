@@ -1,6 +1,6 @@
 // Service Worker - 离线缓存
-const CACHE = 'calendar-v56';
-const ASSETS = ['./', './index.html', './mobile.html', './manifest.json', './icon-192.png', './icon-512.png', './crest.png', './supabase-js.min.js'];
+const CACHE = 'calendar-planner-v58';
+const ASSETS = ['./', './index.html', './mobile.html', './calendar-core.js', './calendar-view.js', './week-view.js', './planner.css', './planner-secondary.css', './planner-entry.css', './entry-brand.js', './icons.js', './brand.svg', './campus-print.svg', './campus-panorama.svg', './notebook.svg', './manifest.json', './icon-192.png', './icon-512.png', './crest.png', './supabase-js.min.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
@@ -10,7 +10,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE && /^calendar-(?:planner-)?v\d+$/.test(k)).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();

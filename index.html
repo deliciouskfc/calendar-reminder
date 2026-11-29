@@ -24,15 +24,15 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#4f8ef7">
+<meta name="theme-color" content="#25694f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="日历课表">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon-192.png">
+<link rel="icon" href="./brand.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>我的日历 & 课表</title>
+<title>日序 · 校园日历与课表</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -53,7 +53,7 @@
 
   /* ===== Header ===== */
   header {
-    background: linear-gradient(135deg, #5a6fd6 0%, #6a4f9e 100%);
+    background: linear-gradient(135deg, #25694f 0%, #526c5d 100%);
     color: #fff;
     padding: 16px 28px;
     display: flex;
@@ -78,7 +78,7 @@
   .btn:hover { background: rgba(255,255,255,0.3); }
   /* 检查更新按钮（渐变高亮款） */
   .btn.btn-update {
-    background: linear-gradient(135deg, #5a6fd6, #6a4f9e);
+    background: #25694f;
     color: #fff;
     border: none;
     font-weight: 600;
@@ -111,9 +111,9 @@
     transition: all 0.15s;
     position: relative;
   }
-  .view-tab:hover { color: #5a6fd6; background: #f5f6fa; }
+  .view-tab:hover { color: #25694f; background: #f5f6fa; }
   .view-tab.active {
-    color: #5a6fd6;
+    color: #25694f;
     background: #f5f6fa;
     font-weight: 600;
   }
@@ -124,7 +124,7 @@
     left: 10%;
     right: 10%;
     height: 3px;
-    background: linear-gradient(90deg, #5a6fd6, #6a4f9e);
+    background: linear-gradient(90deg, #25694f, #526c5d);
     border-radius: 3px 3px 0 0;
   }
 
@@ -209,7 +209,7 @@
     border-radius: 8px;
     cursor: pointer;
     font-size: 16px;
-    color: #5a6fd6;
+    color: #25694f;
     transition: background 0.15s;
   }
   .nav-btn:hover { background: #e2e5f0; }
@@ -250,7 +250,7 @@
     overflow: hidden;
   }
   .day:hover {
-    border-color: #5a6fd6;
+    border-color: #25694f;
     box-shadow: 0 2px 8px rgba(90,111,214,0.15);
   }
   .day.other-month { background: #fafbfc; color: #cbd5db; }
@@ -258,11 +258,11 @@
   .day.past:hover { border-color: #eef0f5; box-shadow: none; }
   .day.today {
     background: linear-gradient(135deg, rgba(90,111,214,0.1), rgba(106,79,158,0.1));
-    border-color: #5a6fd6;
+    border-color: #25694f;
     font-weight: 700;
   }
   .day.selected {
-    border-color: #6a4f9e;
+    border-color: #526c5d;
     box-shadow: 0 0 0 2px rgba(106,79,158,0.18);
   }
   .day.has-events::after {
@@ -280,17 +280,13 @@
     background: linear-gradient(135deg, #ffeaea, #ffd6d6);
     border-color: #f5b7b1;
   }
-  .day.holiday .day-number::before {
-    content: '🏖 ';
-  }
+
   /* 考试期底色 */
   .day.exam {
     background: linear-gradient(135deg, #fef9e7, #fdebd0);
     border-color: #f5cba7;
   }
-  .day.exam .day-number::before {
-    content: '📝 ';
-  }
+
   /* 独立探索期 */
   .day.independent {
     background: linear-gradient(135deg, #e8f8f5, #d1f2eb);
@@ -301,9 +297,7 @@
     background: linear-gradient(135deg, #f5eef8, #e8daef);
     border-color: #d2b4de;
   }
-  .day.makeup .day-number::before {
-    content: '🔄 ';
-  }
+
   /* 周次标签 - 移到右上角避免与日期重叠 */
   .day-week-tag {
     position: absolute;
@@ -376,7 +370,7 @@
     display: none;
     margin-bottom: 12px;
     padding: 6px 10px;
-    background: #5a6fd6;
+    background: #25694f;
     color: #fff;
     border: none;
     border-radius: 6px;
@@ -391,14 +385,14 @@
     background: #fff;
     border-radius: 8px;
     padding: 10px 12px;
-    border-left: 3px solid #5a6fd6;
+    border-left: 3px solid #25694f;
     box-shadow: 0 1px 4px rgba(0,0,0,0.04);
   }
   .event-card.exam { border-left-color: #e74c3c; }
   .event-card.course { border-left-color: #2e7d32; }
   .event-title { font-weight: 600; font-size: 13px; margin-bottom: 2px; color: #2c3e50; }
   .event-time { font-size: 11px; color: #7f8c8d; }
-  .event-location { font-size: 11px; color: #5a6fd6; margin-top: 1px; }
+  .event-location { font-size: 11px; color: #25694f; margin-top: 1px; }
   .event-actions {
     margin-top: 6px;
     display: flex;
@@ -411,7 +405,7 @@
     border-radius: 5px;
     font-size: 11px;
     cursor: pointer;
-    color: #5a6fd6;
+    color: #25694f;
   }
   .event-actions button:hover { background: #e2e5f0; }
   .event-actions .delete-btn { background: #fde8e7; color: #e74c3c; }
@@ -517,7 +511,7 @@
   .tt-header.weekend { color: #c0392b; }
   .tt-header.today-col {
     background: linear-gradient(180deg, #d4e4ff, #e8edf5);
-    color: #5a6fd6;
+    color: #25694f;
     font-weight: 700;
   }
   .tt-header-date {
@@ -566,7 +560,7 @@
     cursor: grabbing;
   }
   .tt-drop-target {
-    outline: 2px dashed #5a6fd6;
+    outline: 2px dashed #25694f;
     outline-offset: -2px;
     filter: brightness(0.96);
   }
@@ -588,7 +582,7 @@
   .btn-tool {
     background: #fff;
     border: 1px solid #d5d9e2;
-    color: #5a6fd6;
+    color: #25694f;
     font-size: 12px;
     padding: 5px 12px;
     border-radius: 7px;
@@ -596,7 +590,7 @@
     font-weight: 600;
     transition: all 0.15s;
   }
-  .btn-tool:hover { background: #f0f2fa; border-color: #5a6fd6; }
+  .btn-tool:hover { background: #f0f2fa; border-color: #25694f; }
   .btn-tool.danger { color: #e74c3c; }
   .btn-tool.danger:hover { background: #fdf0ef; border-color: #e74c3c; }
   .tt-select { padding: 5px 8px; font-size: 12px; border: 1px solid #dfe2eb; border-radius: 8px; background: #fff; color: #2c3550; max-width: 160px; }
@@ -650,7 +644,8 @@
   .drop-item.checked .drop-checkbox {
     background: #e74c3c; border-color: #e74c3c; color: #fff;
   }
-  .drop-item.checked .drop-checkbox::after { content: '✓'; font-size: 13px; font-weight: 700; }
+  .drop-checkbox .ui-icon { visibility: hidden; }
+  .drop-item.checked .drop-checkbox .ui-icon { visibility: visible; }
   .drop-info { flex: 1; min-width: 0; }
   .drop-name { font-size: 13px; font-weight: 600; color: #2c3e50; }
   .drop-meta { font-size: 11px; color: #95a5a6; margin-top: 1px; }
@@ -665,9 +660,9 @@
   }
   .wd-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
   .wd-chip:has(input:checked) {
-    background: #5a6fd6; border-color: #5a6fd6; color: #fff;
+    background: #25694f; border-color: #25694f; color: #fff;
   }
-  .wd-chip:hover { border-color: #5a6fd6; }
+  .wd-chip:hover { border-color: #25694f; }
   /* ===== Toast 提示 ===== */
   .app-toast {
     position: fixed; left: 50%; bottom: 48px;
@@ -784,7 +779,7 @@
   }
   .form-group input:focus, .form-group select:focus {
     outline: none;
-    border-color: #5a6fd6;
+    border-color: #25694f;
     box-shadow: 0 0 0 3px rgba(90,111,214,0.12);
     background: #fff;
   }
@@ -847,13 +842,7 @@
   }
 
   /* 课程块有 url 时显示小链接图标 */
-  .tt-course.has-url::after {
-    content: '🔗';
-    position: absolute;
-    top: 2px;
-    right: 4px;
-    font-size: 9px;
-  }
+
 
   /* ===== 课件文件 ===== */
   .cc-file-badge {
@@ -911,7 +900,7 @@
   .splash-screen {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(135deg, #4f2e7e 0%, #6a4f9e 50%, #8e44ad 100%);
+    background: linear-gradient(135deg, #4f2e7e 0%, #526c5d 50%, #8e44ad 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -966,7 +955,7 @@
   /* ===== 密码锁 ===== */
   #lockOverlay {
     position: fixed; inset: 0; z-index: 9999;
-    background: linear-gradient(160deg, #4f8ef7, #6a4f9e);
+    background: linear-gradient(160deg, #387d5c, #526c5d);
     display: flex; align-items: center; justify-content: center;
     padding: 20px;
   }
@@ -984,13 +973,13 @@
     padding: 12px 14px; border: 1.5px solid #dfe3ee; border-radius: 10px;
     font-size: 16px; margin-top: 10px; text-align: center; letter-spacing: 2px;
   }
-  .lock-input:focus { outline: none; border-color: #4f8ef7; background: #f8faff; }
+  .lock-input:focus { outline: none; border-color: #387d5c; background: #f8faff; }
   .lock-err { min-height: 18px; font-size: 12px; color: #e74c3c; margin-top: 8px; }
   .lock-stay { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; font-size: 12px; color: #6b7488; cursor: pointer; user-select: none; }
-  .lock-stay input { accent-color: #4f8ef7; width: 15px; height: 15px; margin: 0; cursor: pointer; }
+  .lock-stay input { accent-color: #387d5c; width: 15px; height: 15px; margin: 0; cursor: pointer; }
   .lock-btn {
     width: 100%; margin-top: 6px; padding: 12px; border: none; border-radius: 10px;
-    background: linear-gradient(135deg, #4f8ef7, #6a4f9e); color: #fff;
+    background: linear-gradient(135deg, #387d5c, #526c5d); color: #fff;
     font-size: 15px; font-weight: 600; cursor: pointer;
     box-shadow: 0 4px 14px rgba(79, 142, 247, 0.35);
   }
@@ -1006,15 +995,20 @@
   /* 账户信息条（更新日志弹窗内） */
   .account-bar { text-align: center; font-size: 12px; color: #8a93a8; padding: 8px 0 2px; border-top: 1px solid #eef0f6; margin-top: 10px; }
 </style>
+<link rel="stylesheet" href="./planner.css">
+<link rel="stylesheet" href="./planner-secondary.css">
+<link rel="stylesheet" href="./planner-entry.css">
+<script defer src="./entry-brand.js"></script>
 </head>
 <body>
+<script src="./icons.js"></script>
 <!-- 密码锁（首次设置 / 每次新会话解锁） -->
 <div id="lockOverlay" class="hidden"></div>
 <!-- 开屏动画（图标随上次登录账户，见 applySplashIcon） -->
 <div id="splashScreen" class="splash-screen">
   <div class="splash-content">
-    <img id="splashCrest" src="./crest.png" alt="校徽" class="splash-crest">
-    <h1 class="splash-title">我的日历 & 课表</h1>
+    <img id="splashCrest" src="./brand.svg" alt="应用图标" class="splash-crest">
+    <h1 class="splash-title">日序</h1>
     <p class="splash-sub" id="splashSub">CUHK-Shenzhen 2026-27</p>
   </div>
 </div>
@@ -1032,29 +1026,38 @@
 </script>
 <div class="container">
   <header>
-    <h1>📅 我的日历 & 课表</h1>
+    <div class="app-wordmark"><img src="./brand.svg" class="brand-glyph" alt=""><h1>日序</h1><span class="app-descriptor">校园日历</span></div>
+  <nav class="view-tabs" aria-label="日历视图">
+    <button class="view-tab active" data-view="calendar"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-calendar"></use></svg> 月历</button>
+    <button class="view-tab" data-view="schedule"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-week"></use></svg> 周课表</button>
+  </nav>
     <div class="header-actions" style="flex-wrap:wrap;">
-      <button class="btn" id="todayBtn">今天</button>
-      <button class="btn" id="refreshPageBtn">🔄 刷新</button>
-      <button class="btn" id="changelogBtn">📜 更新日志</button>
-      <button class="btn" id="msgBoardTopBtn" style="display:none; position:relative;">💬 留言<span id="msgTopBadge" style="display:none; position:absolute; top:-6px; right:-6px; min-width:18px; height:18px; border-radius:9px; background:#e74c3c; color:#fff; font-size:11px; font-weight:700; align-items:center; justify-content:center; padding:0 4px; box-shadow:0 1px 4px rgba(0,0,0,0.25);">0</span></button>
-      <button class="btn btn-primary" id="addBtn">+ 新增</button>
+      <button class="btn" id="todayBtn"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-today"></use></svg> 今天</button>
+      <button class="btn" id="refreshPageBtn" title="刷新页面"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-refresh"></use></svg> 刷新</button>
+      <button class="btn" id="changelogBtn" title="更新日志"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-history"></use></svg> 更新日志</button>
+      <button class="btn" id="msgBoardTopBtn" style="display:none; position:relative;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-chat"></use></svg> 留言<span id="msgTopBadge" style="display:none; position:absolute; top:-6px; right:-6px; min-width:18px; height:18px; border-radius:9px; background:#e74c3c; color:#fff; font-size:11px; font-weight:700; align-items:center; justify-content:center; padding:0 4px; box-shadow:0 1px 4px rgba(0,0,0,0.25);">0</span></button>
+      <button class="btn btn-primary" id="addBtn"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-plus"></use></svg> 新增</button>
     </div>
   </header>
 
-  <div class="view-tabs">
-    <button class="view-tab active" data-view="calendar">🗓 日历</button>
-    <button class="view-tab" data-view="schedule">📚 课表</button>
-  </div>
+
 
   <!-- ===== CALENDAR VIEW ===== -->
   <div class="main" id="calendarView">
+    <section class="month-cover" aria-label="月份概览">
+      <div class="month-copy">
+        <div class="month-kicker" id="monthKicker"></div>
+        <h2 class="month-title" id="calendarTitle"></h2>
+        <div class="month-context"><svg class="ui-icon" aria-hidden="true"><use href="#ui-book"></use></svg><span id="monthContext"></span></div>
+      </div>
+    </section>
     <div class="calendar-section">
       <div class="calendar-header">
-        <div class="calendar-title" id="calendarTitle">2026年9月</div>
+        <div class="calendar-header-left"><h2 class="calendar-title">月度安排</h2>
+          <div class="month-legend" aria-label="日历图例"><span><i></i>事项</span><span><i></i>考试</span></div></div>
         <div class="nav-buttons">
-          <button class="nav-btn" id="prevBtn">‹</button>
-          <button class="nav-btn" id="nextBtn">›</button>
+          <button class="nav-btn" id="prevBtn" aria-label="上个月"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-left"></use></svg></button>
+          <button class="nav-btn" id="nextBtn" aria-label="下个月"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-right"></use></svg></button>
         </div>
       </div>
       <div class="weekdays">
@@ -1070,9 +1073,10 @@
     </div>
 
     <div class="events-section">
-      <h2>📋 当日事项</h2>
+      <div class="agenda-heading"><svg class="ui-icon" aria-hidden="true"><use href="#ui-today"></use></svg><h2>当日安排</h2></div>
       <div class="selected-date-label" id="selectedDateLabel"></div>
-      <button class="jump-schedule-btn" id="jumpScheduleBtn">📚 查看本周课表 →</button>
+      <button class="jump-schedule-btn" id="jumpScheduleBtn">查看本周课表 <svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-arrow"></use></svg></button>
+      <div id="plannerInsights" class="planner-insights"></div>
       <div class="events-list" id="eventsList"></div>
     </div>
   </div>
@@ -1081,40 +1085,40 @@
   <div id="scheduleView" class="hidden">
     <div class="schedule-section">
       <div class="schedule-header">
-        <div class="schedule-title">📚 每周课程表</div>
+        <div class="schedule-title"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-book"></use></svg> 每周课程表</div>
         <div class="schedule-tools">
-          <button class="btn-tool danger" id="clearCoursesBtn">🗑 退课</button>
-          <button class="btn-tool" id="restoreCoursesBtn">➕ 加课</button>
-          <button class="btn-tool" id="refreshSchedBtn">🔄 刷新课表</button>
-          <button class="btn-tool" id="undoBtn" style="display:none;">↩ 撤销</button>
+          <button class="btn-tool danger" id="clearCoursesBtn"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-trash"></use></svg> 退课</button>
+          <button class="btn-tool" id="restoreCoursesBtn"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-plus"></use></svg> 加课</button>
+          <button class="btn-tool" id="refreshSchedBtn"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-refresh"></use></svg> 刷新课表</button>
+          <button class="btn-tool" id="undoBtn" style="display:none;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-undo"></use></svg> 撤销</button>
           <div class="more-menu-wrap" id="moreMenuWrap">
-            <button class="btn-tool" id="moreMenuBtn">☰ 更多 ▾</button>
+            <button class="btn-tool" id="moreMenuBtn"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-more"></use></svg> 更多</button>
             <div class="more-dropdown" id="moreDropdown" style="display:none;">
               <div class="more-row" id="moreTTRow" style="display:none;">
-                <label>📚 课表：</label>
+                <label><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-book"></use></svg> 课表：</label>
                 <select class="tt-select" id="ttSelect"></select>
               </div>
-              <button class="more-item" id="ttNewBtn" style="display:none;">➕ 新建课表</button>
-              <button class="more-item" id="ttRenameBtn" style="display:none;">✏️ 重命名课表</button>
-              <button class="more-item danger" id="ttDeleteBtn" style="display:none;">🗑 删除课表</button>
+              <button class="more-item" id="ttNewBtn" style="display:none;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-plus"></use></svg> 新建课表</button>
+              <button class="more-item" id="ttRenameBtn" style="display:none;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-edit"></use></svg> 重命名课表</button>
+              <button class="more-item danger" id="ttDeleteBtn" style="display:none;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-trash"></use></svg> 删除课表</button>
               <div class="more-sep"></div>
-              <button class="more-item" id="calSettingsBtn" style="display:none;">📅 校历设置</button>
-              <button class="more-item" id="iconSettingsBtn" style="display:none;">🖼 自定义开屏图标</button>
-              <button class="more-item" id="tutorialBtn">❓ 使用教程</button>
-              <button class="more-item" id="msgBoardBtn" style="display:none;">💬 留言板</button>
-              <button class="more-item" id="adminUsersBtn" style="display:none;">👥 用户管理</button>
+              <button class="more-item" id="calSettingsBtn" style="display:none;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-calendar"></use></svg> 校历设置</button>
+              <button class="more-item" id="iconSettingsBtn" style="display:none;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-image"></use></svg> 自定义开屏图标</button>
+              <button class="more-item" id="tutorialBtn"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-help"></use></svg> 使用教程</button>
+              <button class="more-item" id="msgBoardBtn" style="display:none;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-chat"></use></svg> 留言板</button>
+              <button class="more-item" id="adminUsersBtn" style="display:none;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-users"></use></svg> 用户管理</button>
               <div class="more-sep"></div>
-              <button class="more-item danger" id="logoutBtn2" style="display:none;">⏻ 退出登录</button>
+              <button class="more-item danger" id="logoutBtn2" style="display:none;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-exit"></use></svg> 退出登录</button>
             </div>
           </div>
         </div>
         <div class="schedule-nav">
-          <button class="nav-btn" id="schPrevBtn">‹</button>
+          <button class="nav-btn" id="schPrevBtn" aria-label="上一周"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-left"></use></svg></button>
           <span class="week-label" id="weekLabel"></span>
-          <button class="nav-btn" id="schNextBtn">›</button>
+          <button class="nav-btn" id="schNextBtn" aria-label="下一周"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-right"></use></svg></button>
         </div>
       </div>
-      <div class="tt-grid" id="ttGrid"></div>
+      <div class="timetable-scroll" tabindex="0" role="region" aria-label="周课表，可横向滚动"><div class="tt-grid" id="ttGrid"></div></div>
       <div class="tt-legend" id="ttLegend"></div>
     </div>
   </div>
@@ -1196,7 +1200,7 @@
 <!-- 退课弹窗 -->
 <div class="modal-overlay" id="dropOverlay">
   <div class="modal">
-    <h3>🗑 退课 — 勾选要退掉的课程</h3>
+    <h3><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-trash"></use></svg> 退课 — 勾选要退掉的课程</h3>
     <div class="drop-list" id="dropList"></div>
     <div class="modal-actions">
       <button class="btn" id="dropCancelBtn">取消</button>
@@ -1208,7 +1212,7 @@
 <!-- 加课弹窗 -->
 <div class="modal-overlay" id="addCourseOverlay">
   <div class="modal">
-    <h3>➕ 新增课程</h3>
+    <h3><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-plus"></use></svg> 新增课程</h3>
     <div class="form-group">
       <label>课程名称</label>
       <input type="text" id="newCourseName" placeholder="例如：CSC 1001-L02">
@@ -1262,9 +1266,9 @@
 <!-- 课件文件管理弹窗 -->
 <div class="modal-overlay" id="fileOverlay">
   <div class="modal" style="max-width:520px;">
-    <h3 id="fileSheetTitle">📎 课件文件</h3>
+    <h3 id="fileSheetTitle"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-attach"></use></svg> 课件文件</h3>
     <div class="file-list" id="fileList"></div>
-    <button class="btn-file-add" id="fileAddBtn">＋ 添加课件文件（可多选）</button>
+    <button class="btn-file-add" id="fileAddBtn"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-plus"></use></svg> 添加课件文件（可多选）</button>
     <input type="file" id="filePickInput" multiple style="display:none"
            accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.csv,.txt,.md,.zip,.rar,.7z,image/*,audio/*,video/*">
     <div class="storage-info" id="storageInfo"></div>
@@ -1278,19 +1282,22 @@
 <!-- 更新日志弹窗 -->
 <div class="modal-overlay" id="changelogOverlay">
   <div class="modal">
-    <h3>📜 更新日志</h3>
+    <h3><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-history"></use></svg> 更新日志</h3>
     <div class="changelog-list" id="changelogList"></div>
     <div class="account-bar" id="accountBar"></div>
     <div class="modal-actions">
-      <button class="btn btn-update" id="checkUpdateBtn">🔄 检查更新</button>
-      <button class="btn" id="msgBoardBtn2" style="display:none;">💬 留言板</button>
-      <button class="btn" id="logoutBtn" style="display:none;">⏻ 退出登录</button>
+      <button class="btn btn-update" id="checkUpdateBtn"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-refresh"></use></svg> 检查更新</button>
+      <button class="btn" id="msgBoardBtn2" style="display:none;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-chat"></use></svg> 留言板</button>
+      <button class="btn" id="logoutBtn" style="display:none;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-exit"></use></svg> 退出登录</button>
       <button class="btn btn-primary" id="changelogCloseBtn">关闭</button>
     </div>
   </div>
 </div>
 
 <!-- Supabase 库：优先本地同域加载（秒开 + SW 离线缓存），失败再回退 jsdelivr CDN -->
+<script src="./calendar-core.js"></script>
+<script src="./calendar-view.js"></script>
+<script src="./week-view.js"></script>
 <script src="./supabase-js.min.js"></script>
 <script>window.supabase || document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>');</script>
 <script>
@@ -1319,7 +1326,7 @@ let activeTimetableId = null;
 let events = [];        // 日程事件（exam / event，含具体日期）
 let courses = [];       // 课程（course，按 weekday 重复）
 let currentView = new Date();
-let selectedDate = null;
+let selectedDate = new Date(currentView);
 let editingId = null;
 let editingKind = null; // 'event' | 'course'
 let scheduleWeekOffset = 0;
@@ -1334,70 +1341,70 @@ let undoStack = [];
 // 更新日志
 const CHANGELOG = [
   { version: 'v2.12.0', date: '2026-09-16', items: [
-    '🔐 新增「保持登录」：登录时勾选后，以后打开应用免输密码直接进入课表',
-    '🚪 退出登录或切换账号会取消保持登录，下次需重新输密码'
+    '新增「保持登录」：登录时勾选后，以后打开应用免输密码直接进入课表',
+    '退出登录或切换账号会取消保持登录，下次需重新输密码'
   ]},
   { version: 'v2.11.6', date: '2026-09-09', items: [
-    '⚡ 性能优化：Supabase 库改为本站同域托管 + 离线缓存，不再卡在 jsdelivr CDN 加载',
-    '🔗 新增 API 预连接，登录和云同步更快'
+    '性能优化：Supabase 库改为本站同域托管 + 离线缓存，不再卡在 jsdelivr CDN 加载',
+    '新增 API 预连接，登录和云同步更快'
   ]},
   { version: 'v2.11.5', date: '2026-09-09', items: [
-    '📱 iPad/iPhone 上点击 PDF 等文件直接在 Safari 中预览打开（按钮显示「📂 打开」）',
-    '📤 预览时可点右上角分享按钮「存储到文件」或用其他 App 打开'
+    'iPad/iPhone 上点击 PDF 等文件直接在 Safari 中预览打开（按钮显示「打开」）',
+    '预览时可点右上角分享按钮「存储到文件」或用其他 App 打开'
   ]},
   { version: 'v2.11.4', date: '2026-09-09', items: [
-    '🖼 留言图片消息新增「⬇ 下载」按钮，可一键保存原图',
-    '⬇️ 统一文件/图片下载方式，跨域也能正常下载并保留原文件名'
+    '留言图片消息新增「下载」按钮，可一键保存原图',
+    '统一文件/图片下载方式，跨域也能正常下载并保留原文件名'
   ]},
   { version: 'v2.11.2', date: '2026-09-09', items: [
-    '🐛 紧急修复：上一版一处语法错误导致开屏卡死',
-    '🛡 新增独立兜底脚本：即使主脚本异常，开屏最多 6 秒自动消失'
+    '紧急修复：上一版一处语法错误导致开屏卡死',
+    '新增独立兜底脚本：即使主脚本异常，开屏最多 6 秒自动消失'
   ]},
   { version: 'v2.11.1', date: '2026-09-09', items: [
-    '👥 用户管理从留言板底部移至「☰ 更多」菜单',
-    '🪟 用户管理改为独立弹窗，不再被留言板轮询打断',
-    '🐛 修复查看用户课表时被自动返回留言板主页的 bug'
+    '用户管理从留言板底部移至「更多」菜单',
+    '用户管理改为独立弹窗，不再被留言板轮询打断',
+    '修复查看用户课表时被自动返回留言板主页的 bug'
   ]},
   { version: 'v2.11.0', date: '2026-09-09', items: [
-    '💬 留言板新增发送图片和文件功能',
-    '📎 支持图片/PDF/文档/压缩包等，单文件最大 50MB',
-    '🖼 图片消息直接在气泡内预览，点击放大；文件可一键下载',
-    '↪️ 长按/右键文件消息可复制链接或转发给其他联系人'
+    '留言板新增发送图片和文件功能',
+    '支持图片/PDF/文档/压缩包等，单文件最大 50MB',
+    '图片消息直接在气泡内预览，点击放大；文件可一键下载',
+    '长按/右键文件消息可复制链接或转发给其他联系人'
   ]},
   { version: 'v2.10.1', date: '2026-09-09', items: [
-    '💬 留言板新增长按（手机）/ 右键（电脑）消息菜单',
-    '📋 一键复制留言内容到剪贴板',
-    '↪️ 转发留言给其他用户：自动带入「转发自某人」内容，可编辑后发送'
+    '留言板新增长按（手机）/ 右键（电脑）消息菜单',
+    '一键复制留言内容到剪贴板',
+    '转发留言给其他用户：自动带入「转发自某人」内容，可编辑后发送'
   ]},
   { version: 'v2.10.0', date: '2026-09-09', items: [
-    '🖥 电脑端新增「📎 课件文件」：点击课程块即可上传 PDF / PPT / DOC / 图片等，与手机端功能一致',
-    '☁️ 课件云存储改用 Supabase 云端：随账户自动跨设备同步，无需 GitHub Token，单文件支持到 50MB',
-    '🐛 修复手机端上传课件「同步到云端失败」：旧 GitHub 仓库接口有 1MB 上限且需手动配置 Token，现已彻底移除'
+    '电脑端新增「课件文件」：点击课程块即可上传 PDF / PPT / DOC / 图片等，与手机端功能一致',
+    '课件云存储改用 Supabase 云端：随账户自动跨设备同步，无需 GitHub Token，单文件支持到 50MB',
+    '修复手机端上传课件「同步到云端失败」：旧 GitHub 仓库接口有 1MB 上限且需手动配置 Token，现已彻底移除'
   ]},
   { version: 'v2.9.2', date: '2026-09-09', items: [
-    '🔄 新增横竖屏自适应：平板横屏左右双栏等高铺满，竖屏自动切为单列卡片布局（日期格子不再被拉得超高）',
-    '🐛 修复电脑端「🖼 自定义开屏图标」等账户按钮在课表为空时不显示的问题——现在只要登录即可见'
+    '新增横竖屏自适应：平板横屏左右双栏等高铺满，竖屏自动切为单列卡片布局（日期格子不再被拉得超高）',
+    '修复电脑端「自定义开屏图标」等账户按钮在课表为空时不显示的问题——现在只要登录即可见'
   ]},
   { version: 'v2.9.1', date: '2026-09-09', items: [
-    '📐 修复平板横屏日历过扁：左月历与右侧当日详情两栏等高撑满，日期格子 6 行均分，不再挤在顶部',
-    '🔄 课表工具栏新增「刷新课表」：一键强制从云端拉取当前账号课表与校历',
-    '🐛 修复切换账号登录后仍显示上一个账号课表的问题：登录与刷新一律以云端数据为准覆盖本机'
+    '修复平板横屏日历过扁：左月历与右侧当日详情两栏等高撑满，日期格子 6 行均分，不再挤在顶部',
+    '课表工具栏新增「刷新课表」：一键强制从云端拉取当前账号课表与校历',
+    '修复切换账号登录后仍显示上一个账号课表的问题：登录与刷新一律以云端数据为准覆盖本机'
   ]},
   { version: 'v2.9.0', date: '2026-09-09', items: [
-    '🎨 开屏图标关联账户：登录后开屏动画显示该账户自己的图标，未上传则默认 CUHK 校徽；下次打开按"上一次登录的账户"显示',
-    '「☰ 更多」新增「🖼 自定义开屏图标」：任选图片自动裁剪压缩上传，也可一键恢复默认',
-    '🗓 日历改为左月历 + 右侧当日详情布局，不点选时右侧默认显示今天；桌面与平板横屏分栏更均匀（手机竖屏保持上下排列）'
+    '开屏图标关联账户：登录后开屏动画显示该账户自己的图标，未上传则默认 CUHK 校徽；下次打开按"上一次登录的账户"显示',
+    '「更多」新增「自定义开屏图标」：任选图片自动裁剪压缩上传，也可一键恢复默认',
+    '日历改为左月历 + 右侧当日详情布局，不点选时右侧默认显示今天；桌面与平板横屏分栏更均匀（手机竖屏保持上下排列）'
   ]},
   { version: 'v2.8.1', date: '2026-09-08', items: [
-    '🔒 删除留言权限收紧：仅 2214077724@qq.com（超级管理员）可长按/右键删除单条留言、清空会话及清空全部聊天记录',
+    '删除留言权限收紧：仅 2214077724@qq.com（超级管理员）可长按/右键删除单条留言、清空会话及清空全部聊天记录',
     '服务端 RLS 策略同步收紧，其他管理员（含 3057278447）不再显示删除/清空按钮'
   ]},
   { version: 'v2.8.0', date: '2026-09-08', items: [
     '管理员可长按（手机）/右键（电脑）删除任意单条留言，双方界面实时同步消失',
-    '管理员新增「🗑 清空」按钮：清空与某人的全部聊天；「🗑 清空全部」：一键清空自己的全部聊天记录（双确认）'
+    '管理员新增「清空」按钮：清空与某人的全部聊天；「清空全部」：一键清空自己的全部聊天记录（双确认）'
   ]},
   { version: 'v2.7.3', date: '2026-09-08', items: [
-    '🔥 修复根因：Service Worker 误缓存了 Supabase API 响应，导致留言轮询永远读到旧数据（气泡消失、推送“失效”、重登才恢复均由此引起）',
+    '修复根因：Service Worker 误缓存了 Supabase API 响应，导致留言轮询永远读到旧数据（气泡消失、推送“失效”、重登才恢复均由此引起）',
     '现在 API 请求完全不经过离线缓存，仅缓存本站静态资源'
   ]},
   { version: 'v2.7.2', date: '2026-09-08', items: [
@@ -1429,15 +1436,15 @@ const CHANGELOG = [
   ]},
   { version: 'v2.5.0', date: '2026-09-08', items: [
     '留言实时读取：打开会话、发送留言立即显示，轮询加快到 20 秒',
-    '右上角新增「💬 留言」入口（日志旁），红色数字显示未读留言数',
-    '顶部新增「🔄 刷新」按钮，切换账户后一键刷新课表数据'
+    '右上角新增「留言」入口（日志旁），红色数字显示未读留言数',
+    '顶部新增「刷新」按钮，切换账户后一键刷新课表数据'
   ]},
   { version: 'v2.4.1', date: '2026-09-08', items: [
-    '「📜 日志」弹窗新增「💬 留言板」按钮，日历页也能直接进入留言板',
-    '管理员入口路径：留言板底部「👥 用户管理」'
+    '「日志」弹窗新增「留言板」按钮，日历页也能直接进入留言板',
+    '管理员入口路径：留言板底部「用户管理」'
   ]},
   { version: 'v2.4.0', date: '2026-09-08', items: [
-    '新增 💬 留言板：管理员可给任何用户留言，对方可回复',
+    '新增 留言板：管理员可给任何用户留言，对方可回复',
     '留言板未读数角标提醒，60 秒自动刷新',
     '管理员可在「用户管理」查看所有注册账户及其课表（只读）',
     '普通用户可一键联系管理员'
@@ -1448,12 +1455,12 @@ const CHANGELOG = [
     '弹窗 z-index 提到 99999，确保在最顶层显示'
   ]},
   { version: 'v2.3.1', date: '2026-09-08', items: [
-    '工具栏重新设计：次要功能收进「☰ 更多」折叠菜单',
+    '工具栏重新设计：次要功能收进「更多」折叠菜单',
     '所有按钮改为图标 + 文字，不再使用纯抽象图标',
     '修复课表选择和使用教程在 iPad 上点击无反应的问题'
   ]},
   { version: 'v2.3.0', date: '2026-09-08', items: [
-    '新增「❓ 使用教程」按钮，10 个章节覆盖全部功能',
+    '新增「使用教程」按钮，10 个章节覆盖全部功能',
     '支持导入上海大学课表及上海大学校历（节假日/学期/考试期）',
     '校历设置弹窗新增节假日增删功能'
   ]},
@@ -1462,7 +1469,7 @@ const CHANGELOG = [
   ]},
   { version: 'v2.2.1', date: '2026-09-08', items: [
     '新注册账户初始化空白校历（不再预置默认节假日）',
-    '校历设置弹窗新增「📥 加载 CUHK 默认校历」按钮',
+    '校历设置弹窗新增「加载 CUHK 默认校历」按钮',
     '修复校历设置按钮在部分设备上不可见的问题'
   ]},
   { version: 'v2.2.0', date: '2026-09-08', items: [
@@ -1476,7 +1483,7 @@ const CHANGELOG = [
   ]},
   { version: 'v2.1.0', date: '2026-09-08', items: [
     '一个账户可创建多个课表日历，下拉切换、新建、重命名、删除',
-    '课表工具栏新增显眼的 ⏻ 退出登录按钮',
+    '课表工具栏新增显眼的 退出登录按钮',
     '每个课表独立云端保存（saved_at 列）'
   ]},
   { version: 'v2.0.0', date: '2026-09-08', items: [
@@ -1488,7 +1495,7 @@ const CHANGELOG = [
     '新增应用密码锁：首次打开设置密码，重新打开需解锁'
   ]},
   { version: 'v1.5.1', date: '2026-09-08', items: [
-    '手机端课表界面新增「☁️ 云同步」一键按钮'
+    '手机端课表界面新增「云同步」一键按钮'
   ]},
   { version: 'v1.5.0', date: '2026-09-08', items: [
     '手机端课件支持跨设备云同步（GitHub 仓库存储，其他设备自动下载）'
@@ -1499,7 +1506,7 @@ const CHANGELOG = [
   ]},
   { version: 'v1.4.1', date: '2026-09-08', items: [
     'iPad / 平板打开本页面自动进入手机版，可正常使用课件功能',
-    '更新日志弹窗新增「🔄 检查更新」按钮，发现新版本自动清缓存并更新',
+    '更新日志弹窗新增「检查更新」按钮，发现新版本自动清缓存并更新',
     '拖动换课改为长按约 0.3 秒触发，普通滑动不再误触'
   ]},
   { version: 'v1.4.0', date: '2026-09-08', items: [
@@ -1611,83 +1618,8 @@ const DEFAULT_CALENDAR = {
 };
 
 /* ================================================================
-   校历辅助函数
+   本地日程存储
 ================================================================ */
-function dkToDate(dk) { return new Date(dk + 'T00:00:00'); }
-
-// 判断某天是否在某个范围
-function inRange(dk, start, end) { return dk >= start && dk <= end; }
-
-// 获取日期完整信息
-function getDateInfo(d) {
-  const dk = dateKey(d);
-  const info = { semester: null, week: null, holiday: null, makeup: null, exam: false, independent: false };
-
-  // 学期 & 周次
-  for (const s of SEMESTERS) {
-    if (dk >= s.start && dk <= s.end) {
-      info.semester = s.name;
-      if (s.type === 'independent') {
-        info.independent = true;
-      } else {
-        // 计算第几周（以周一为周首）
-        const startDate = dkToDate(s.start);
-        // 如果学期开始不是周一，回溯到该周的周一
-        const startDay = startDate.getDay();
-        const diffToMon = startDay === 0 ? -6 : 1 - startDay;
-        const week1Monday = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + diffToMon);
-        const dMonday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() === 0 ? 6 : d.getDay() - 1));
-        const weeksDiff = Math.round((dMonday - week1Monday) / (7 * 86400000));
-        info.week = weeksDiff + 1;
-      }
-      break;
-    }
-  }
-
-  // 考试期
-  for (const ep of EXAM_PERIODS) {
-    if (dk >= ep.start && dk <= ep.end) {
-      info.exam = true;
-      if (!info.semester) info.semester = ep.name;
-      break;
-    }
-  }
-
-  // 节假日
-  for (const h of HOLIDAYS) {
-    if (dk >= h.start && dk <= h.end) { info.holiday = h.name; break; }
-  }
-
-  // 补课
-  for (const m of MAKEUP_DAYS) {
-    if (dk === m.date) { info.makeup = m; break; }
-  }
-
-  return info;
-}
-
-// 判断某天是否有课（非假期、非考试期、非独立探索期）
-function hasSchool(d) {
-  const info = getDateInfo(d);
-  if (info.holiday) return false;
-  if (info.exam) return false;
-  if (info.independent) return false;
-  return true;
-}
-
-function pad(n) { return String(n).padStart(2, '0'); }
-function dateKey(d) { return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
-function uuid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function timeToMinutes(t) { const [h,m] = t.split(':').map(Number); return h*60 + m; }
-function formatRemind(min) {
-  if (min < 60) return `${min}分钟`;
-  if (min < 1440) return `${min/60}小时`;
-  return `${min/1440}天`;
-}
-
 function loadData() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -1710,444 +1642,6 @@ function saveData() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ events, courses }));
   pruneOrphanFiles();
   if (sb && currentUser) scheduleCloudPush();   // 已登录 → 防抖推送到云端
-}
-
-/* ================================================================
-   日历渲染（只显示非课程事件）
-================================================================ */
-function renderCalendar() {
-  const year = currentView.getFullYear();
-  const month = currentView.getMonth();
-  document.getElementById('calendarTitle').textContent = `${year}年${month+1}月`;
-
-  const firstDay = new Date(year, month, 1);
-  const startWeekday = firstDay.getDay();
-  const daysInMonth = new Date(year, month+1, 0).getDate();
-  const daysPrevMonth = new Date(year, month, 0).getDate();
-
-  const grid = document.getElementById('daysGrid');
-  grid.innerHTML = '';
-
-  for (let i = startWeekday - 1; i >= 0; i--) {
-    const d = daysPrevMonth - i;
-    const cell = document.createElement('div');
-    cell.className = 'day other-month';
-    cell.innerHTML = `<div class="day-number">${d}</div>`;
-    grid.appendChild(cell);
-  }
-
-  for (let d = 1; d <= daysInMonth; d++) {
-    const date = new Date(year, month, d);
-    const key = dateKey(date);
-    const isPast = key < TODAY_KEY;
-    const isToday = key === TODAY_KEY;
-    const isSelected = selectedDate && key === dateKey(selectedDate);
-    const info = getDateInfo(date);
-
-    const cell = document.createElement('div');
-    cell.className = 'day';
-    if (isPast) cell.classList.add('past');
-    if (isToday) cell.classList.add('today');
-    if (isSelected) cell.classList.add('selected');
-
-    // 特殊周底色（优先级：假期 > 考试 > 独立 > 补课）
-    if (info.holiday) cell.classList.add('holiday');
-    else if (info.exam) cell.classList.add('exam');
-    else if (info.independent) cell.classList.add('independent');
-    if (info.makeup) cell.classList.add('makeup');
-
-    // 事件 pills（电脑端日历只显示考试和事件，不显示课程）
-    let pillsHtml = '';
-    if (!isPast) {
-      const dayEvents = events.filter(e => e.date === key);
-
-      if (dayEvents.length > 0) cell.classList.add('has-events');
-      dayEvents.slice(0, 3).forEach(e => {
-        const cls = e.type === 'exam' ? 'pill-exam' : 'pill-event';
-        const label = e.type === 'exam' ? '考试' : (e.title.length > 4 ? e.title.slice(0,4) : e.title);
-        pillsHtml += `<div class="day-event-pill ${cls}">${escapeHtml(label)}</div>`;
-      });
-      if (dayEvents.length > 3) {
-        pillsHtml += `<div class="day-event-pill pill-event">+${dayEvents.length - 3}</div>`;
-      }
-    }
-
-    // 周次标签（学期内且有周次）
-    const weekTag = (info.week && !isPast) ? `<div class="day-week-tag">W${info.week}</div>` : '';
-    // 节假日/补课标签
-    const holidayLabel = info.holiday ? `<div class="day-holiday-label">${escapeHtml(info.holiday)}</div>` :
-                         info.makeup ? `<div class="day-holiday-label" style="color:#8e44ad;">补课</div>` : '';
-
-    cell.innerHTML = `${weekTag}<div class="day-number">${d}</div><div class="day-events">${pillsHtml}</div>${holidayLabel}`;
-    if (!isPast) {
-      cell.onclick = () => {
-        selectedDate = date;
-        renderCalendar();
-        renderEventsList();
-        renderSchedule();
-      };
-    }
-    grid.appendChild(cell);
-  }
-
-  const totalCells = startWeekday + daysInMonth;
-  const tail = (7 - (totalCells % 7)) % 7;
-  for (let i = 1; i <= tail; i++) {
-    const cell = document.createElement('div');
-    cell.className = 'day other-month';
-    cell.innerHTML = `<div class="day-number">${i}</div>`;
-    grid.appendChild(cell);
-  }
-}
-
-/* ================================================================
-   右侧栏渲染（课程 + 事件 全部显示）
-================================================================ */
-function renderEventsList() {
-  const list = document.getElementById('eventsList');
-  const label = document.getElementById('selectedDateLabel');
-  const jumpBtn = document.getElementById('jumpScheduleBtn');
-
-  if (!selectedDate) {
-    label.textContent = '';
-    jumpBtn.style.display = 'none';
-    list.innerHTML = '<div class="empty-state">👆 点击日历上的日期查看详情</div>';
-    return;
-  }
-
-  const key = dateKey(selectedDate);
-  const weekdayNames = ['日','一','二','三','四','五','六'];
-  const info = getDateInfo(selectedDate);
-  let labelText = `${selectedDate.getFullYear()}/${selectedDate.getMonth()+1}/${selectedDate.getDate()} · 周${weekdayNames[selectedDate.getDay()]}`;
-
-  // 附加校历信息
-  if (info.semester) {
-    labelText += ` · ${info.semester}`;
-    if (info.week) labelText += ` 第${info.week}周`;
-  } else if (info.exam) {
-    labelText += ` · 考试期`;
-  }
-  if (info.holiday) labelText += ` · 🏖 ${info.holiday}`;
-  if (info.makeup) labelText += ` · 🔄 ${info.makeup.name}`;
-
-  label.textContent = labelText;
-
-  // 根据日期计算该上什么课（考虑假期/考试/补课）
-  const weekday = selectedDate.getDay();
-
-  // 补课时，用补的星期查课
-  const effectiveWeekday = (info.makeup && info.makeup.weekdayAs) ? info.makeup.weekdayAs : weekday;
-  let dayCourses = courses.filter(c => c.weekday === effectiveWeekday);
-
-  // 假期/考试期/独立探索期 → 不上课（除非是补课日）
-  if (!hasSchool(selectedDate) && !info.makeup) {
-    dayCourses = [];
-  }
-
-  jumpBtn.style.display = dayCourses.length > 0 ? 'block' : 'none';
-
-  const dayEvents = events.filter(e => e.date === key);
-
-  // 过去日期
-  if (key < TODAY_KEY) {
-    list.innerHTML = '<div class="empty-state">📌 此日期已过</div>';
-    return;
-  }
-
-  // 特殊日期提示
-  let specialHint = '';
-  if (info.holiday) specialHint = `<div class="empty-state" style="padding:10px;"><span style="font-size:16px;">🏖</span> 公众假期「${info.holiday}」，不上课</div>`;
-  else if (info.exam) specialHint = `<div class="empty-state" style="padding:10px;"><span style="font-size:16px;">📝</span> 考试期，不上课</div>`;
-  else if (info.independent) specialHint = `<div class="empty-state" style="padding:10px;"><span style="font-size:16px;">🔬</span> 独立探索期，不上课</div>`;
-  if (info.makeup) {
-    specialHint = `<div class="empty-state" style="padding:10px;background:#f5eef8;"><span style="font-size:16px;">🔄</span> 补课日：今日按「周五」课表上课</div>`;
-  }
-
-  if (dayCourses.length === 0 && dayEvents.length === 0) {
-    list.innerHTML = specialHint || '<div class="empty-state">🍃 今日无事项</div>';
-    return;
-  }
-
-  let html = specialHint || '';
-  // 课程
-  dayCourses.sort((a,b) => a.start.localeCompare(b.start));
-  dayCourses.forEach(c => {
-    html += `
-      <div class="event-card course">
-        <div class="event-title">📘 ${escapeHtml(c.name)}</div>
-        <div class="event-time">⏰ ${c.start} - ${c.end} · ${escapeHtml(c.type || 'Lecture')}</div>
-        ${c.location ? `<div class="event-location">📍 ${escapeHtml(c.location)}</div>` : ''}
-        <div class="event-actions">
-          <button onclick="editCourse('${c.id}')">编辑</button>
-          <button class="delete-btn" onclick="deleteCourse('${c.id}')">删除</button>
-        </div>
-      </div>`;
-  });
-  // 事件
-  dayEvents.sort((a,b) => a.start.localeCompare(b.start));
-  dayEvents.forEach(e => {
-    html += `
-      <div class="event-card ${e.type === 'exam' ? 'exam' : ''}">
-        <div class="event-title">${e.type === 'exam' ? '📕 ' : '📌 '}${escapeHtml(e.title)}</div>
-        <div class="event-time">⏰ ${e.start} - ${e.end}${e.remind > 0 ? ` · 提前${formatRemind(e.remind)}提醒` : ''}</div>
-        ${e.location ? `<div class="event-location">📍 ${escapeHtml(e.location)}</div>` : ''}
-        <div class="event-actions">
-          <button onclick="editEvent('${e.id}')">编辑</button>
-          <button class="delete-btn" onclick="deleteEvent('${e.id}')">删除</button>
-        </div>
-      </div>`;
-  });
-
-  list.innerHTML = html;
-}
-
-/* ================================================================
-   HKU 风格周课表
-================================================================ */
-// 从 08:00 到 22:00，每 30 分钟一行
-const TT_START_MIN = 8 * 60;   // 480
-const TT_END_MIN = 22 * 60;    // 1320
-const TT_SLOT_MIN = 30;
-const TT_ROW_COUNT = (TT_END_MIN - TT_START_MIN) / TT_SLOT_MIN; // 28
-const TT_ROW_H = 28; // px per half-hour row
-
-function getWeekDates(offset, anchor) {
-  const now = anchor || new Date();
-  const day = now.getDay();
-  const diffToMon = day === 0 ? -6 : 1 - day;
-  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon + offset*7);
-  const dates = [];
-  for (let i = 0; i < 7; i++) {
-    dates.push(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i));
-  }
-  return dates;
-}
-
-function renderSchedule() {
-  const anchor = selectedDate || new Date();
-  const dates = getWeekDates(scheduleWeekOffset, anchor);
-  const weekdays = ['一','二','三','四','五','六','日'];
-  const today = new Date();
-  const todayKey = dateKey(today);
-
-  const first = dates[0], last = dates[6];
-  document.getElementById('weekLabel').textContent =
-    `${first.getMonth()+1}/${first.getDate()} - ${last.getMonth()+1}/${last.getDate()}`;
-
-  const grid = document.getElementById('ttGrid');
-  grid.innerHTML = '';
-
-  const HEADER_H = 48;
-  const ROW_H = TT_ROW_H; // 28px
-  const TIME_COL_W = 70;
-  const TOTAL_H = HEADER_H + TT_ROW_COUNT * ROW_H;
-
-  // 行高
-  grid.style.gridTemplateRows = `${HEADER_H}px repeat(${TT_ROW_COUNT}, ${ROW_H}px)`;
-  grid.style.gridTemplateColumns = `${TIME_COL_W}px repeat(7, 1fr)`;
-  grid.style.height = TOTAL_H + 'px';
-
-  // === 背景斑马纹层（按日期列标记节假日底色）===
-  const bg = document.createElement('div');
-  bg.className = 'tt-bg';
-  bg.innerHTML = '';
-  // dates 是周一到周日，对应列 0-6
-  for (let col = 0; col < 7; col++) {
-    const dk = dateKey(dates[col]);
-    const info = getDateInfo(dates[col]);
-    let colClass = '';
-    if (info.holiday) colClass = 'bg-holiday';
-    else if (info.exam) colClass = 'bg-exam';
-    else if (info.independent) colClass = 'bg-independent';
-    if (info.makeup) colClass += ' bg-makeup';
-
-    for (let row = 0; row < TT_ROW_COUNT; row++) {
-      const cell = document.createElement('div');
-      if (colClass) cell.className = colClass.trim();
-      bg.appendChild(cell);
-    }
-  }
-  grid.appendChild(bg);
-
-  // === 表头（grid 定位，行号是整数没问题）===
-  const timeHeader = document.createElement('div');
-  timeHeader.className = 'tt-header';
-  timeHeader.style.gridRow = '1';
-  timeHeader.style.gridColumn = '1';
-  timeHeader.textContent = '时间';
-  grid.appendChild(timeHeader);
-
-  const headerCols = []; // 记录每列在 grid 中的索引（1-based）
-  for (let i = 0; i < 7; i++) {
-    const d = dates[i];
-    const dk = dateKey(d);
-    const isWeekend = i >= 5;
-    const isToday = dk === todayKey;
-    const info = getDateInfo(d);
-    let extraCls = '';
-    if (info.holiday) extraCls = 'holiday-col';
-    else if (info.exam) extraCls = 'exam-col';
-    else if (info.independent) extraCls = 'independent-col';
-    if (info.makeup) extraCls += ' makeup-col';
-
-    const h = document.createElement('div');
-    h.className = `tt-header ${isWeekend ? 'weekend' : ''} ${isToday ? 'today-col' : ''} ${extraCls}`;
-    h.style.gridRow = '1';
-    h.style.gridColumn = i + 2;
-    let subLabel = `${d.getMonth()+1}月${d.getDate()}日`;
-    if (info.week) subLabel += ` · W${info.week}`;
-    if (info.holiday) subLabel += ` 🏖${info.holiday}`;
-    if (info.makeup) subLabel += ` 🔄补课`;
-    h.innerHTML = `周${weekdays[i]}<div class="tt-header-date">${subLabel}</div>`;
-    grid.appendChild(h);
-    headerCols.push(h);
-  }
-
-  // === 时间标签列（grid 定位，行号整数）===
-  for (let row = 0; row < TT_ROW_COUNT; row++) {
-    const mins = TT_START_MIN + row * TT_SLOT_MIN;
-    const h = Math.floor(mins / 60);
-    const m = mins % 60;
-    if (m === 0) {
-      const tl = document.createElement('div');
-      tl.className = 'tt-time-label';
-      tl.style.gridRow = row + 2;
-      tl.style.gridColumn = '1';
-      tl.textContent = `${pad(h)}:00`;
-      grid.appendChild(tl);
-    }
-  }
-
-  // === 课程 & 事件块（绝对定位，精确到像素）===
-  // 先强制布局以获取列宽
-  void grid.offsetWidth;
-
-  // 用 header 的 bounding rect 计算每列的像素位置
-  const gridRect = grid.getBoundingClientRect();
-  const colRects = headerCols.map(h => {
-    const r = h.getBoundingClientRect();
-    return { left: r.left - gridRect.left, right: r.right - gridRect.left, width: r.width };
-  });
-
-  // 记录布局信息（拖拽换位用）
-  ttLayout = { grid, colRects, headerTop: HEADER_H, rowH: ROW_H, slotMin: TT_SLOT_MIN, startMin: TT_START_MIN, endMin: TT_END_MIN, rowCount: TT_ROW_COUNT };
-
-  function positionBlock(wk /* 0=日..6=六 */, startMin, endMin) {
-    // colRects 按 周一..周日 排列（headerCols[0]=周一），需把 JS weekday(0=日) 转成列索引
-    const colIndex = wk === 0 ? 6 : wk - 1;
-    const col = colRects[colIndex];
-    if (!col) return null;
-    const top = HEADER_H + (startMin - TT_START_MIN) / TT_SLOT_MIN * ROW_H;
-    const height = (endMin - startMin) / TT_SLOT_MIN * ROW_H;
-    return { top, left: col.left + 2, width: col.width - 4, height: height - 2 };
-  }
-
-  // 辅助：渲染课程块到指定列
-  function renderCourseBlock(course, colIndex /* 0=周一..6=周日 */) {
-    const startMin = timeToMinutes(course.start);
-    const endMin = timeToMinutes(course.end);
-    if (startMin < TT_START_MIN || endMin > TT_END_MIN) return;
-
-    const wkForPos = colIndex === 6 ? 0 : colIndex + 1;
-    const pos = positionBlock(wkForPos, startMin, endMin);
-    if (!pos || pos.height < 10) return;
-
-    const block = document.createElement('div');
-    block.className = 'tt-course' + (course.url ? ' has-url' : '');
-    block.style.top = pos.top + 'px';
-    block.style.left = pos.left + 'px';
-    block.style.width = pos.width + 'px';
-    block.style.height = pos.height + 'px';
-    block.innerHTML = `
-      <div class="cc-code">${escapeHtml(course.name)}</div>
-      <div class="cc-type">${escapeHtml(course.type || 'Lecture')}</div>
-      <div class="cc-time">${course.start} - ${course.end}</div>
-      ${course.location ? `<div class="cc-loc">${escapeHtml(course.location)}</div>` : ''}
-    `;
-    block._course = course;
-    block.onclick = (ev) => showPopupCourseMenu(ev, course);
-    block.addEventListener('pointerdown', (ev) => startCourseDrag(ev, course, block));
-    grid.appendChild(block);
-  }
-
-  // 课程块（只在有课的日期渲染）
-  courses.forEach(c => {
-    const wk = c.weekday === 7 ? 0 : c.weekday;
-    const colIndex = wk === 0 ? 6 : wk - 1;
-    const courseDate = dates[colIndex];
-    const info = getDateInfo(courseDate);
-
-    // 假期/考试期/独立探索期 → 不渲染
-    if (info.holiday || info.exam || info.independent) return;
-    // 补课日 → 不在此列渲染（后面由补课逻辑统一处理）
-    if (info.makeup) return;
-
-    renderCourseBlock(c, colIndex);
-  });
-
-  // 补课日：把补的星期的课程渲染到补课日列
-  dates.forEach((d, colIdx) => {
-    const info = getDateInfo(d);
-    if (info.makeup && info.makeup.weekdayAs) {
-      // weekdayAs: 1=周一..6=周六, 7=周日 → 转 colIndex
-      const srcWk = info.makeup.weekdayAs === 7 ? 0 : info.makeup.weekdayAs;
-      const makeupCourses = courses.filter(cc => {
-        const ccWk = cc.weekday === 7 ? 0 : cc.weekday;
-        return ccWk === srcWk;
-      });
-      makeupCourses.forEach(cc => renderCourseBlock(cc, colIdx));
-    }
-  });
-
-  // 事件块
-  events.forEach(e => {
-    const ed = new Date(e.date + 'T00:00:00');
-    const dk = dateKey(ed);
-    if (!dates.some(d => dateKey(d) === dk)) return;
-    if (dk < todayKey) return;
-
-    const wk = ed.getDay();
-    const startMin = timeToMinutes(e.start);
-    const endMin = timeToMinutes(e.end);
-    if (startMin < TT_START_MIN || endMin > TT_END_MIN) return;
-
-    const pos = positionBlock(wk, startMin, endMin);
-    if (!pos || pos.height < 10) return;
-
-    const cls = e.type === 'exam' ? 'tt-course exam' : 'tt-course event';
-    const block = document.createElement('div');
-    block.className = cls + (e.url ? ' has-url' : '');
-    block.style.top = pos.top + 'px';
-    block.style.left = pos.left + 'px';
-    block.style.width = pos.width + 'px';
-    block.style.height = pos.height + 'px';
-    const typeLabel = e.type === 'exam' ? '考试' : '事项';
-    block.innerHTML = `
-      <div class="cc-code">${escapeHtml(e.title)}</div>
-      <div class="cc-type">${typeLabel}</div>
-      <div class="cc-time">${e.start} - ${e.end}</div>
-      ${e.location ? `<div class="cc-loc">${escapeHtml(e.location)}</div>` : ''}
-    `;
-    block.onclick = (ev) => showPopupEventMenu(ev, e);
-    grid.appendChild(block);
-  });
-
-  renderLegend();
-  decorateAttachmentBadges();
-}
-
-function renderLegend() {
-  const legend = document.getElementById('ttLegend');
-  legend.innerHTML = `
-    <div class="legend-item"><span class="legend-dot" style="background:#d4edda;border-color:#82c98c;"></span>课程</div>
-    <div class="legend-item"><span class="legend-dot" style="background:#fadbd8;border-color:#ec7063;"></span>考试</div>
-    <div class="legend-item"><span class="legend-dot" style="background:#e8daef;border-color:#bb8fce;"></span>其他事项</div>
-    <div style="width:1px;background:#ddd;margin:0 4px;"></div>
-    <div class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#ffeaea,#ffd6d6);border-color:#f5b7b1;"></span>假期</div>
-    <div class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#fef9e7,#fdebd0);border-color:#f5cba7;"></span>考试期</div>
-    <div class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#e8f8f5,#d1f2eb);border-color:#a9dfbf;"></span>独立探索期</div>
-    <div class="legend-item"><span class="legend-dot" style="background:linear-gradient(135deg,#f5eef8,#e8daef);border-color:#d2b4de;"></span>补课日</div>
-  `;
 }
 
 /* ================================================================
@@ -2305,7 +1799,7 @@ function startCourseDrag(ev, course, block) {
     let newStart = L.startMin + t.slot * L.slotMin;
     let newEnd = newStart + dur;
     if (newEnd > L.endMin) { newEnd = L.endMin; newStart = newEnd - dur; }
-    if (newStart < L.startMin) { setHint('⚠ 距离太远放不下', e.clientX, e.clientY); lastTarget = null; return; }
+    if (newStart < L.startMin) { setHint('距离太远放不下', e.clientX, e.clientY); lastTarget = null; return; }
     const occupant = courses.find(c => c.id !== course.id &&
       (c.weekday === 7 ? 7 : c.weekday) === t.weekday &&
       timeToMinutes(c.start) < newEnd && timeToMinutes(c.end) > newStart);
@@ -2355,7 +1849,7 @@ function startCourseDrag(ev, course, block) {
             course.weekday = lastTarget.weekday;
             course.start = minutesToStr(lastTarget.newStart);
             course.end = minutesToStr(lastTarget.newEnd);
-            showToast(`已交换 ${course.name} ↔ ${occ.name}`);
+            showToast(`已交换 ${course.name} 与 ${occ.name}`);
             applied = true;
           }
         } else {
@@ -2394,7 +1888,7 @@ function updateUndoBtn() {
   if (!btn) return;
   if (undoStack.length > 0) {
     btn.style.display = '';
-    btn.textContent = `↩ 撤销 (${undoStack.length})`;
+    setIconLabel(btn, 'undo', `撤销 (${undoStack.length})`);
   } else {
     btn.style.display = 'none';
   }
@@ -2574,11 +2068,11 @@ async function cloudSyncAll() {
   if (!sb || !currentUser) { showToast('请先登录账户后再云同步课件'); return; }
   try {
     const r = await syncCoursewareFromCloud();
-    if (r.downloaded) showToast(`✅ 云同步完成：下载 ${r.downloaded} 个课件`);
-    else if (r.total) showToast('✅ 课件已是最新');
-    else showToast('☁️ 云端暂无课件，在课程菜单「📎 课件文件」中添加');
+    if (r.downloaded) showToast(`云同步完成：下载 ${r.downloaded} 个课件`);
+    else if (r.total) showToast('课件已是最新');
+    else showToast('云端暂无课件，在课程菜单「课件文件」中添加');
   } catch (e) {
-    showToast('⚠️ 同步失败：' + (e.message || '请检查网络'));
+    showToast('同步失败：' + (e.message || '请检查网络'));
   }
 }
 
@@ -2586,10 +2080,10 @@ function renderCloudBar() {
   const bar = document.getElementById('cloudBar');
   if (!bar) return;
   if (sb && currentUser) {
-    bar.innerHTML = `<div class="cloud-info on">☁️ 已登录账户 <b>${escapeHtml(currentUser.email)}</b> · 添加的课件自动上传云端，其他设备登录同一账户自动同步</div>
-      <div class="cloud-btns"><button class="cloud-btn" data-act="sync">⬇️ 立即同步云端课件</button></div>`;
+    bar.innerHTML = `<div class="cloud-info on"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-cloud"></use></svg> 已登录账户 <b>${escapeHtml(currentUser.email)}</b> · 添加的课件自动上传云端，其他设备登录同一账户自动同步</div>
+      <div class="cloud-btns"><button class="cloud-btn" data-act="sync"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-download"></use></svg> 立即同步云端课件</button></div>`;
   } else {
-    bar.innerHTML = `<div class="cloud-info">☁️ 未登录：课件仅保存在本机；登录账户后可跨设备自动同步</div>`;
+    bar.innerHTML = `<div class="cloud-info"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-cloud"></use></svg> 未登录：课件仅保存在本机；登录账户后可跨设备自动同步</div>`;
   }
   bar.querySelectorAll('.cloud-btn').forEach(b => b.addEventListener('click', (ev) => {
     ev.stopPropagation();
@@ -2629,7 +2123,7 @@ function fileIconMeta(name, type) {
 let fileSheetCourse = null;
 async function openFileSheet(course) {
   fileSheetCourse = course;
-  document.getElementById('fileSheetTitle').textContent = `📎 课件文件 — ${course.name}`;
+  document.getElementById('fileSheetTitle').textContent = `课件文件 — ${course.name}`;
   document.getElementById('fileOverlay').classList.add('active');
   await renderFileList();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
@@ -2654,7 +2148,7 @@ async function renderFileList() {
           <div class="file-name">${escapeHtml(f.name)}</div>
           <div class="file-meta">${formatSize(f.size)} · ${new Date(f.addedAt).toLocaleDateString('zh-CN')}</div>
         </div>
-        <button class="file-del" data-del="${f.id}">✕</button>
+        <button class="file-del" data-del="${f.id}" aria-label="删除"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-close"></use></svg></button>
       </div>`;
     }).join('');
     listEl.querySelectorAll('.file-item').forEach(el => {
@@ -2671,7 +2165,7 @@ async function renderFileList() {
         const fid = btn.dataset.del;
         await dbDeleteFile(fid);
         if (sb && currentUser) {
-          try { await cwDeleteOne(fid); } catch (e) { showToast('⚠️ 云端删除失败：' + e.message); }
+          try { await cwDeleteOne(fid); } catch (e) { showToast('云端删除失败：' + e.message); }
         }
         attachCountsDirty = true;
         renderSchedule();
@@ -2721,10 +2215,10 @@ filePickInput.addEventListener('change', async () => {
     for (const rec of records) {
       try { await cwUploadOne(rec); ok++; } catch (e) { fail++; }
     }
-    if (ok) showToast(`✅ ${ok} 个课件已上传云端，其他设备登录后可同步`);
-    if (fail) showToast('⚠️ 部分课件上传失败（可能超过 50MB 或网络异常）');
+    if (ok) showToast(`${ok} 个课件已上传云端，其他设备登录后可同步`);
+    if (fail) showToast('部分课件上传失败（可能超过 50MB 或网络异常）');
   } else {
-    showToast('📱 课件已保存在本机（登录账户后可云端同步）');
+    showToast('课件已保存在本机（登录账户后可云端同步）');
   }
 });
 document.getElementById('fileCloseBtn').addEventListener('click', () => {
@@ -2758,7 +2252,7 @@ async function decorateAttachmentBadges() {
     if (n > 0) {
       const b = document.createElement('span');
       b.className = 'cc-file-badge';
-      b.textContent = '📄' + n;
+      setIconLabel(b, 'file', n);
       el.appendChild(b);
     }
   });
@@ -2778,8 +2272,8 @@ function showPopupCourseMenu(clickEvent, course) {
   const hasUrl = !!(course.url && course.url.trim());
   const weekdayName = ['日','一','二','三','四','五','六'][course.weekday === 7 ? 0 : course.weekday];
   const urlLink = hasUrl
-    ? `<div class="pm-item" data-act="openurl"><span class="pm-icon">🔗</span>打开课件链接</div>`
-    : `<div class="pm-item" data-act="addurl"><span class="pm-icon">➕</span>添加课件链接</div>`;
+    ? `<div class="pm-item" data-act="openurl"><span class="pm-icon"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-link"></use></svg></span>打开课件链接</div>`
+    : `<div class="pm-item" data-act="addurl"><span class="pm-icon"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-plus"></use></svg></span>添加课件链接</div>`;
   const fileCount = (window._attachCounts || {})[courseKey(course)] || 0;
 
   menu.innerHTML = `
@@ -2791,11 +2285,11 @@ function showPopupCourseMenu(clickEvent, course) {
       ${course.instructor ? `<div>教师：${escapeHtml(course.instructor)}</div>` : ''}
       ${course.crn ? `<div>CRN：${escapeHtml(course.crn)}</div>` : ''}
     </div>
-    <div class="pm-item" data-act="files"><span class="pm-icon">📎</span>课件文件${fileCount ? `（${fileCount}）` : ''}</div>
+    <div class="pm-item" data-act="files"><span class="pm-icon"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-attach"></use></svg></span>课件文件${fileCount ? `（${fileCount}）` : ''}</div>
     ${urlLink}
-    <div class="pm-item" data-act="edit"><span class="pm-icon">✏️</span>编辑</div>
+    <div class="pm-item" data-act="edit"><span class="pm-icon"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-edit"></use></svg></span>编辑</div>
     <div class="pm-divider"></div>
-    <div class="pm-item danger" data-act="delete"><span class="pm-icon">🗑</span>删除</div>
+    <div class="pm-item danger" data-act="delete"><span class="pm-icon"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-trash"></use></svg></span>删除</div>
   `;
   menu.style.display = 'block';
   positionPopup(menu, clickEvent);
@@ -2828,15 +2322,14 @@ function showPopupEventMenu(clickEvent, event) {
   const menu = document.getElementById('popupMenu');
   const hasUrl = !!(event.url && event.url.trim());
   const urlLabel = hasUrl ? '打开链接' : '添加链接';
-  const urlIcon = hasUrl ? '🔗' : '➕';
   const urlAct = hasUrl ? 'openurl' : 'addurl';
 
   menu.innerHTML = `
     <div style="padding:4px 12px 8px;font-size:12px;color:#95a5a6;">${escapeHtml(event.title)}</div>
-    ${hasUrl ? `<div class="pm-item" data-act="openurl"><span class="pm-icon">🔗</span>打开链接</div>` : `<div class="pm-item" data-act="addurl"><span class="pm-icon">➕</span>添加链接</div>`}
-    <div class="pm-item" data-act="edit"><span class="pm-icon">✏️</span>编辑</div>
+    ${hasUrl ? `<div class="pm-item" data-act="openurl"><span class="pm-icon"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-link"></use></svg></span>打开链接</div>` : `<div class="pm-item" data-act="addurl"><span class="pm-icon"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-plus"></use></svg></span>添加链接</div>`}
+    <div class="pm-item" data-act="edit"><span class="pm-icon"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-edit"></use></svg></span>编辑</div>
     <div class="pm-divider"></div>
-    <div class="pm-item danger" data-act="delete"><span class="pm-icon">🗑</span>删除</div>
+    <div class="pm-item danger" data-act="delete"><span class="pm-icon"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-trash"></use></svg></span>删除</div>
   `;
   menu.style.display = 'block';
   positionPopup(menu, clickEvent);
@@ -2907,10 +2400,10 @@ function updateReminderStatus() {
     return;
   }
   if (Notification.permission === 'granted') {
-    statusEl.textContent = '✓ 浏览器通知已开启';
+    statusEl.textContent = '浏览器通知已开启';
     statusEl.className = 'reminder-status enabled';
   } else if (Notification.permission !== 'denied') {
-    statusEl.innerHTML = '<a href="#" id="enableNotify" style="color:#5a6fd6;text-decoration:none;font-weight:600;">点击开启浏览器通知 →</a>';
+    statusEl.innerHTML = '<a href="#" id="enableNotify" style="color:#25694f;text-decoration:none;font-weight:600;">点击开启浏览器通知</a>';
     statusEl.className = 'reminder-status';
     document.getElementById('enableNotify').onclick = (e) => {
       e.preventDefault();
@@ -2934,7 +2427,7 @@ function checkReminders() {
       if (localStorage.getItem(key)) return;
       localStorage.setItem(key, '1');
       if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification('📅 日历提醒', {
+        new Notification('日历提醒', {
           body: `${e.title} 将于 ${e.start} 开始${e.location ? ' · ' + e.location : ''}`,
           tag: e.id
         });
@@ -3011,7 +2504,7 @@ function renderDropList() {
   dropList.innerHTML = courses.map(c => {
     const wd = c.weekday === 7 ? 0 : c.weekday;
     return `<div class="drop-item" data-id="${c.id}">
-      <div class="drop-checkbox"></div>
+      <div class="drop-checkbox">${uiIcon('check')}</div>
       <div class="drop-info">
         <div class="drop-name">${escapeHtml(c.name)} <span style="font-size:10px;color:#95a5a6;font-weight:400;">${escapeHtml(c.type || '')}</span></div>
         <div class="drop-meta">周${wdNames[wd]} ${c.start}-${c.end}${c.location ? ' · ' + escapeHtml(c.location) : ''}</div>
@@ -3146,7 +2639,7 @@ function authErr(msg) {
 
 function authBusy(on) {
   const btn = document.getElementById('authBtn');
-  if (btn) { btn.disabled = on; btn.textContent = on ? '⏳ 请稍候…' : (btn.dataset.label || btn.textContent); }
+  if (btn) { btn.disabled = on; btn.textContent = on ? '请稍候…' : (btn.dataset.label || btn.textContent); }
 }
 
 function renderAuth(mode) {
@@ -3156,7 +2649,7 @@ function renderAuth(mode) {
   const isLogin = mode === 'login';
   overlay.innerHTML = `
     <div class="lock-card">
-      <div class="lock-logo">📅</div>
+      <div class="planner-brand"><span class="planner-mark" aria-hidden="true"></span>我的日历与课表</div>
       <div class="auth-tabs">
         <button class="auth-tab ${isLogin ? 'active' : ''}" id="tabLogin">登录</button>
         <button class="auth-tab ${!isLogin ? 'active' : ''}" id="tabRegister">注册</button>
@@ -3171,7 +2664,7 @@ function renderAuth(mode) {
       <input type="password" id="authPw2" class="lock-input" maxlength="64" placeholder="再输入一遍确认" autocomplete="new-password">
       `}
       <div class="lock-err" id="authErr"></div>
-      <button class="lock-btn" id="authBtn" data-label="${isLogin ? '🔓 登录' : '🚀 注册并创建课表'}">${isLogin ? '🔓 登录' : '🚀 注册并创建课表'}</button>
+      <button class="lock-btn" id="authBtn" data-label="${isLogin ? '登录' : '注册并创建课表'}">${isLogin ? '登录' : '注册并创建课表'}</button>
       ${isLogin ? '<button class="lock-reset" id="authForgot">忘记密码？发送重置邮件</button>' : ''}
     </div>`;
   document.getElementById('tabLogin').onclick = () => renderAuth('login');
@@ -3187,7 +2680,7 @@ function renderAuth(mode) {
     authErr(''); authBusy(true);
     const { error } = await sb.auth.resetPasswordForEmail(email);
     authBusy(false);
-    authErr(error ? '重置邮件发送失败：' + error.message : '✉️ 重置邮件已发送，请到邮箱查收');
+    authErr(error ? '重置邮件发送失败：' + error.message : '重置邮件已发送，请到邮箱查收');
   };
   setTimeout(() => { const inp = document.getElementById('authEmail'); if (inp) inp.focus(); }, 150);
 }
@@ -3217,7 +2710,7 @@ async function doAuth(mode) {
     const { data, error } = await sb.auth.signUp({ email, password: pw1 });
     authBusy(false);
     if (error) { authErr('注册失败：' + error.message); return; }
-    if (!data.session) { authErr('✉️ 注册成功！请先到邮箱点击验证邮件，再回来登录'); return; }
+    if (!data.session) { authErr('注册成功！请先到邮箱点击验证邮件，再回来登录'); return; }
     localStorage.setItem(LAST_EMAIL_KEY, email);
     localStorage.setItem(STAY_KEY, '1');
     sessionStorage.setItem(UNLOCK_KEY, '1');
@@ -3231,12 +2724,12 @@ function renderUnlock() {
   overlay.classList.remove('hidden');
   overlay.innerHTML = `
     <div class="lock-card">
-      <div class="lock-logo">📅</div>
+      <div class="planner-brand"><span class="planner-mark" aria-hidden="true"></span>我的日历与课表</div>
       <div class="lock-title">输入密码解锁</div>
       <div class="lock-sub">${currentUser.email}</div>
       <input type="password" id="authPw" class="lock-input" maxlength="64" placeholder="密码" autocomplete="current-password">
       <div class="lock-err" id="authErr"></div>
-      <button class="lock-btn" id="authBtn" data-label="🔓 解锁">🔓 解锁</button>
+      <button class="lock-btn" id="authBtn" data-label="解锁"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-lock"></use></svg> 解锁</button>
       <button class="lock-reset" id="authSwitch">退出登录，切换账号</button>
     </div>`;
   const submit = async () => {
@@ -3288,12 +2781,12 @@ async function loadCalendarFromCloud() {
         modal.className = 'modal-overlay';
         modal.innerHTML = `
           <div class="modal" style="max-width:360px;">
-            <div class="modal-header"><h3>📅 选择初始校历</h3></div>
+            <div class="modal-header"><h3><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-calendar"></use></svg> 选择初始校历</h3></div>
             <div class="modal-body" style="text-align:center; padding:20px 16px;">
               <p style="margin:0 0 16px; font-size:14px; color:#2c3550;">首次使用，请选择初始校历类型：</p>
               <div style="display:flex; flex-direction:column; gap:10px;">
-                <button class="btn-tool" id="choiceDefault" style="padding:14px; font-size:14px;">📚 CUHK 默认校历<br><span style="font-size:12px; color:#888;">含学期/节假日/考试期</span></button>
-                <button class="btn-tool" id="choiceEmpty" style="padding:14px; font-size:14px;">📄 空白校历<br><span style="font-size:12px; color:#888;">从零开始自定义</span></button>
+                <button class="btn-tool" id="choiceDefault" style="padding:14px; font-size:14px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-book"></use></svg> CUHK 默认校历<br><span style="font-size:12px; color:#888;">含学期/节假日/考试期</span></button>
+                <button class="btn-tool" id="choiceEmpty" style="padding:14px; font-size:14px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-file"></use></svg> 空白校历<br><span style="font-size:12px; color:#888;">从零开始自定义</span></button>
               </div>
             </div>
           </div>
@@ -3308,13 +2801,13 @@ async function loadCalendarFromCloud() {
         EXAM_PERIODS = JSON.parse(JSON.stringify(DEFAULT_CALENDAR.examPeriods));
         HOLIDAYS = JSON.parse(JSON.stringify(DEFAULT_CALENDAR.holidays));
         MAKEUP_DAYS = JSON.parse(JSON.stringify(DEFAULT_CALENDAR.makeupDays));
-        showToast('📚 已加载 CUHK 默认校历');
+        showToast('已加载 CUHK 默认校历');
       } else {
         SEMESTERS = [];
         EXAM_PERIODS = [];
         HOLIDAYS = [];
         MAKEUP_DAYS = [];
-        showToast('📄 已创建空白校历');
+        showToast('已创建空白校历');
       }
       await saveCalendarToCloud();
       renderCalendar();
@@ -3334,12 +2827,12 @@ async function saveCalendarToCloud() {
 }
 
 /* ================================================================
-   🎨 开屏图标 / 账户外观（v2.9.0）
+   开屏图标 / 账户外观（v2.9.0）
    - 图标存 user_settings.icon_url（上传时压缩为 256×256 JPEG dataURL）
-   - 未上传 → 默认 CUHK 校徽 crest.png
+   - 未上传 → 默认日序图标 brand.svg
    - 开屏按"上一次登录的账户"显示：登录后写入 localStorage 缓存
 ================================================================ */
-const DEFAULT_ICON = './crest.png';
+const DEFAULT_ICON = './brand.svg';
 const LAST_USER_KEY = 'calendar_last_user_v1'; // {id, email, iconUrl}
 
 function applySplashIcon(iconUrl, subText) {
@@ -3449,19 +2942,19 @@ function openIconSettings() {
   modal.innerHTML = `
     <div style="background:#fff; border-radius:14px; width:100%; max-width:380px; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.3);">
       <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid #eee;">
-        <h3 style="margin:0; font-size:17px;">🖼 自定义开屏图标</h3>
-        <button id="iconSetClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888;">✕</button>
+        <h3 style="margin:0; font-size:17px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-image"></use></svg> 自定义开屏图标</h3>
+        <button id="iconSetClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888;" aria-label="关闭"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-close"></use></svg></button>
       </div>
       <div style="padding:20px 16px; text-align:center;">
         <img id="iconPreview" src="${curIcon || DEFAULT_ICON}" alt="图标预览"
           style="width:120px; height:120px; border-radius:22px; object-fit:cover; box-shadow:0 6px 20px rgba(0,0,0,0.18); border:1px solid #eee;"
           onerror="this.onerror=null;this.src='${DEFAULT_ICON}';">
         <p style="margin:12px 0 4px; font-size:13px; color:#2c3550; font-weight:600;">当前账户：${escapeHtml(currentUser.email)}</p>
-        <p style="margin:0 0 16px; font-size:12px; color:#98a0b3; line-height:1.6;">上传方形图片最佳；会自动居中裁剪为 256×256。<br>不上传则默认显示 CUHK 校徽。</p>
+        <p style="margin:0 0 16px; font-size:12px; color:#98a0b3; line-height:1.6;">上传方形图片最佳；会自动居中裁剪为 256×256。<br>默认使用日序图标。</p>
         <input type="file" id="iconFileInput" accept="image/*" style="display:none;">
         <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-          <button id="iconPickBtn" style="flex:1; min-width:140px; padding:11px 14px; border:none; background:linear-gradient(135deg,#5a6fd6,#6a4f9e); color:#fff; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer;">📷 选择图片上传</button>
-          <button id="iconResetBtn" style="flex:1; min-width:140px; padding:11px 14px; border:1px solid #f2c6c6; background:#fff5f5; color:#c0392b; border-radius:10px; font-size:14px; cursor:pointer;">↩️ 恢复默认 CUHK 图标</button>
+          <button id="iconPickBtn" style="flex:1; min-width:140px; padding:11px 14px; border:none; background:#25694f; color:#fff; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-upload"></use></svg> 选择图片上传</button>
+          <button id="iconResetBtn" style="flex:1; min-width:140px; padding:11px 14px; border:1px solid #f2c6c6; background:#fff5f5; color:#c0392b; border-radius:10px; font-size:14px; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-undo"></use></svg> 恢复默认 CUHK 图标</button>
         </div>
       </div>
     </div>`;
@@ -3481,22 +2974,22 @@ function openIconSettings() {
       const dataUrl = await fileToSquareDataUrl(file, 256);
       await saveUserIcon(dataUrl);
       document.getElementById('iconPreview').src = dataUrl;
-      showToast('✅ 图标已保存，下次开屏生效');
+      showToast('图标已保存，下次开屏生效');
       modal.remove();
     } catch (e) {
-      showToast('⚠️ 上传失败：' + (e.message || e));
-      btn.disabled = false; btn.textContent = '📷 选择图片上传';
+      showToast('上传失败：' + (e.message || e));
+      btn.disabled = false; setIconLabel(btn, 'upload', '选择图片上传');
     }
   };
   document.getElementById('iconResetBtn').onclick = async () => {
-    if (!confirm('恢复为默认 CUHK 校徽？')) return;
+    if (!confirm('恢复为日序图标？')) return;
     try {
       await saveUserIcon('');
       document.getElementById('iconPreview').src = DEFAULT_ICON;
-      showToast('↩️ 已恢复默认图标');
+      showToast('已恢复默认图标');
       modal.remove();
     } catch (e) {
-      showToast('⚠️ 操作失败：' + (e.message || e));
+      showToast('操作失败：' + (e.message || e));
     }
   };
 }
@@ -3511,34 +3004,34 @@ function openTutorial() {
   modal.innerHTML = `
     <div style="background:#fff; border-radius:14px; width:100%; max-width:440px; max-height:85vh; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.3);">
       <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid #eee;">
-        <h3 style="margin:0; font-size:17px;">📖 使用教程</h3>
-        <button id="tutorialClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888;">✕</button>
+        <h3 style="margin:0; font-size:17px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-book"></use></svg> 使用教程</h3>
+        <button id="tutorialClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888;" aria-label="关闭"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-close"></use></svg></button>
       </div>
       <div style="padding:16px; max-height:70vh; overflow-y:auto; font-size:14px; line-height:1.7; color:#2c3550;">
-        <h4 style="margin:10px 0 4px; font-size:15px;">📝 添加课程</h4>
-        <p style="margin:0 0 10px;">点击课表工具栏的「➕ 加课」按钮，填写课程名、星期、时间、地点等即可。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">🗑 退课</h4>
-        <p style="margin:0 0 10px;">点击「🗑 退课」勾选要删除的课程，确认后删除。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">✋ 拖动换课</h4>
+        <h4 style="margin:10px 0 4px; font-size:15px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-edit"></use></svg> 添加课程</h4>
+        <p style="margin:0 0 10px;">点击课表工具栏的「加课」按钮，填写课程名、星期、时间、地点等即可。</p>
+        <h4 style="margin:10px 0 4px; font-size:15px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-trash"></use></svg> 退课</h4>
+        <p style="margin:0 0 10px;">点击「退课」勾选要删除的课程，确认后删除。</p>
+        <h4 style="margin:10px 0 4px; font-size:15px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-edit"></use></svg> 拖动换课</h4>
         <p style="margin:0 0 10px;">在课表上<strong>长按课程块约 0.3 秒</strong>（手机会震动），拖动到目标时间段即可。直接滑动不会误触。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">↩ 撤销</h4>
-        <p style="margin:0 0 10px;">拖动换课后，「↩ 撤销」按钮会出现，可撤销上一次拖动。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">📚 多课表</h4>
-        <p style="margin:0 0 10px;">工具栏「☰ 更多」菜单可切换/新建/重命名/删除课表。每个课表独立保存到云端。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">📎 课件文件</h4>
-        <p style="margin:0 0 10px;">点击课程块 → 「📎 课件文件」可上传 PDF/图片等。同名课程（如 CSC 1001-L02 的周一/周三）共享同一批课件。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">☁️ 课件云同步</h4>
+        <h4 style="margin:10px 0 4px; font-size:15px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-undo"></use></svg> 撤销</h4>
+        <p style="margin:0 0 10px;">拖动换课后，「撤销」按钮会出现，可撤销上一次拖动。</p>
+        <h4 style="margin:10px 0 4px; font-size:15px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-book"></use></svg> 多课表</h4>
+        <p style="margin:0 0 10px;">工具栏「更多」菜单可切换/新建/重命名/删除课表。每个课表独立保存到云端。</p>
+        <h4 style="margin:10px 0 4px; font-size:15px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-attach"></use></svg> 课件文件</h4>
+        <p style="margin:0 0 10px;">点击课程块 → 「课件文件」可上传 PDF/图片等。同名课程（如 CSC 1001-L02 的周一/周三）共享同一批课件。</p>
+        <h4 style="margin:10px 0 4px; font-size:15px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-cloud"></use></svg> 课件云同步</h4>
         <p style="margin:0 0 10px;">登录账户后，添加的课件自动上传云端，手机 / iPad 登录同一账户自动同步，无需任何配置。在课件弹窗底部可手动「立即同步」。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">📅 校历设置</h4>
-        <p style="margin:0 0 10px;">「☰ 更多」→「📅 校历设置」可添加/删除节假日。校历数据保存在云端，只影响当前账户。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">💬 留言板</h4>
-        <p style="margin:0 0 10px;">点击右上角「💬」打开留言板，选择联系人后可收发留言，消息实时推送秒级到达。<strong>长按（手机）或右键（电脑）</strong>消息气泡可<strong>复制</strong>或<strong>转发</strong>给其他联系人。未读消息有红点提醒，已读后自动消失。管理员可给所有已注册用户留言。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">🖼 自定义开屏图标</h4>
-        <p style="margin:0 0 10px;">「☰ 更多」→「🖼 自定义开屏图标」可上传自己的图标（自动居中裁剪压缩），上传后开屏动画和浏览器标签页都会显示你的图标。不设置默认 CUHK 校徽，下次打开按上次登录账户显示对应图标。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">🔐 账户与密码</h4>
-        <p style="margin:0 0 10px;">登录时勾选「保持登录」后，打开应用免输密码直接进入（退出登录会取消）。「☰ 更多」→「⏻ 退出登录」可切换账户。</p>
-        <h4 style="margin:10px 0 4px; font-size:15px;">🔄 检查更新</h4>
-        <p style="margin:0 0 10px;">点击顶部「📜 日志」→「🔄 检查更新」，有新版本会自动刷新应用。</p>
+        <h4 style="margin:10px 0 4px; font-size:15px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-calendar"></use></svg> 校历设置</h4>
+        <p style="margin:0 0 10px;">「更多」→「校历设置」可添加/删除节假日。校历数据保存在云端，只影响当前账户。</p>
+        <h4 style="margin:10px 0 4px; font-size:15px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-chat"></use></svg> 留言板</h4>
+        <p style="margin:0 0 10px;">点击右上角「留言」打开留言板，选择联系人后可收发留言，消息实时推送秒级到达。<strong>长按（手机）或右键（电脑）</strong>消息气泡可<strong>复制</strong>或<strong>转发</strong>给其他联系人。未读消息有红点提醒，已读后自动消失。管理员可给所有已注册用户留言。</p>
+        <h4 style="margin:10px 0 4px; font-size:15px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-image"></use></svg> 自定义开屏图标</h4>
+        <p style="margin:0 0 10px;">「更多」→「自定义开屏图标」可上传自己的图标（自动居中裁剪压缩），上传后开屏动画和浏览器标签页都会显示你的图标。默认使用日序图标，下次打开按上次登录账户显示对应图标。</p>
+        <h4 style="margin:10px 0 4px; font-size:15px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-lock"></use></svg> 账户与密码</h4>
+        <p style="margin:0 0 10px;">登录时勾选「保持登录」后，打开应用免输密码直接进入（退出登录会取消）。「更多」→「退出登录」可切换账户。</p>
+        <h4 style="margin:10px 0 4px; font-size:15px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-refresh"></use></svg> 检查更新</h4>
+        <p style="margin:0 0 10px;">点击顶部「日志」→「检查更新」，有新版本会自动刷新应用。</p>
       </div>
     </div>
   `;
@@ -3558,21 +3051,21 @@ function openCalendarSettings() {
   modal.innerHTML = `
     <div style="background:#fff; border-radius:14px; width:100%; max-width:440px; max-height:85vh; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.3);">
       <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid #eee;">
-        <h3 style="margin:0; font-size:17px;">📅 校历设置</h3>
-        <button id="calSettingsClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888;">✕</button>
+        <h3 style="margin:0; font-size:17px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-calendar"></use></svg> 校历设置</h3>
+        <button id="calSettingsClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888;" aria-label="关闭"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-close"></use></svg></button>
       </div>
       <div style="padding:16px; max-height:70vh; overflow-y:auto;">
-        <h4 style="margin:0 0 8px; font-size:15px; color:#2c3550;">🌴 节假日</h4>
+        <h4 style="margin:0 0 8px; font-size:15px; color:#2c3550;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-sun"></use></svg> 节假日</h4>
         <div id="holidayList" style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;"></div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <input type="text" id="newHolidayName" placeholder="名称（如：元旦）" style="flex:1; min-width:80px; padding:7px 8px; font-size:13px; border:1px solid #dfe2eb; border-radius:8px;" />
           <input type="date" id="newHolidayStart" style="flex:1; min-width:80px; padding:7px 8px; font-size:13px; border:1px solid #dfe2eb; border-radius:8px;" />
           <input type="date" id="newHolidayEnd" style="flex:1; min-width:80px; padding:7px 8px; font-size:13px; border:1px solid #dfe2eb; border-radius:8px;" />
-          <button id="addHolidayBtn" style="padding:7px 12px; font-size:13px; border:1px solid #dfe2eb; border-radius:8px; background:#6a5acd; color:#fff; cursor:pointer;">＋ 添加</button>
+          <button id="addHolidayBtn" style="padding:7px 12px; font-size:13px; border:1px solid #dfe2eb; border-radius:8px; background:#6a5acd; color:#fff; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-plus"></use></svg> 添加</button>
         </div>
         <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="loadDefaultCalBtn" style="${showLoadDefault ? '' : 'display:none;'}padding:8px 12px; font-size:13px; border:1px solid #dfe2eb; border-radius:8px; background:#fff; cursor:pointer;">📥 加载 CUHK 默认校历</button>
-          <button id="resetCalendarBtn" style="${showLoadDefault ? 'display:none;' : ''}padding:8px 12px; font-size:13px; border:1px solid #e74c3c; border-radius:8px; background:#fff; color:#e74c3c; cursor:pointer;">↺ 重置为默认校历</button>
+          <button id="loadDefaultCalBtn" style="${showLoadDefault ? '' : 'display:none;'}padding:8px 12px; font-size:13px; border:1px solid #dfe2eb; border-radius:8px; background:#fff; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-download"></use></svg> 加载 CUHK 默认校历</button>
+          <button id="resetCalendarBtn" style="${showLoadDefault ? 'display:none;' : ''}padding:8px 12px; font-size:13px; border:1px solid #e74c3c; border-radius:8px; background:#fff; color:#e74c3c; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-undo"></use></svg> 重置为默认校历</button>
         </div>
       </div>
     </div>
@@ -3594,7 +3087,7 @@ function openCalendarSettings() {
     document.getElementById('newHolidayEnd').value = '';
     await saveCalendarToCloud();
     renderCalendar();
-    showToast('✅ 已添加节假日');
+    showToast('已添加节假日');
   };
   document.getElementById('resetCalendarBtn').onclick = async () => {
     if (!confirm('重置为默认校历？所有自定义节假日将丢失。')) return;
@@ -3607,7 +3100,7 @@ function openCalendarSettings() {
     document.getElementById('resetCalendarBtn').style.display = '';
     await saveCalendarToCloud();
     renderCalendar();
-    showToast('✅ 已重置为默认校历');
+    showToast('已重置为默认校历');
   };
   const loadDefBtn = document.getElementById('loadDefaultCalBtn');
   if (loadDefBtn) loadDefBtn.onclick = async () => {
@@ -3621,7 +3114,7 @@ function openCalendarSettings() {
     document.getElementById('resetCalendarBtn').style.display = '';
     await saveCalendarToCloud();
     renderCalendar();
-    showToast('✅ 已加载 CUHK 默认校历');
+    showToast('已加载 CUHK 默认校历');
   };
 }
 
@@ -3633,7 +3126,7 @@ function renderHolidayList() {
     <div style="display:flex; align-items:center; gap:8px; padding:8px 10px; background:#f8f9fc; border-radius:8px; border:1px solid #e8eaf2;">
       <span style="flex:1; font-size:13px; font-weight:600; color:#2c3550;">${escapeHtml(h.name)}</span>
       <span style="font-size:12px; color:#888;">${h.start}${h.end !== h.start ? ' ~ ' + h.end : ''}</span>
-      <button class="holiday-del" data-i="${i}" style="background:none; border:none; color:#e74c3c; cursor:pointer; font-size:16px; padding:0 4px;">✕</button>
+      <button class="holiday-del" data-i="${i}" style="background:none; border:none; color:#e74c3c; cursor:pointer; font-size:16px; padding:0 4px;" aria-label="删除"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-close"></use></svg></button>
     </div>
   `).join('');
   list.querySelectorAll('.holiday-del').forEach(btn => {
@@ -3643,7 +3136,7 @@ function renderHolidayList() {
       renderHolidayList();
       await saveCalendarToCloud();
       renderCalendar();
-      showToast('🗑 已删除');
+      showToast('已删除');
     };
   });
 }
@@ -3667,7 +3160,7 @@ async function loadAccountData() {
       .select('id,name,data,saved_at,updated_at')
       .eq('user_id', currentUser.id)
       .order('updated_at', { ascending: false });
-    if (error) { showToast('⚠️ 云端读取失败：' + error.message); return; }
+    if (error) { showToast('云端读取失败：' + error.message); return; }
     timetables = data || [];
     if (timetables.length === 0) {
       const hasLocal = events.length > 0 || courses.length > 0;
@@ -3692,7 +3185,7 @@ async function loadAccountData() {
     // 拉取该账户云端课件到本机
     syncCoursewareFromCloud().catch(() => {});
   } catch (e) {
-    showToast('⚠️ 云端同步异常：' + (e.message || e));
+    showToast('云端同步异常：' + (e.message || e));
   }
 }
 
@@ -3710,12 +3203,12 @@ async function switchTimetable(id, opts) {
     localStorage.setItem(localKey, String(cloudSavedAt));
     saveData();
     renderCalendar(); renderEventsList(); renderSchedule();
-    if (!opts || !opts.silent) showToast('⬇️ 已切换到「' + tt.name + '」');
+    if (!opts || !opts.silent) showToast('已切换到「' + tt.name + '」');
   } else if (localSavedAt > cloudSavedAt) {
     scheduleCloudPush(true);
-    if (!opts || !opts.silent) showToast('📂 已切换到「' + tt.name + '」');
+    if (!opts || !opts.silent) showToast('已切换到「' + tt.name + '」');
   } else if (!opts || !opts.silent) {
-    showToast('📂 已切换到「' + tt.name + '」');
+    showToast('已切换到「' + tt.name + '」');
   }
   renderTimetableSwitcher();
 }
@@ -3731,14 +3224,14 @@ async function applyTimetableFromCloud(tt, opts) {
   saveData();
   renderCalendar(); renderEventsList(); renderSchedule();
   renderTimetableSwitcher();
-  if (!opts || !opts.silent) showToast('📂 已加载「' + tt.name + '」');
+  if (!opts || !opts.silent) showToast('已加载「' + tt.name + '」');
 }
 
-// 🔄 刷新课表：强制从云端重新拉取当前账号课表与校历（解决换账号后仍显示旧课表）
+// 刷新课表：强制从云端重新拉取当前账号课表与校历（解决换账号后仍显示旧课表）
 async function forceRefreshSchedule() {
   if (!sb || !currentUser) { showToast('请先登录后再刷新课表'); return; }
   const btn = document.getElementById('refreshSchedBtn');
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ 刷新中…'; }
+  if (btn) { btn.disabled = true; btn.textContent = '刷新中…'; }
   try {
     const { data, error } = await sb.from('timetables')
       .select('id,name,data,saved_at,updated_at')
@@ -3749,19 +3242,19 @@ async function forceRefreshSchedule() {
     if (timetables.length === 0) {
       events = []; courses = []; saveData();
       renderCalendar(); renderEventsList(); renderSchedule(); renderTimetableSwitcher();
-      showToast('✅ 已刷新（当前账号暂无课表）');
+      showToast('已刷新（当前账号暂无课表）');
     } else {
       const savedActive = localStorage.getItem(ACTIVE_TT_KEY + currentUser.id);
       const target = timetables.find(t => t.id === savedActive) || timetables[0];
       await applyTimetableFromCloud(target, { silent: true });
-      showToast('✅ 课表已刷新：' + target.name);
+      showToast('课表已刷新：' + target.name);
     }
     await loadCalendarFromCloud();
     await syncCoursewareFromCloud();
   } catch (e) {
-    showToast('⚠️ 刷新失败：' + (e.message || e));
+    showToast('刷新失败：' + (e.message || e));
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '🔄 刷新课表'; }
+    if (btn) { btn.disabled = false; setIconLabel(btn, 'refresh', '刷新课表'); }
   }
 }
 
@@ -3773,21 +3266,21 @@ async function createTimetable(name, initialData) {
     data: initialData || { events: [], courses: [], savedAt },
     saved_at: savedAt, updated_at: new Date().toISOString()
   }).select('id,name,data,saved_at,updated_at').single();
-  if (error) { showToast('⚠️ 创建失败：' + error.message); return null; }
+  if (error) { showToast('创建失败：' + error.message); return null; }
   timetables.unshift(data);
   await switchTimetable(data.id, { silent: true });
-  showToast('✅ 已创建课表「' + name + '」');
+  showToast('已创建课表「' + name + '」');
   return data;
 }
 
 async function deleteTimetable(id) {
   if (!sb || !currentUser) return;
-  if (timetables.length <= 1) { showToast('⚠️ 至少保留一个课表'); return; }
+  if (timetables.length <= 1) { showToast('至少保留一个课表'); return; }
   const t = timetables.find(x => x.id === id);
   if (!t) return;
   if (!confirm('删除课表「' + t.name + '」？此操作不可恢复。')) return;
   const { error } = await sb.from('timetables').delete().eq('id', id);
-  if (error) { showToast('⚠️ 删除失败：' + error.message); return; }
+  if (error) { showToast('删除失败：' + error.message); return; }
   timetables = timetables.filter(x => x.id !== id);
   localStorage.removeItem(LAST_SAVED_AT_KEY + id);
   if (activeTimetableId === id) {
@@ -3795,7 +3288,7 @@ async function deleteTimetable(id) {
   } else {
     renderTimetableSwitcher();
   }
-  showToast('🗑 已删除');
+  showToast('已删除');
 }
 
 async function renameTimetable(id) {
@@ -3805,10 +3298,10 @@ async function renameTimetable(id) {
   const name = prompt('重命名课表「' + t.name + '」：', t.name);
   if (!name || !name.trim() || name.trim() === t.name) return;
   const { error } = await sb.from('timetables').update({ name: name.trim(), updated_at: new Date().toISOString() }).eq('id', id);
-  if (error) { showToast('⚠️ 重命名失败：' + error.message); return; }
+  if (error) { showToast('重命名失败：' + error.message); return; }
   t.name = name.trim();
   renderTimetableSwitcher();
-  showToast('✏️ 已重命名');
+  showToast('已重命名');
 }
 
 function renderTimetableSwitcher() {
@@ -3882,11 +3375,11 @@ async function pushTimetableToCloud() {
       saved_at: savedAt,
       updated_at: new Date().toISOString()
     }).eq('id', activeTimetableId);
-    if (error) { showToast('⚠️ 云端保存失败：' + error.message); return; }
+    if (error) { showToast('云端保存失败：' + error.message); return; }
     const t = timetables.find(x => x.id === activeTimetableId);
     if (t) { t.saved_at = savedAt; t.data = { events, courses, savedAt }; }
   } catch (e) {
-    showToast('⚠️ 云端保存异常：' + (e.message || e));
+    showToast('云端保存异常：' + (e.message || e));
   }
 }
 
@@ -3898,7 +3391,7 @@ function updateAccountBar() {
   const msgBtn2 = document.getElementById('msgBoardBtn2');
   const msgTopBtn = document.getElementById('msgBoardTopBtn');
   const auBtn = document.getElementById('adminUsersBtn');
-  if (bar) bar.textContent = currentUser ? '👤 ' + currentUser.email : (SUPABASE_READY ? '未登录' : '未启用账户（未配置 Supabase）');
+  if (bar) bar.textContent = currentUser ? currentUser.email : (SUPABASE_READY ? '未登录' : '未启用账户（未配置 Supabase）');
   if (btn) btn.style.display = (sb && currentUser) ? '' : 'none';
   if (btn2) btn2.style.display = (sb && currentUser) ? '' : 'none';
   if (msgBtn) msgBtn.style.display = (sb && currentUser) ? '' : 'none';
@@ -3964,7 +3457,7 @@ function doLogout() {
 })();
 
 /* ================================================================
-   💬 留言板（v2.4.0）
+   留言板（v2.4.0）
    - 管理员可给任何注册用户留言并查看其课表（只读）
    - 普通用户可回复收到的留言，也可给管理员发新留言
 ================================================================ */
@@ -3983,10 +3476,10 @@ async function loadMessages(silent) {
   try {
     const { data, error } = await sb.from('messages').select('*').order('created_at', { ascending: true });
     if (error) {
-      if (!silent) showToast('⚠️ 留言读取失败：' + error.message);
+      if (!silent) showToast('留言读取失败：' + error.message);
       const lv = document.getElementById('msgListView');
       if (lv && document.getElementById('msgBoardModal')) {
-        lv.innerHTML = `<div style="text-align:center; color:#e74c3c; font-size:13px; padding:24px;">⚠️ 留言读取失败：${escapeHtml(error.message)}<br><br>点击「🔄 刷新」重试</div>`;
+        lv.innerHTML = `<div style="text-align:center; color:#e74c3c; font-size:13px; padding:24px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-bell"></use></svg> 留言读取失败：${escapeHtml(error.message)}<br><br>点击「刷新」重试</div>`;
       }
       return;
     }
@@ -4013,9 +3506,9 @@ async function loadMessages(silent) {
 function updateMsgBadge() {
   const n = currentUser ? msgCache.filter(m => m.recipient_id === currentUser.id && !m.is_read).length : 0;
   const menuBtn = document.getElementById('msgBoardBtn');
-  if (menuBtn) menuBtn.textContent = n > 0 ? `💬 留言板（${n}）` : '💬 留言板';
+  if (menuBtn) setIconLabel(menuBtn, 'chat', n > 0 ? `留言板（${n}）` : '留言板');
   const clBtn = document.getElementById('msgBoardBtn2');
-  if (clBtn) clBtn.textContent = n > 0 ? `💬 留言板（${n}）` : '💬 留言板';
+  if (clBtn) setIconLabel(clBtn, 'chat', n > 0 ? `留言板（${n}）` : '留言板');
   const badge = document.getElementById('msgTopBadge');
   if (badge) {
     badge.textContent = n > 99 ? '99+' : String(n);
@@ -4045,7 +3538,7 @@ function startMsgPolling(ms) {
   }, msgPollMs);
 }
 
-/* ---------- ⚡ 实时推送（Supabase Realtime）：留言变动服务器立即下发 ---------- */
+/* ---------- 实时推送（Supabase Realtime）：留言变动服务器立即下发 ---------- */
 let msgChannel = null;
 let msgChannelUid = null;
 let msgRealtimeOk = false;
@@ -4062,7 +3555,7 @@ function updateMsgRealtimeStatus() {
     st.style.cssText = 'width:100%; font-size:11px; color:#98a0b3; margin-bottom:2px;';
     footer.insertBefore(st, footer.firstChild);
   }
-  st.textContent = msgRealtimeOk ? '⚡ 实时推送已连接' : '↻ 推送未连接，轮询模式';
+  st.textContent = msgRealtimeOk ? '实时推送已连接' : '推送未连接，轮询模式';
   st.style.color = msgRealtimeOk ? '#2e9e5b' : '#c07f00';
 }
 
@@ -4100,7 +3593,7 @@ async function setupMsgRealtime() {
   } catch (e) { /* 实时推送不可用时静默，轮询兜底 */ }
 }
 
-/* ---------- 📣 Broadcast 即时通知（纯消息转发，不依赖数据库复制管道） ---------- */
+/* ---------- Broadcast 即时通知（纯消息转发，不依赖数据库复制管道） ---------- */
 let msgNotifyChannel = null;
 
 function setupMsgNotify() {
@@ -4197,17 +3690,17 @@ function openMessageBoard() {
   modal.innerHTML = `
     <div style="background:#fff; border-radius:14px; width:100%; max-width:520px; height:82vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.3);">
       <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid #eee; flex-shrink:0; gap:8px;">
-        <h3 id="msgTitle" style="margin:0; font-size:17px; cursor:pointer; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">💬 留言板</h3>
-        <button id="msgClearThreadBtn" style="display:none; flex-shrink:0; padding:6px 10px; border:1px solid #f2c6c6; background:#fff5f5; color:#c0392b; border-radius:8px; font-size:12px; cursor:pointer;">🗑 清空</button>
-        <button id="msgClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888; flex-shrink:0;">✕</button>
+        <h3 id="msgTitle" style="margin:0; font-size:17px; cursor:pointer; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-chat"></use></svg> 留言板</h3>
+        <button id="msgClearThreadBtn" style="display:none; flex-shrink:0; padding:6px 10px; border:1px solid #f2c6c6; background:#fff5f5; color:#c0392b; border-radius:8px; font-size:12px; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-trash"></use></svg> 清空</button>
+        <button id="msgClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888; flex-shrink:0;" aria-label="关闭"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-close"></use></svg></button>
       </div>
       <div id="msgListView" style="flex:1; overflow-y:auto; padding:12px 14px; display:flex; flex-direction:column; gap:8px; -webkit-overflow-scrolling:touch;"></div>
       <div id="msgThreadView" style="flex:1; overflow:hidden; display:none; flex-direction:column;">
         <div id="msgThreadList" style="flex:1; overflow-y:auto; padding:12px 14px; display:flex; flex-direction:column; gap:8px; background:#f7f8fc; -webkit-overflow-scrolling:touch; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;"></div>
         <div style="display:flex; gap:8px; padding:10px 12px; border-top:1px solid #eee; flex-shrink:0; align-items:center;">
           <input id="msgReplyInput" type="text" placeholder="输入留言内容..." style="flex:1; padding:10px 12px; font-size:15px; border:1px solid #dfe2eb; border-radius:10px; outline:none;" />
-          <label id="msgFileBtn" style="padding:10px 12px; border:none; background:#f0f3fa; color:#6a4f9e; border-radius:10px; font-size:18px; cursor:pointer; line-height:1; display:flex; align-items:center; gap:2px;" title="发送图片/文件">📎<input type="file" id="msgFileInput" style="display:none;" accept="image/*,application/pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip" /></label>
-          <button id="msgSendBtn" style="padding:10px 18px; border:none; background:linear-gradient(135deg,#5a6fd6,#6a4f9e); color:#fff; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer;">发送</button>
+          <label id="msgFileBtn" style="padding:10px 12px; border:none; background:#f0f3fa; color:#526c5d; border-radius:10px; font-size:18px; cursor:pointer; line-height:1; display:flex; align-items:center; gap:2px;" title="发送图片/文件"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-attach"></use></svg><input type="file" id="msgFileInput" style="display:none;" accept="image/*,application/pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip" /></label>
+          <button id="msgSendBtn" style="padding:10px 18px; border:none; background:#25694f; color:#fff; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer;">发送</button>
         </div>
       </div>
       <div id="msgFooter" style="padding:10px 14px; border-top:1px solid #eee; display:flex; gap:8px; flex-wrap:wrap; flex-shrink:0;"></div>
@@ -4261,7 +3754,7 @@ function showMsgList() {
   const threadView = document.getElementById('msgThreadView');
   const footer = document.getElementById('msgFooter');
   if (!listView || !threadView) return;
-  document.getElementById('msgTitle').textContent = '💬 留言板';
+  document.getElementById('msgTitle').textContent = '留言板';
   const cbtnL = document.getElementById('msgClearThreadBtn');
   if (cbtnL) cbtnL.style.display = 'none';
   threadView.style.display = 'none';
@@ -4270,14 +3763,14 @@ function showMsgList() {
 
   const convs = msgConversations();
   if (convs.length === 0) {
-    listView.innerHTML = `<div style="text-align:center; color:#98a0b3; font-size:13px; padding:28px 10px;">暂无留言${isAdminUser() ? '<br><br>点击下方「✉️ 写新留言」给其他用户发送第一条留言吧' : '<br><br>管理员给你留言后会显示在这里'}</div>`;
+    listView.innerHTML = `<div style="text-align:center; color:#98a0b3; font-size:13px; padding:28px 10px;">暂无留言${isAdminUser() ? '<br><br>点击下方「写新留言」给其他用户发送第一条留言吧' : '<br><br>管理员给你留言后会显示在这里'}</div>`;
   } else {
     listView.innerHTML = convs.map(c => {
       const mine = c.last.sender_id === currentUser.id;
       const preview = escapeHtml(String(c.last.content || '').slice(0, 40)) + (String(c.last.content || '').length > 40 ? '…' : '');
       return `
         <div class="msg-conv-item" data-uid="${c.peer.id}" style="display:flex; align-items:center; gap:10px; padding:12px; border:1px solid #eceef5; border-radius:12px; cursor:pointer; background:#fff;">
-          <div style="width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,#5a6fd6,#6a4f9e); color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;">${c.peer.email === currentUser.email ? '👑' : '👤'}</div>
+          <div style="width:40px; height:40px; border-radius:50%; background:#25694f; color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;">${uiIcon(c.peer.email === currentUser.email ? 'shield' : 'user')}</div>
           <div style="flex:1; min-width:0;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <span style="font-size:14px; font-weight:600; color:#2c3550; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(c.peer.email)}${c.peer.email === currentUser.email ? '（我）' : ''}</span>
@@ -4297,13 +3790,13 @@ function showMsgList() {
   }
 
   // 底部操作按钮
-  let footHtml = `<button id="msgRefreshBtn" style="padding:9px 14px; border:1px solid #dfe2eb; background:#fff; border-radius:10px; font-size:13px; cursor:pointer;">🔄 刷新</button>`;
+  let footHtml = `<button id="msgRefreshBtn" style="padding:9px 14px; border:1px solid #dfe2eb; background:#fff; border-radius:10px; font-size:13px; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-refresh"></use></svg> 刷新</button>`;
   if (isAdminUser()) {
-    footHtml += `<button id="msgNewBtn" style="flex:1; padding:9px 14px; border:none; background:linear-gradient(135deg,#5a6fd6,#6a4f9e); color:#fff; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer;">✉️ 写新留言</button>`;
-    // 「🗑 清空全部」仅 22140（超级管理员）可见
-    if (isSuperAdmin()) footHtml += `<button id="msgClearAllBtn" style="flex:1; padding:9px 14px; border:1px solid #f2c6c6; background:#fff5f5; color:#c0392b; border-radius:10px; font-size:13px; cursor:pointer;">🗑 清空全部</button>`;
+    footHtml += `<button id="msgNewBtn" style="flex:1; padding:9px 14px; border:none; background:#25694f; color:#fff; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-mail"></use></svg> 写新留言</button>`;
+    // 「清空全部」仅 22140（超级管理员）可见
+    if (isSuperAdmin()) footHtml += `<button id="msgClearAllBtn" style="flex:1; padding:9px 14px; border:1px solid #f2c6c6; background:#fff5f5; color:#c0392b; border-radius:10px; font-size:13px; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-trash"></use></svg> 清空全部</button>`;
   } else {
-    footHtml += `<button id="msgNewBtn" style="flex:1; padding:9px 14px; border:none; background:linear-gradient(135deg,#5a6fd6,#6a4f9e); color:#fff; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer;">✉️ 联系管理员</button>`;
+    footHtml += `<button id="msgNewBtn" style="flex:1; padding:9px 14px; border:none; background:#25694f; color:#fff; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-mail"></use></svg> 联系管理员</button>`;
   }
   footer.innerHTML = footHtml;
   document.getElementById('msgRefreshBtn').onclick = async () => { await loadMessages(); showMsgList(); };
@@ -4318,7 +3811,7 @@ async function showMsgPicker() {
   const threadView = document.getElementById('msgThreadView');
   const footer = document.getElementById('msgFooter');
   if (!listView) return;
-  document.getElementById('msgTitle').textContent = '✉️ 选择收件人';
+  document.getElementById('msgTitle').textContent = '选择收件人';
   const cbtnP = document.getElementById('msgClearThreadBtn');
   if (cbtnP) cbtnP.style.display = 'none';
   threadView.style.display = 'none';
@@ -4339,7 +3832,7 @@ async function showMsgPicker() {
   if (users.length === 0) { listView.innerHTML = `<div style="text-align:center; color:#98a0b3; font-size:13px; padding:24px;">暂无可选收件人</div>`; return; }
   listView.innerHTML = `<div style="font-size:12px; color:#98a0b3; margin-bottom:2px;">共 ${users.length} 人</div>` + users.map(u => `
     <div class="msg-pick-item" data-uid="${u.id}" data-email="${escapeHtml(u.email || '')}" style="display:flex; align-items:center; gap:10px; padding:12px; border:1px solid #eceef5; border-radius:12px; cursor:pointer;">
-      <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#5a6fd6,#6a4f9e); color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;">👤</div>
+      <div style="width:36px; height:36px; border-radius:50%; background:#25694f; color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-user"></use></svg></div>
       <span style="font-size:14px; color:#2c3550; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(u.email || '')}</span>
     </div>`).join('');
   listView.querySelectorAll('.msg-pick-item').forEach(el => {
@@ -4353,7 +3846,7 @@ function showMsgThread() {
   const threadView = document.getElementById('msgThreadView');
   const footer = document.getElementById('msgFooter');
   if (!listView || !threadView || !msgThreadPeer) return;
-  document.getElementById('msgTitle').textContent = '💬 ' + msgThreadPeer.email;
+  document.getElementById('msgTitle').textContent = msgThreadPeer.email;
   const cbtnT = document.getElementById('msgClearThreadBtn');
   if (cbtnT) cbtnT.style.display = isSuperAdmin() ? 'inline-block' : 'none';
   listView.style.display = 'none';
@@ -4370,7 +3863,7 @@ function showMsgThread() {
       const html = renderMsgBody(m, mine);
       return `
         <div style="display:flex; justify-content:${mine ? 'flex-end' : 'flex-start'};">
-          <div class="msg-bubble" data-id="${m.id}" style="max-width:78%; background:${mine ? 'linear-gradient(135deg,#5a6fd6,#6a4f9e)' : '#fff'}; color:${mine ? '#fff' : '#2c3550'}; padding:9px 12px; border-radius:14px; ${mine ? 'border-bottom-right-radius:4px;' : 'border-bottom-left-radius:4px; border:1px solid #eceef5;'} font-size:14px; line-height:1.55; word-break:break-word; box-shadow:0 1px 3px rgba(0,0,0,0.06); cursor:default;">
+          <div class="msg-bubble" data-id="${m.id}" style="max-width:78%; background:${mine ? '#25694f' : '#fff'}; color:${mine ? '#fff' : '#2c3550'}; padding:9px 12px; border-radius:14px; ${mine ? 'border-bottom-right-radius:4px;' : 'border-bottom-left-radius:4px; border:1px solid #eceef5;'} font-size:14px; line-height:1.55; word-break:break-word; box-shadow:0 1px 3px rgba(0,0,0,0.06); cursor:default;">
             ${html}
             <div style="font-size:10.5px; margin-top:4px; opacity:0.8; text-align:right;">${fmtMsgTime(m.created_at)}${mine ? (m.is_read ? ' · <span style="color:#9dffc0; font-weight:600;">已读</span>' : ' · 未读') : ''}</div>
           </div>
@@ -4392,7 +3885,7 @@ function openMsgThread(peer) {
       const row = { sender_id: currentUser.id, sender_email: currentUser.email, recipient_id: msgThreadPeer.id, recipient_email: msgThreadPeer.email || '', content: JSON.stringify(f) };
       msgCache.push({ id: 'local-' + Date.now(), is_read: false, created_at: new Date().toISOString(), ...row });
       msgCache.sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''));
-      sb.from('messages').insert(row).then(({ error }) => { if (!error) { showToast('✅ 已转发'); msgNotifyBroadcast('new-msg', row.recipient_id); } else showToast('⚠️ 转发失败'); updateMsgBadge(); showMsgThread(); });
+      sb.from('messages').insert(row).then(({ error }) => { if (!error) { showToast('已转发'); msgNotifyBroadcast('new-msg', row.recipient_id); } else showToast('转发失败'); updateMsgBadge(); showMsgThread(); });
       showMsgThread();
       return;
     }
@@ -4440,7 +3933,7 @@ async function copyMsgText(text, msg) {
       document.execCommand('copy');
       ta.remove();
     }
-    showToast('📋 已复制到剪贴板');
+    showToast('已复制到剪贴板');
   } catch (e) {
     window.prompt('复制下面的留言内容：', text);
   }
@@ -4450,7 +3943,7 @@ function forwardMsg(msg) {
   const f = parseMsgFile(msg.content);
   if (f) { msgForwardText = null; msgForwardFileMeta = f; }
   else { const sender = msg.sender_id === currentUser.id ? '我' : (msg.sender_email || '对方'); msgForwardText = '【转发自 ' + sender + '】' + (msg.content || ''); msgForwardFileMeta = null; }
-  showToast('↪️ 请选择转发对象');
+  showToast('请选择转发对象');
   showMsgPicker();
 }
 function showMsgActionMenu(x, y, msgId) {
@@ -4461,17 +3954,17 @@ function showMsgActionMenu(x, y, msgId) {
   menu.style.cssText = 'position:fixed; z-index:100000; background:#fff; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.20); padding:6px; min-width:150px; font-size:14px;';
   const mkItem = (icon, label, act, danger) => {
     const d = document.createElement('div');
-    d.textContent = icon + '  ' + label;
+    setIconLabel(d, icon, label);
     d.style.cssText = 'padding:10px 16px; border-radius:8px; cursor:pointer; color:' + (danger ? '#c0392b' : '#2c3550') + '; white-space:nowrap; font-weight:500;';
     d.onmouseenter = () => d.style.background = danger ? '#fdecea' : '#f0f3fa';
     d.onmouseleave = () => d.style.background = '';
     d.onclick = () => { hideMsgActionMenu(); act(); };
     return d;
   };
-  menu.appendChild(mkItem('📋', '复制', () => copyMsgText(msg.content || '', msg)));
-  menu.appendChild(mkItem('↪️', '转发', () => forwardMsg(msg)));
+  menu.appendChild(mkItem('copy', '复制', () => copyMsgText(msg.content || '', msg)));
+  menu.appendChild(mkItem('forward', '转发', () => forwardMsg(msg)));
   if (isSuperAdmin()) {
-    menu.appendChild(mkItem('🗑️', '删除', () => deleteMsgById(msg.id), true));
+    menu.appendChild(mkItem('trash', '删除', () => deleteMsgById(msg.id), true));
   }
   document.body.appendChild(menu);
   const r = menu.getBoundingClientRect();
@@ -4494,11 +3987,11 @@ async function deleteMsgById(id) {
   if (!sb || !isSuperAdmin() || !id) return;
   if (!confirm('删除这条留言？双方界面都会同步消失')) return;
   const { error } = await sb.from('messages').delete().eq('id', id);
-  if (error) { showToast('⚠️ 删除失败：' + error.message); return; }
+  if (error) { showToast('删除失败：' + error.message); return; }
   msgCache = msgCache.filter(m => m.id !== id);
   updateMsgBadge();
   if (msgThreadPeer) showMsgThread(); else showMsgList();
-  showToast('🗑 已删除');
+  showToast('已删除');
 }
 
 // 清空与当前会话对象的全部聊天（仅 22140 超级管理员）
@@ -4508,11 +4001,11 @@ async function clearThreadMsgs() {
   const ids = msgCache.filter(m => (m.sender_id === msgThreadPeer.id && m.recipient_id === currentUser.id) || (m.sender_id === currentUser.id && m.recipient_id === msgThreadPeer.id)).map(m => m.id);
   if (!ids.length) { showToast('暂无聊天记录'); return; }
   const { error } = await sb.from('messages').delete().in('id', ids);
-  if (error) { showToast('⚠️ 清空失败：' + error.message); return; }
+  if (error) { showToast('清空失败：' + error.message); return; }
   msgCache = msgCache.filter(m => !ids.includes(m.id));
   updateMsgBadge();
   showMsgThread();
-  showToast('🗑 已清空该会话');
+  showToast('已清空该会话');
 }
 
 // 清空我的全部聊天记录（仅 22140 超级管理员，双确认）
@@ -4521,11 +4014,11 @@ async function clearAllMyMsgs() {
   if (!confirm('确定清空我的全部聊天记录？不可恢复！')) return;
   if (!confirm('再次确认：真的要清空全部聊天记录吗？')) return;
   const { error } = await sb.from('messages').delete().or('sender_id.eq.' + currentUser.id + ',recipient_id.eq.' + currentUser.id);
-  if (error) { showToast('⚠️ 清空失败：' + error.message); return; }
+  if (error) { showToast('清空失败：' + error.message); return; }
   msgCache = msgCache.filter(m => m.sender_id !== currentUser.id && m.recipient_id !== currentUser.id);
   updateMsgBadge();
   showMsgList();
-  showToast('🗑 已清空全部聊天记录');
+  showToast('已清空全部聊天记录');
 }
 
 // ===== 留言文件/图片发送与渲染 =====
@@ -4539,12 +4032,12 @@ function renderMsgBody(m, mine) {
   const f = parseMsgFile(m.content);
   if (f) {
     const fs = f.size > 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.round(f.size / 1024) + ' KB';
-    const dlLabel = isIOSDevice() ? '📂 打开' : '⬇ 下载';
-    const dlBtn = `<a href="${f.url}" target="_blank" rel="noopener" download="${escapeHtml(f.name)}" onclick="event.preventDefault(); downloadChatFile('${f.url}','${escapeHtml(f.name).replace(/'/g,"\\'")}'); return false;" style="display:inline-block; margin-top:4px; padding:4px 10px; background:${mine ? 'rgba(255,255,255,0.2)' : '#eef1fb'}; color:${mine ? '#fff' : '#5a6fd6'}; border-radius:6px; font-size:12px; text-decoration:none;">${dlLabel}</a>`;
+    const dlLabel = isIOSDevice() ? '打开' : '下载';
+    const dlBtn = `<a href="${f.url}" target="_blank" rel="noopener" download="${escapeHtml(f.name)}" onclick="event.preventDefault(); downloadChatFile('${f.url}','${escapeHtml(f.name).replace(/'/g,"\\'")}'); return false;" style="display:inline-block; margin-top:4px; padding:4px 10px; background:${mine ? 'rgba(255,255,255,0.2)' : '#eef1fb'}; color:${mine ? '#fff' : '#25694f'}; border-radius:6px; font-size:12px; text-decoration:none;">${dlLabel}</a>`;
     if (f.isImage) {
       return `<img src="${f.url}" style="max-width:100%; max-height:200px; border-radius:8px; display:block; margin-bottom:4px; cursor:pointer;" onclick="window.open('${f.url}','_blank')" /><div style="font-size:11px; opacity:0.7;">${escapeHtml(f.name)} · ${fs}</div>${dlBtn}`;
     }
-    const ic = f.mime && f.mime.includes('pdf') ? '📄' : (f.mime && f.mime.includes('zip') ? '🗜️' : '📎');
+    const ic = uiIcon(f.mime && f.mime.includes('pdf') ? 'file' : 'attach');
     return `<div style="display:flex; align-items:center; gap:6px; padding:4px 0;"><span style="font-size:24px;">${ic}</span><div><div style="font-weight:600;">${escapeHtml(f.name)}</div><div style="font-size:11px; opacity:0.7;">${fs}</div></div></div>${dlBtn}`;
   }
   return escapeHtml(m.content || '');
@@ -4558,12 +4051,12 @@ async function downloadChatFile(url, name) {
   if (isIOSDevice()) {
     if (looksImg) {
       window.open(url, '_blank');
-      showToast('🖼 图片已打开，长按图片选「存储图像」可存到相册');
+      showToast('图片已打开，长按图片选「存储图像」可存到相册');
       return;
     }
     // 文档：流式下载并显示进度，完成后用 blob 在 Safari 内预览
     try {
-      showToast('📄 正在加载 0%…');
+      showToast('正在加载 0%…');
       const resp = await fetch(url);
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       const total = +(resp.headers.get('content-length') || 0);
@@ -4580,23 +4073,23 @@ async function downloadChatFile(url, name) {
             lastPct = pct;
             const mb = (got / 1048576).toFixed(1);
             const tmb = total ? (total / 1048576).toFixed(1) : mb;
-            showToast(`📄 下载中 ${pct}%（${mb}/${tmb}MB）`);
+            showToast(`下载中 ${pct}%（${mb}/${tmb}MB）`);
           }
         }
       }
       const blob = new Blob(chunks, { type: resp.headers.get('content-type') || 'application/pdf' });
       const bu = URL.createObjectURL(blob);
       window.open(bu, '_blank');
-      showToast('✅ 文件已打开，点右上角分享可「存储到文件」');
+      showToast('文件已打开，点右上角分享可「存储到文件」');
       setTimeout(() => URL.revokeObjectURL(bu), 120000);
     } catch (e) {
       window.open(url, '_blank');
-      showToast('📄 文件已在新页面打开，加载需要一点时间');
+      showToast('文件已在新页面打开，加载需要一点时间');
     }
     return;
   }
   try {
-    showToast('⏳ 开始下载…');
+    showToast('开始下载…');
     const resp = await fetch(url);
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const blob = await resp.blob();
@@ -4614,7 +4107,7 @@ async function sendMsgFile(file) {
   const btn = document.getElementById('msgSendBtn');
   const fbtn = document.getElementById('msgFileBtn');
   const MAX = 50 * 1024 * 1024;
-  if (file.size > MAX) { showToast('⚠️ 文件不能超过 50MB'); return; }
+  if (file.size > MAX) { showToast('文件不能超过 50MB'); return; }
   if (btn) { btn.disabled = true; btn.textContent = '上传中…'; }
   if (fbtn) fbtn.style.opacity = '0.5';
   try {
@@ -4638,12 +4131,12 @@ async function sendMsgFile(file) {
     msgCache.sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''));
     if (msgThreadPeer && document.getElementById('msgThreadView').style.display !== 'none') showMsgThread();
     const { error } = await sb.from('messages').insert(row);
-    if (!error) { showToast('✅ 已发送'); msgNotifyBroadcast('new-msg', row.recipient_id); }
-    else showToast('⚠️ 发送失败：' + error.message);
+    if (!error) { showToast('已发送'); msgNotifyBroadcast('new-msg', row.recipient_id); }
+    else showToast('发送失败：' + error.message);
     updateMsgBadge();
     if (msgThreadPeer && document.getElementById('msgThreadView').style.display !== 'none') showMsgThread();
   } catch (e) {
-    showToast('⚠️ 上传失败：' + (e.message || e));
+    showToast('上传失败：' + (e.message || e));
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = '发送'; }
     if (fbtn) fbtn.style.opacity = '1';
@@ -4673,15 +4166,15 @@ async function sendMsg() {
     // ② 后台写库（纯写入模式，不依赖服务器返回；本地气泡保留，由轮询自动对齐）
     const { error } = await sb.from('messages').insert(row);
     if (!error) {
-      showToast('✅ 已发送');
+      showToast('已发送');
       msgNotifyBroadcast('new-msg', row.recipient_id);
     } else {
-      showToast('⚠️ 发送失败：' + error.message);
+      showToast('发送失败：' + error.message);
     }
     updateMsgBadge();
     if (msgThreadPeer && document.getElementById('msgThreadView').style.display !== 'none') showMsgThread();
   } catch (e) {
-    showToast('⚠️ 发送异常：' + (e.message || e));
+    showToast('发送异常：' + (e.message || e));
   } finally {
     btn.disabled = false;
     btn.textContent = '发送';
@@ -4702,7 +4195,7 @@ document.addEventListener('change', (e) => {
   }
 });
 
-/* ---------- 👑 管理员：用户管理（独立弹窗，从「更多」菜单打开） ---------- */
+/* ---------- 管理员：用户管理（独立弹窗，从「更多」菜单打开） ---------- */
 async function showAdminUsersModal() {
   const old = document.getElementById('adminUsersModal');
   if (old) old.remove();
@@ -4712,8 +4205,8 @@ async function showAdminUsersModal() {
   modal.innerHTML = `
     <div style="background:#fff; border-radius:14px; width:100%; max-width:520px; max-height:85vh; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.3); display:flex; flex-direction:column;">
       <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid #eee;">
-        <h3 style="margin:0; font-size:17px;">👥 用户管理</h3>
-        <button id="adminUsersClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888;">✕</button>
+        <h3 style="margin:0; font-size:17px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-users"></use></svg> 用户管理</h3>
+        <button id="adminUsersClose" style="background:none; border:none; font-size:20px; cursor:pointer; color:#888;" aria-label="关闭"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-close"></use></svg></button>
       </div>
       <div id="adminUsersBody" style="flex:1; overflow-y:auto; padding:14px 16px;"></div>
     </div>
@@ -4736,13 +4229,13 @@ async function showAdminUsersModal() {
     const isMe = u.id === currentUser.id;
     return `
       <div style="display:flex; align-items:center; gap:10px; padding:12px; border:1px solid #eceef5; border-radius:12px; margin-bottom:8px; flex-wrap:wrap;">
-        <div style="width:36px; height:36px; border-radius:50%; background:${isMe ? 'linear-gradient(135deg,#f6ad3c,#e8871e)' : 'linear-gradient(135deg,#5a6fd6,#6a4f9e)'}; color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;">${isMe ? '👑' : '👤'}</div>
+        <div style="width:36px; height:36px; border-radius:50%; background:${isMe ? 'linear-gradient(135deg,#f6ad3c,#e8871e)' : '#25694f'}; color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;">${uiIcon(isMe ? 'shield' : 'user')}</div>
         <div style="flex:1; min-width:140px;">
           <div style="font-size:14px; font-weight:600; color:#2c3550; word-break:break-all;">${escapeHtml(u.email || '')}${isMe ? '（我）' : ''}</div>
           <div style="font-size:11.5px; color:#98a0b3; margin-top:2px;">注册于 ${u.created_at ? new Date(u.created_at).toLocaleDateString('zh-CN') : '—'}</div>
         </div>
-        <button class="au-msg" data-uid="${u.id}" data-email="${escapeHtml(u.email || '')}" style="padding:7px 12px; border:none; background:linear-gradient(135deg,#5a6fd6,#6a4f9e); color:#fff; border-radius:9px; font-size:12.5px; cursor:pointer;">💬 留言</button>
-        <button class="au-tt" data-uid="${u.id}" data-email="${escapeHtml(u.email || '')}" style="padding:7px 12px; border:1px solid #dfe2eb; background:#fff; border-radius:9px; font-size:12.5px; cursor:pointer;">📚 查看课表</button>
+        <button class="au-msg" data-uid="${u.id}" data-email="${escapeHtml(u.email || '')}" style="padding:7px 12px; border:none; background:#25694f; color:#fff; border-radius:9px; font-size:12.5px; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-chat"></use></svg> 留言</button>
+        <button class="au-tt" data-uid="${u.id}" data-email="${escapeHtml(u.email || '')}" style="padding:7px 12px; border:1px solid #dfe2eb; background:#fff; border-radius:9px; font-size:12.5px; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-book"></use></svg> 查看课表</button>
       </div>`;
   }).join('');
   body.querySelectorAll('.au-msg').forEach(el => {
@@ -4779,12 +4272,12 @@ async function adminViewUserTimetablesInModal(user, body) {
       return `<div style="flex:1; min-width:86px;"><div style="font-size:12px; font-weight:700; color:#6a5acd; margin-bottom:5px;">${d}</div>${items || '<div style="font-size:11px; color:#c3c8d6;">—</div>'}</div>`;
     }).join('');
     const evList = events.length ? events.map(ev => `
-      <div style="font-size:12px; color:#2c3550; padding:4px 0; border-bottom:1px dashed #eceef5;">📌 ${escapeHtml(ev.name || ev.title || '')} ${ev.date ? '（' + escapeHtml(ev.date) + '）' : ''} ${ev.start ? escapeHtml(ev.start) : ''}</div>`).join('') : '';
+      <div style="font-size:12px; color:#2c3550; padding:4px 0; border-bottom:1px dashed #eceef5;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-pin"></use></svg> ${escapeHtml(ev.name || ev.title || '')} ${ev.date ? '（' + escapeHtml(ev.date) + '）' : ''} ${ev.start ? escapeHtml(ev.start) : ''}</div>`).join('') : '';
     return `
       <div style="border:1px solid #eceef5; border-radius:12px; padding:12px; background:#fff; margin-bottom:12px;">
-        <div style="font-size:14px; font-weight:700; color:#2c3550; margin-bottom:8px;">📕 ${escapeHtml(tt.name || '未命名课表')}</div>
+        <div style="font-size:14px; font-weight:700; color:#2c3550; margin-bottom:8px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-book"></use></svg> ${escapeHtml(tt.name || '未命名课表')}</div>
         <div style="display:flex; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch;">${dayCols}</div>
-        ${evList ? `<div style="margin-top:10px;"><div style="font-size:12px; font-weight:700; color:#e8871e; margin-bottom:3px;">📅 考试 / 事项</div>${evList}</div>` : ''}
+        ${evList ? `<div style="margin-top:10px;"><div style="font-size:12px; font-weight:700; color:#e8871e; margin-bottom:3px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-calendar"></use></svg> 考试 / 事项</div>${evList}</div>` : ''}
       </div>`;
   };
   body.innerHTML = tts.map(renderTT).join('');
@@ -4835,7 +4328,7 @@ function showUpdateDialog(remote) {
   dialog.style.cssText = 'background:#fff;border-radius:16px;padding:24px;max-width:360px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,0.2);';
   const logHtml = (remote.updateLog || '').split('\n').map(l => `<li>${escapeHtml(l)}</li>`).join('');
   dialog.innerHTML = `
-    <h3 style="margin:0 0 12px;color:#4f2e7e;font-size:18px;">🎉 发现新版本 v${remote.version}</h3>
+    <h3 style="margin:0 0 12px;color:#4f2e7e;font-size:18px;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-history"></use></svg> 发现新版本 v${remote.version}</h3>
     <p style="color:#7f8c8d;font-size:13px;margin:0 0 14px;">当前版本 v${APP_VERSION}</p>
     <div style="background:#f5f7fa;border-radius:10px;padding:12px;margin-bottom:18px;max-height:160px;overflow-y:auto;">
       <div style="font-size:12px;color:#95a5a6;margin-bottom:6px;">更新内容：</div>
@@ -4843,7 +4336,7 @@ function showUpdateDialog(remote) {
     </div>
     <div style="display:flex;gap:10px;">
       <button id="updLater" style="flex:1;padding:11px;border:1px solid #e0e0e0;background:#fff;border-radius:10px;font-size:14px;color:#7f8c8d;cursor:pointer;">稍后</button>
-      <button id="updNow" style="flex:1.2;padding:11px;border:none;background:linear-gradient(135deg,#5a6fd6,#6a4f9e);color:#fff;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;">立即更新</button>
+      <button id="updNow" style="flex:1.2;padding:11px;border:none;background:#25694f;color:#fff;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;">立即更新</button>
     </div>
   `;
   overlay.appendChild(dialog);
@@ -4866,7 +4359,7 @@ async function applyWebUpdate() {
   try {
     if (window.caches) {
       const keys = await caches.keys();
-      await Promise.all(keys.map(k => caches.delete(k)));
+      await Promise.all(keys.filter(k => /^calendar-(?:planner-)?v\d+$/.test(k)).map(k => caches.delete(k)));
     }
     if (navigator.serviceWorker && navigator.serviceWorker.controller) {
       const reg = await navigator.serviceWorker.getRegistration();
@@ -4878,8 +4371,8 @@ async function applyWebUpdate() {
 
 // 手动检查更新（更新日志弹窗按钮）：发现新版本直接自动更新
 async function manualCheckUpdate(btn) {
-  const oldText = btn.textContent;
-  btn.disabled = true; btn.textContent = '⏳ 检查中…';
+  const oldLabel = btn.textContent.trim();
+  btn.disabled = true; btn.textContent = '检查中…';
   try {
     const res = await fetch(VERSION_CHECK_URL + '?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -4887,15 +4380,15 @@ async function manualCheckUpdate(btn) {
     const hasNew = remote.versionCode > APP_VERSION_CODE ||
                    (remote.version && compareVersion(remote.version, APP_VERSION) > 0);
     if (hasNew) {
-      btn.textContent = '⬇️ 发现新版本 v' + remote.version + '，正在更新…';
+      btn.textContent = '发现新版本 v' + remote.version + '，正在更新…';
       applyWebUpdate();
       return;
     }
-    showToast('✅ 已是最新版本 v' + APP_VERSION);
+    showToast('已是最新版本 v' + APP_VERSION);
   } catch (e) {
-    showToast('⚠️ 检查失败，请检查网络');
+    showToast('检查失败，请检查网络');
   }
-  btn.disabled = false; btn.textContent = oldText;
+  btn.disabled = false; setIconLabel(btn, 'refresh', oldLabel);
 }
 
 async function checkForUpdate() {
@@ -4927,14 +4420,6 @@ if ('serviceWorker' in navigator) {
         });
       });
     }).catch(() => {});
-  });
-  // 清理过期缓存（只保留当前版本的 cache，名字与 sw.js 中 CACHE 保持一致规则 calendar-v + versionCode）
-  navigator.serviceWorker.getRegistrations().then(regs => {
-    regs.forEach(r => {
-      if (r.active && r.active.scriptURL.endsWith('sw.js')) {
-        caches.keys().then(keys => keys.forEach(k => { if (k !== 'calendar-v' + APP_VERSION_CODE) caches.delete(k); }));
-      }
-    });
   });
 }
 </script>

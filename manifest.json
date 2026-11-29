@@ -1,14 +1,15 @@
 {
-  "name": "我的日历 & 课表",
-  "short_name": "日历课表",
+  "name": "日序 · 校园日历与课表",
+  "short_name": "日序",
   "description": "CUHK 日历 & 课表提醒",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f5f7fa",
-  "theme_color": "#4f8ef7",
+  "background_color": "#f6f7f2",
+  "theme_color": "#25694f",
   "icons": [
+    { "src": "./brand.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
