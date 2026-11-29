@@ -133,79 +133,93 @@
 
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
-    <h3 id="modalTitle">新增事项</h3>
-    <div class="form-group">
-      <label>标题</label>
-      <input type="text" id="eventTitle" placeholder="例如：CSC 1001-L02 / CSC考试">
+    <header class="modal-head">
+      <h3 id="modalTitle">新增事项</h3>
+      <button type="button" class="modal-close" id="modalCloseBtn">关闭</button>
+    </header>
+    <div class="modal-body">
+      <section class="form-section">
+        <h4>内容</h4>
+        <div class="form-group">
+          <label>标题</label>
+          <input type="text" id="eventTitle" placeholder="例如：CSC 1001 期中">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>类型</label>
+            <select id="eventType">
+              <option value="course">课程（每周重复）</option>
+              <option value="exam">考试</option>
+              <option value="event">事项</option>
+              <option value="deadline">截止</option>
+            </select>
+          </div>
+          <div class="form-group" id="weekdayGroup">
+            <label>星期</label>
+            <select id="eventWeekday">
+              <option value="1">周一</option>
+              <option value="2">周二</option>
+              <option value="3">周三</option>
+              <option value="4">周四</option>
+              <option value="5">周五</option>
+              <option value="6">周六</option>
+              <option value="0">周日</option>
+            </select>
+          </div>
+        </div>
+      </section>
+      <section class="form-section">
+        <h4>时间</h4>
+        <div class="form-group" id="dateGroup">
+          <label>日期</label>
+          <input type="date" id="eventDate">
+        </div>
+        <div class="form-group" id="allDayGroup">
+          <label class="check-line"><input type="checkbox" id="eventAllDay"> 全天</label>
+        </div>
+        <div class="form-row" id="timeRow">
+          <div class="form-group">
+            <label>开始</label>
+            <input type="time" id="eventStart">
+          </div>
+          <div class="form-group">
+            <label>结束</label>
+            <input type="time" id="eventEnd">
+          </div>
+        </div>
+        <div class="form-group" id="remindGroup">
+          <label>提前提醒</label>
+          <select id="eventRemind">
+            <option value="0">不提醒</option>
+            <option value="5">5 分钟</option>
+            <option value="15">15 分钟</option>
+            <option value="30">30 分钟</option>
+            <option value="60">1 小时</option>
+            <option value="1440">1 天</option>
+          </select>
+        </div>
+      </section>
+      <section class="form-section">
+        <h4>补充</h4>
+        <div class="form-group" id="notesGroup">
+          <label>备注</label>
+          <textarea id="eventNotes" rows="3" placeholder="选填"></textarea>
+        </div>
+        <div class="form-group">
+          <label>地点</label>
+          <input type="text" id="eventLocation" placeholder="Teaching B 103">
+        </div>
+        <div class="form-group" id="urlGroup">
+          <label>课件链接</label>
+          <input type="text" id="eventUrl" placeholder="https://">
+        </div>
+        <div class="reminder-status" id="reminderStatus">浏览器通知未开启</div>
+      </section>
     </div>
-    <div class="form-row">
-      <div class="form-group">
-        <label>类型</label>
-        <select id="eventType">
-          <option value="course">课程（每周重复）</option>
-          <option value="exam">考试</option>
-          <option value="event">事项</option>
-          <option value="deadline">截止</option>
-        </select>
-      </div>
-      <div class="form-group" id="weekdayGroup">
-        <label>星期</label>
-        <select id="eventWeekday">
-          <option value="1">周一</option>
-          <option value="2">周二</option>
-          <option value="3">周三</option>
-          <option value="4">周四</option>
-          <option value="5">周五</option>
-          <option value="6">周六</option>
-          <option value="0">周日</option>
-        </select>
-      </div>
-    </div>
-    <div class="form-group" id="dateGroup">
-      <label>日期</label>
-      <input type="date" id="eventDate">
-    </div>
-    <div class="form-group" id="allDayGroup">
-      <label class="check-line"><input type="checkbox" id="eventAllDay"> 全天</label>
-    </div>
-    <div class="form-row" id="timeRow">
-      <div class="form-group">
-        <label>开始时间</label>
-        <input type="time" id="eventStart">
-      </div>
-      <div class="form-group">
-        <label>结束时间</label>
-        <input type="time" id="eventEnd">
-      </div>
-    </div>
-    <div class="form-group" id="notesGroup">
-      <label>备注</label>
-      <textarea id="eventNotes" rows="3" placeholder="选填"></textarea>
-    </div>
-    <div class="form-group">
-      <label>地点</label>
-      <input type="text" id="eventLocation" placeholder="Teaching B 103">
-    </div>
-    <div class="form-group" id="urlGroup">
-      <label>课件链接（URL）</label>
-      <input type="text" id="eventUrl" placeholder="https://...（可选）">
-    </div>
-    <div class="form-group" id="remindGroup">
-      <label>提前提醒</label>
-      <select id="eventRemind">
-        <option value="0">不提醒</option>
-        <option value="5">5 分钟</option>
-        <option value="15">15 分钟</option>
-        <option value="30">30 分钟</option>
-        <option value="60">1 小时</option>
-        <option value="1440">1 天</option>
-      </select>
-    </div>
-    <div class="reminder-status" id="reminderStatus">浏览器通知未开启</div>
-    <div class="modal-actions">
-      <button class="btn" id="cancelBtn">取消</button>
-      <button class="btn btn-primary" id="saveBtn">保存</button>
-    </div>
+    <footer class="modal-actions">
+      <button type="button" class="btn" id="cancelBtn">取消</button>
+      <button type="button" class="btn btn-primary" id="saveBtn">保存</button>
+    </footer>
   </div>
 </div>
 
@@ -215,19 +229,29 @@
 <!-- 退课弹窗 -->
 <div class="modal-overlay" id="dropOverlay">
   <div class="modal">
-    <h3>退课</h3>
-    <div class="drop-list" id="dropList"></div>
-    <div class="modal-actions">
-      <button class="btn" id="dropCancelBtn">取消</button>
-      <button class="btn btn-danger" id="dropConfirmBtn">退掉选中</button>
+    <header class="modal-head">
+      <h3>退课</h3>
+      <button type="button" class="modal-close" id="dropCloseBtn">关闭</button>
+    </header>
+    <div class="modal-body">
+      <p class="modal-lead">勾选要退掉的课。退掉后，每周的这一节都会去掉。</p>
+      <div class="drop-list" id="dropList"></div>
     </div>
+    <footer class="modal-actions">
+      <button type="button" class="btn" id="dropCancelBtn">取消</button>
+      <button type="button" class="btn btn-danger" id="dropConfirmBtn">退掉选中</button>
+    </footer>
   </div>
 </div>
 
 <!-- 加课弹窗 -->
 <div class="modal-overlay" id="addCourseOverlay">
   <div class="modal">
-    <h3>新增课程</h3>
+    <header class="modal-head">
+      <h3>新增课程</h3>
+      <button type="button" class="modal-close" id="addCourseCloseBtn">关闭</button>
+    </header>
+    <div class="modal-body">
     <div class="form-group">
       <label>课程名称</label>
       <input type="text" id="newCourseName" placeholder="例如：CSC 1001-L02">
@@ -275,41 +299,48 @@
       <label>备注</label>
       <textarea id="newCourseNotes" rows="2" placeholder="选填"></textarea>
     </div>
-    <div class="modal-actions">
-      <button class="btn" id="addCourseCancelBtn">取消</button>
-      <button class="btn btn-primary" id="addCourseSaveBtn">添加</button>
     </div>
+    <footer class="modal-actions">
+      <button type="button" class="btn" id="addCourseCancelBtn">取消</button>
+      <button type="button" class="btn btn-primary" id="addCourseSaveBtn">添加</button>
+    </footer>
   </div>
 </div>
 
 <!-- 课件文件管理弹窗 -->
 <div class="modal-overlay" id="fileOverlay">
-  <div class="modal" style="max-width:520px;">
-    <h3 id="fileSheetTitle">课件</h3>
-    <div class="file-list" id="fileList"></div>
-    <button class="btn-file-add" id="fileAddBtn">＋ 添加课件文件（可多选）</button>
-    <input type="file" id="filePickInput" multiple style="display:none"
-           accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.csv,.txt,.md,.zip,.rar,.7z,image/*,audio/*,video/*">
-    <div class="storage-info" id="storageInfo"></div>
-    <div class="cloud-bar" id="cloudBar"></div>
-    <div class="modal-actions">
-      <button class="btn btn-primary" id="fileCloseBtn">关闭</button>
+  <div class="modal modal-wide">
+    <header class="modal-head">
+      <h3 id="fileSheetTitle">课件</h3>
+      <button type="button" class="modal-close" id="fileCloseBtn">关闭</button>
+    </header>
+    <div class="modal-body">
+      <div class="file-list" id="fileList"></div>
+      <button type="button" class="btn-file-add" id="fileAddBtn">添加课件文件（可多选）</button>
+      <input type="file" id="filePickInput" multiple style="display:none"
+             accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.csv,.txt,.md,.zip,.rar,.7z,image/*,audio/*,video/*">
+      <div class="storage-info" id="storageInfo"></div>
+      <div class="cloud-bar" id="cloudBar"></div>
     </div>
   </div>
 </div>
 
 <!-- 更新日志弹窗 -->
 <div class="modal-overlay" id="changelogOverlay">
-  <div class="modal">
-    <h3>更新日志</h3>
-    <div class="changelog-list" id="changelogList"></div>
-    <div class="account-bar" id="accountBar"></div>
-    <div class="modal-actions">
-      <button class="btn btn-update" id="checkUpdateBtn">检查更新</button>
-      <button class="btn" id="msgBoardBtn2" style="display:none;">留言板</button>
-      <button class="btn" id="logoutBtn" style="display:none;">退出登录</button>
-      <button class="btn btn-primary" id="changelogCloseBtn">关闭</button>
+  <div class="modal modal-wide">
+    <header class="modal-head">
+      <h3>更新日志</h3>
+      <button type="button" class="modal-close" id="changelogCloseBtn">关闭</button>
+    </header>
+    <div class="modal-body">
+      <div class="changelog-list" id="changelogList"></div>
+      <div class="account-bar" id="accountBar"></div>
     </div>
+    <footer class="modal-actions">
+      <button type="button" class="btn" id="checkUpdateBtn">检查更新</button>
+      <button type="button" class="btn" id="msgBoardBtn2" style="display:none;">留言板</button>
+      <button type="button" class="btn btn-danger" id="logoutBtn" style="display:none;">退出登录</button>
+    </footer>
   </div>
 </div>
 

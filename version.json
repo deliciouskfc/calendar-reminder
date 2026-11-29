@@ -1,7 +1,7 @@
 {
-  "version": "2.13.0",
-  "versionCode": 57,
+  "version": "2.14.0",
+  "versionCode": 58,
   "downloadUrl": "https://deliciouskfc.github.io/calendar-reminder/app-release-signed.apk",
-  "updateLog": "日程支持备注、全天和截止；桌面与手机共用一套脚本；界面改为更疏朗的排版。旧课表不用迁移。",
+  "updateLog": "能点的日期和不能点的日期分得更开。弹窗统一成标题、表单和按钮，手机上从底部弹出。",
   "forceUpdate": false
 }

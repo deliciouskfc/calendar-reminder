@@ -2,11 +2,13 @@
 
 > 目的：记录本项目所有实现方式。新会话先读本文件，避免重复探索代码。
 > **每次改完代码必须顺手更新本文件**（变更点 + 版本号）。
-> 最后更新：**v2.13.0**（共用脚本、日程备注 / 全天 / 截止、界面重排）。
+> 最后更新：**v2.14.0**（可点日期和弹窗）。
 > 下文「旧行号」来自拆分前的单文件页面，v2.13.0 起以文件名为准，不要再按 mobile.html 的旧行号改代码。
 
 ## 零、当前结构（v2.13.0）
-- 版本：`2.13.0` / versionCode `57` / `sw.js` 缓存名 `calendar-v57`。三处必须一起改：`js/app.js` 的 `APP_VERSION` 与 `APP_VERSION_CODE`、`version.json`、`sw.js` 的 `CACHE`。
+- 版本：`2.14.0` / versionCode `58` / `sw.js` 缓存名 `calendar-v58`。三处必须一起改：`js/app.js` 的 `APP_VERSION` 与 `APP_VERSION_CODE`、`version.json`、`sw.js` 的 `CACHE`。
+- 月历格子：`renderCalendar()` 给能点的日子加 `is-open`（今天和以后），给过去的日子和上下月溢出格子加 `is-closed`。样式在 `css/theme.css` 末尾的 `#daysGrid .day`。不能点的格子 `cursor: default`、约 0.38 透明度、没有 hover。
+- 弹窗：静态弹窗和脚本里临时创建的弹窗都用 `.modal-overlay.active` + `.modal` / `.modal-head` / `.modal-body` / `.modal-actions`。手机（`body.page-mobile`）从底部升起，桌面居中。主按钮 `.btn-primary`，取消是描边，删除是 `.btn-danger`。
 - 纯静态 PWA，GitHub Pages：https://deliciouskfc.github.io/calendar-reminder/
 - **两个入口，一套逻辑**
   - `index.html`：桌面。`<head>` 里一段内联脚本把 iOS / Android 转到 `mobile.html`（`sessionStorage.forceDesktop` 可留在桌面）
