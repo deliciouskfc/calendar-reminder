@@ -4,8 +4,8 @@
    数据形状与校验在 js/model.js（CalendarModel）。
    顶层 let/const 只在本文件可见，所以渲染、账户、提醒留在这里。
 ================================================================ */
-const APP_VERSION = '2.14.0';
-const APP_VERSION_CODE = 58;
+const APP_VERSION = '2.15.0';
+const APP_VERSION_CODE = 59;
 if (!window.CalendarModel) throw new Error('js/model.js 未加载');
 const Model = window.CalendarModel;
 const VERSION_CHECK_URL = './version.json';
@@ -42,6 +42,12 @@ let undoStack = [];
 
 // 更新日志
 const CHANGELOG = [
+  { version: 'v2.15.0', date: '2026-12-08', items: [
+    '全新 Neo-Swiss 建筑感极简视觉系统，支持浅色画廊与深色黑曜石双主题一键切换',
+    '重构月历与当日聚焦双栏布局：紧凑月份数字报头、大字号当日翻页卡与时长空档标签',
+    '周课表按课程学科自动配色，并新增今日实时红色时间线',
+    '重做登录页、开屏页与全套几何 SVG 图标及应用图标'
+  ]},
   { version: 'v2.14.0', date: '2026-11-29', items: [
     '月历上能点的日期和不能点的日期分开：过去的日子和上下月溢出的格子变淡，且没有悬停',
     '新增和编辑弹窗改成统一的标题、表单和按钮，手机上从底部弹出'
@@ -1142,7 +1148,7 @@ function updateReminderStatus() {
     statusEl.textContent = '浏览器通知已开启';
     statusEl.className = 'reminder-status enabled';
   } else if (Notification.permission !== 'denied') {
-    statusEl.innerHTML = '<a href="#" id="enableNotify" style="color:#25694f;text-decoration:none;font-weight:600;">点击开启浏览器通知</a>';
+    statusEl.innerHTML = '<a href="#" id="enableNotify" style="color:var(--signal);text-decoration:none;font-weight:600;">点击开启浏览器通知</a>';
     statusEl.className = 'reminder-status';
     document.getElementById('enableNotify').onclick = (e) => {
       e.preventDefault();
@@ -2546,7 +2552,7 @@ function showMsgList() {
       const preview = escapeHtml(String(c.last.content || '').slice(0, 40)) + (String(c.last.content || '').length > 40 ? '…' : '');
       return `
         <div class="msg-conv-item" data-uid="${c.peer.id}" style="display:flex; align-items:center; gap:10px; padding:12px; border:1px solid #eceef5; border-radius:12px; cursor:pointer; background:#fff;">
-          <div style="width:40px; height:40px; border-radius:50%; background:#25694f; color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;">${uiIcon(c.peer.email === currentUser.email ? 'shield' : 'user')}</div>
+          <div style="width:40px; height:40px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;">${uiIcon(c.peer.email === currentUser.email ? 'shield' : 'user')}</div>
           <div style="flex:1; min-width:0;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <span style="font-size:14px; font-weight:600; color:#2c3550; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(c.peer.email)}${c.peer.email === currentUser.email ? '（我）' : ''}</span>
@@ -2568,11 +2574,11 @@ function showMsgList() {
   // 底部操作按钮
   let footHtml = `<button id="msgRefreshBtn" style="padding:9px 14px; border:1px solid #dfe2eb; background:#fff; border-radius:10px; font-size:13px; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-refresh"></use></svg> 刷新</button>`;
   if (isAdminUser()) {
-    footHtml += `<button id="msgNewBtn" style="flex:1; padding:9px 14px; border:none; background:#25694f; color:#fff; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-mail"></use></svg> 写新留言</button>`;
+    footHtml += `<button id="msgNewBtn" style="flex:1; padding:9px 14px; border:none; background:var(--signal); color:#fff; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-mail"></use></svg> 写新留言</button>`;
     // 「清空全部」仅 22140（超级管理员）可见
     if (isSuperAdmin()) footHtml += `<button id="msgClearAllBtn" style="flex:1; padding:9px 14px; border:1px solid #f2c6c6; background:#fff5f5; color:#c0392b; border-radius:10px; font-size:13px; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-trash"></use></svg> 清空全部</button>`;
   } else {
-    footHtml += `<button id="msgNewBtn" style="flex:1; padding:9px 14px; border:none; background:#25694f; color:#fff; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-mail"></use></svg> 联系管理员</button>`;
+    footHtml += `<button id="msgNewBtn" style="flex:1; padding:9px 14px; border:none; background:var(--signal); color:#fff; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-mail"></use></svg> 联系管理员</button>`;
   }
   footer.innerHTML = footHtml;
   document.getElementById('msgRefreshBtn').onclick = async () => { await loadMessages(); showMsgList(); };
@@ -2608,7 +2614,7 @@ async function showMsgPicker() {
   if (users.length === 0) { listView.innerHTML = `<div style="text-align:center; color:#98a0b3; font-size:13px; padding:24px;">暂无可选收件人</div>`; return; }
   listView.innerHTML = `<div style="font-size:12px; color:#98a0b3; margin-bottom:2px;">共 ${users.length} 人</div>` + users.map(u => `
     <div class="msg-pick-item" data-uid="${u.id}" data-email="${escapeHtml(u.email || '')}" style="display:flex; align-items:center; gap:10px; padding:12px; border:1px solid #eceef5; border-radius:12px; cursor:pointer;">
-      <div style="width:36px; height:36px; border-radius:50%; background:#25694f; color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-user"></use></svg></div>
+      <div style="width:36px; height:36px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-user"></use></svg></div>
       <span style="font-size:14px; color:#2c3550; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(u.email || '')}</span>
     </div>`).join('');
   listView.querySelectorAll('.msg-pick-item').forEach(el => {
@@ -2639,7 +2645,7 @@ function showMsgThread() {
       const html = renderMsgBody(m, mine);
       return `
         <div style="display:flex; justify-content:${mine ? 'flex-end' : 'flex-start'};">
-          <div class="msg-bubble" data-id="${m.id}" style="max-width:78%; background:${mine ? '#25694f' : '#fff'}; color:${mine ? '#fff' : '#2c3550'}; padding:9px 12px; border-radius:14px; ${mine ? 'border-bottom-right-radius:4px;' : 'border-bottom-left-radius:4px; border:1px solid #eceef5;'} font-size:14px; line-height:1.55; word-break:break-word; box-shadow:0 1px 3px rgba(0,0,0,0.06); cursor:default;">
+          <div class="msg-bubble" data-id="${m.id}" style="max-width:78%; background:${mine ? 'var(--accent)' : 'var(--surface)'}; color:${mine ? 'var(--accent-ink)' : 'var(--ink)'}; padding:9px 12px; border-radius:14px; ${mine ? 'border-bottom-right-radius:4px;' : 'border-bottom-left-radius:4px; border:1px solid var(--line);'} font-size:14px; line-height:1.55; word-break:break-word; box-shadow:0 1px 3px rgba(0,0,0,0.06); cursor:default;">
             ${html}
             <div style="font-size:10.5px; margin-top:4px; opacity:0.8; text-align:right;">${fmtMsgTime(m.created_at)}${mine ? (m.is_read ? ' · <span style="color:#9dffc0; font-weight:600;">已读</span>' : ' · 未读') : ''}</div>
           </div>
@@ -2809,7 +2815,7 @@ function renderMsgBody(m, mine) {
   if (f) {
     const fs = f.size > 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.round(f.size / 1024) + ' KB';
     const dlLabel = isIOSDevice() ? '打开' : '下载';
-    const dlBtn = `<a href="${f.url}" target="_blank" rel="noopener" download="${escapeHtml(f.name)}" onclick="event.preventDefault(); downloadChatFile('${f.url}','${escapeHtml(f.name).replace(/'/g,"\\'")}'); return false;" style="display:inline-block; margin-top:4px; padding:4px 10px; background:${mine ? 'rgba(255,255,255,0.2)' : '#eef1fb'}; color:${mine ? '#fff' : '#25694f'}; border-radius:6px; font-size:12px; text-decoration:none;">${dlLabel}</a>`;
+    const dlBtn = `<a href="${f.url}" target="_blank" rel="noopener" download="${escapeHtml(f.name)}" onclick="event.preventDefault(); downloadChatFile('${f.url}','${escapeHtml(f.name).replace(/'/g,"\\'")}'); return false;" style="display:inline-block; margin-top:4px; padding:4px 10px; background:${mine ? 'rgba(255,255,255,0.2)' : 'var(--cobalt-soft)'}; color:${mine ? 'inherit' : 'var(--cobalt)'}; border-radius:6px; font-size:12px; text-decoration:none;">${dlLabel}</a>`;
     if (f.isImage) {
       return `<img src="${f.url}" style="max-width:100%; max-height:200px; border-radius:8px; display:block; margin-bottom:4px; cursor:pointer;" onclick="window.open('${f.url}','_blank')" /><div style="font-size:11px; opacity:0.7;">${escapeHtml(f.name)} · ${fs}</div>${dlBtn}`;
     }
@@ -3005,12 +3011,12 @@ async function showAdminUsersModal() {
     const isMe = u.id === currentUser.id;
     return `
       <div style="display:flex; align-items:center; gap:10px; padding:12px; border:1px solid #eceef5; border-radius:12px; margin-bottom:8px; flex-wrap:wrap;">
-        <div style="width:36px; height:36px; border-radius:50%; background:${isMe ? 'linear-gradient(135deg,#f6ad3c,#e8871e)' : '#25694f'}; color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;">${uiIcon(isMe ? 'shield' : 'user')}</div>
+        <div style="width:36px; height:36px; border-radius:50%; background:${isMe ? 'var(--signal)' : 'var(--accent)'}; color:${isMe ? '#fff' : 'var(--accent-ink)'}; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;">${uiIcon(isMe ? 'shield' : 'user')}</div>
         <div style="flex:1; min-width:140px;">
-          <div style="font-size:14px; font-weight:600; color:#2c3550; word-break:break-all;">${escapeHtml(u.email || '')}${isMe ? '（我）' : ''}</div>
-          <div style="font-size:11.5px; color:#98a0b3; margin-top:2px;">注册于 ${u.created_at ? new Date(u.created_at).toLocaleDateString('zh-CN') : '—'}</div>
+          <div style="font-size:14px; font-weight:600; color:var(--ink); word-break:break-all;">${escapeHtml(u.email || '')}${isMe ? '（我）' : ''}</div>
+          <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">注册于 ${u.created_at ? new Date(u.created_at).toLocaleDateString('zh-CN') : '—'}</div>
         </div>
-        <button class="au-msg" data-uid="${u.id}" data-email="${escapeHtml(u.email || '')}" style="padding:7px 12px; border:none; background:#25694f; color:#fff; border-radius:9px; font-size:12.5px; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-chat"></use></svg> 留言</button>
+        <button class="au-msg" data-uid="${u.id}" data-email="${escapeHtml(u.email || '')}" style="padding:7px 12px; border:none; background:var(--signal); color:#fff; border-radius:9px; font-size:12.5px; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-chat"></use></svg> 留言</button>
         <button class="au-tt" data-uid="${u.id}" data-email="${escapeHtml(u.email || '')}" style="padding:7px 12px; border:1px solid #dfe2eb; background:#fff; border-radius:9px; font-size:12.5px; cursor:pointer;"><svg class="ui-icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="#ui-book"></use></svg> 查看课表</button>
       </div>`;
   }).join('');
@@ -3112,7 +3118,7 @@ function showUpdateDialog(remote) {
     </div>
     <div style="display:flex;gap:10px;">
       <button id="updLater" style="flex:1;padding:11px;border:1px solid #e0e0e0;background:#fff;border-radius:10px;font-size:14px;color:#7f8c8d;cursor:pointer;">稍后</button>
-      <button id="updNow" style="flex:1.2;padding:11px;border:none;background:#25694f;color:#fff;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;">立即更新</button>
+      <button id="updNow" style="flex:1.2;padding:11px;border:none;background:var(--signal);color:#fff;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;">立即更新</button>
     </div>
   `;
   overlay.appendChild(dialog);

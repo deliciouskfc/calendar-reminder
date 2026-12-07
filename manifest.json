@@ -1,13 +1,13 @@
 {
-  "name": "日序 · 校园日历与课表",
+  "name": "日序 · CHRONO 校园日历与课表",
   "short_name": "日序",
   "description": "CUHK 日历 & 课表提醒",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f6f7f2",
-  "theme_color": "#25694f",
+  "background_color": "#f2f3f6",
+  "theme_color": "#0d1017",
   "icons": [
     { "src": "./brand.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     {

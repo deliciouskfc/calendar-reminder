@@ -1,7 +1,7 @@
 {
-  "version": "2.14.0",
-  "versionCode": 58,
+  "version": "2.15.0",
+  "versionCode": 59,
   "downloadUrl": "https://deliciouskfc.github.io/calendar-reminder/app-release-signed.apk",
-  "updateLog": "能点的日期和不能点的日期分得更开。弹窗统一成标题、表单和按钮，手机上从底部弹出。",
+  "updateLog": "全新 Neo-Swiss 极简建筑感视觉体系：支持浅色/深色双主题切换，重构月历与当日聚焦布局，周课表支持学科自动配色与实时时间线。",
   "forceUpdate": false
 }

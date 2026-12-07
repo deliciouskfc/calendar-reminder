@@ -1,6 +1,6 @@
 // Service Worker - 离线缓存
-const CACHE = 'calendar-planner-v59';
-const ASSETS = ['./', './index.html', './mobile.html', './calendar-core.js', './calendar-view.js', './week-view.js', './planner.css', './planner-secondary.css', './planner-entry.css', './entry-brand.js', './icons.js', './brand.svg', './campus-print.svg', './campus-panorama.svg', './notebook.svg', './manifest.json', './icon-192.png', './icon-512.png', './crest.png', './supabase-js.min.js', './css/app.css', './css/theme.css', './js/model.js', './js/app.js'];
+const CACHE = 'calendar-planner-v60';
+const ASSETS = ['./', './index.html', './mobile.html', './calendar-core.js', './calendar-view.js', './week-view.js', './planner.css', './planner-secondary.css', './planner-entry.css', './entry-brand.js', './icons.js', './brand.svg', './manifest.json', './icon-192.png', './icon-512.png', './crest.png', './supabase-js.min.js', './js/model.js', './js/app.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
