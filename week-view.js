@@ -64,7 +64,7 @@ function renderSchedule() {
 
   const first = dates[0], last = dates[6];
   document.getElementById('weekLabel').textContent =
-    `${pad(first.getMonth()+1)}/${pad(first.getDate())} — ${pad(last.getMonth()+1)}/${pad(last.getDate())}`;
+    `${first.getMonth()+1}月${first.getDate()}日 – ${last.getMonth()+1}月${last.getDate()}日`;
 
   const grid = document.getElementById('ttGrid');
   grid.innerHTML = '';
@@ -112,7 +112,7 @@ function renderSchedule() {
   timeHeader.style.gridRow = '1';
   timeHeader.style.height = HEADER_H + 'px';
   timeHeader.style.gridColumn = '1';
-  timeHeader.textContent = 'TIME';
+  timeHeader.textContent = '时段';
   grid.appendChild(timeHeader);
 
   const headerCols = [];

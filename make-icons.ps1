@@ -5,7 +5,7 @@ Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @"
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-public static class ChronoIcon {
+public static class WarmIcon {
   public static GraphicsPath Rounded(float x, float y, float w, float h, float r) {
     GraphicsPath p = new GraphicsPath();
     float d = r * 2;
@@ -26,32 +26,42 @@ $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
 
 $s = $Size / 40.0
 
-# Obsidian background
-$bgBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 13, 16, 23))
-$bgPath = [ChronoIcon]::Rounded(0, 0, $Size, $Size, 10 * $s)
-$g.FillPath($bgBrush, $bgPath)
+# Warm sunset apricot-terracotta gradient squircle
+$p1 = New-Object System.Drawing.PointF([float](4 * $s), [float](2 * $s))
+$p2 = New-Object System.Drawing.PointF([float](36 * $s), [float](38 * $s))
+$c1 = [System.Drawing.Color]::FromArgb(255, 240, 139, 103)
+$c2 = [System.Drawing.Color]::FromArgb(255, 217, 95, 67)
+$bgBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush($p1, $p2, $c1, $c2)
+$g.FillPath($bgBrush, [WarmIcon]::Rounded(0, 0, $Size, $Size, 12 * $s))
 
-# Outer hairline grid frame
-$framePen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(58, 244, 245, 248), (1.25 * $s))
-$framePath = [ChronoIcon]::Rounded(7.5 * $s, 7.5 * $s, 25 * $s, 25 * $s, 4.5 * $s)
-$g.DrawPath($framePen, $framePath)
+# Rounded cream calendar card
+$cardBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 255, 253, 249))
+$g.FillPath($cardBrush, [WarmIcon]::Rounded(8 * $s, 10 * $s, 24 * $s, 22 * $s, 6 * $s))
 
-# Center crosshairs
-$g.DrawLine($framePen, 20 * $s, 7.5 * $s, 20 * $s, 32.5 * $s)
-$g.DrawLine($framePen, 7.5 * $s, 20 * $s, 32.5 * $s, 20 * $s)
+# Two warm calendar binder pins
+$pinPen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(255, 255, 253, 249), (2.4 * $s))
+$pinPen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
+$pinPen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
+$g.DrawLine($pinPen, 14 * $s, 7.5 * $s, 14 * $s, 12 * $s)
+$g.DrawLine($pinPen, 26 * $s, 7.5 * $s, 26 * $s, 12 * $s)
 
-# Three architectural blocks
-$b1 = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 244, 245, 248))
-$b2 = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(88, 244, 245, 248))
-$b3 = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(174, 244, 245, 248))
-$g.FillPath($b1, [ChronoIcon]::Rounded(10.5 * $s, 10.5 * $s, 7 * $s, 7 * $s, 1.6 * $s))
-$g.FillPath($b2, [ChronoIcon]::Rounded(10.5 * $s, 22.5 * $s, 7 * $s, 7 * $s, 1.6 * $s))
-$g.FillPath($b3, [ChronoIcon]::Rounded(22.5 * $s, 22.5 * $s, 7 * $s, 7 * $s, 1.6 * $s))
+# Soft horizontal divider
+$divPen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(255, 244, 223, 212), (1.5 * $s))
+$g.DrawLine($divPen, 8 * $s, 16.5 * $s, 32 * $s, 16.5 * $s)
 
-# Signal Vermilion focal dot
-$dotBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 255, 68, 34))
-$r = 3.8 * $s
-$g.FillEllipse($dotBrush, (26 * $s - $r), (14 * $s - $r), $r * 2, $r * 2)
+# Warm dot grid inside calendar card
+$dotSoft = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 232, 201, 184))
+$dotCoral = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 224, 106, 75))
+$dotHoney = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 242, 184, 102))
+
+function DrawDot($brush, $cx, $cy, $rad) {
+  $g.FillEllipse($brush, ($cx - $rad) * $s, ($cy - $rad) * $s, ($rad * 2) * $s, ($rad * 2) * $s)
+}
+DrawDot $dotSoft 15 22 2.2
+DrawDot $dotSoft 20 22 2.2
+DrawDot $dotCoral 25 22 2.6
+DrawDot $dotSoft 15 27 2.2
+DrawDot $dotHoney 20 27 2.2
 
 $resolvedOut = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Out)
 $bmp.Save($resolvedOut, [System.Drawing.Imaging.ImageFormat]::Png)

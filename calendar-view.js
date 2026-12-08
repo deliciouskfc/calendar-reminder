@@ -2,10 +2,10 @@ function renderCalendar() {
   const year = currentView.getFullYear();
   const month = currentView.getMonth();
   const monthNames = ['一','二','三','四','五','六','七','八','九','十','十一','十二'];
-  const yearMonth = currentView.toLocaleDateString('en-US', { month: 'long' }).toUpperCase();
+  const yearMonth = currentView.toLocaleDateString('en-US', { month: 'long' });
   const monthNumEl = document.getElementById('monthNum');
   if (monthNumEl) monthNumEl.textContent = String(month + 1).padStart(2, '0');
-  document.getElementById('monthKicker').textContent = year + ' · ' + yearMonth;
+  document.getElementById('monthKicker').textContent = `${year}年 · ${yearMonth}`;
   document.getElementById('calendarTitle').textContent = monthNames[month] + '月';
   const reference = selectedDate && selectedDate.getFullYear() === year && selectedDate.getMonth() === month
     ? selectedDate : new Date(year, month, 1);
@@ -198,8 +198,8 @@ function renderEventsList() {
   if (hint || !entries.length) {
     const note = document.createElement('div');
     note.className = entries.length ? 'agenda-note' : 'agenda-note agenda-empty';
-    const text = [hint, !entries.length && '当天暂无日程安排'].filter(Boolean).join(' · ');
-    note.innerHTML = `${!entries.length ? `<span class="agenda-empty-mark">${uiIcon('clock')}</span>` : ''}<span>${escapeHtml(text)}</span>`;
+    const text = [hint, !entries.length && '当天暂时没有安排，享受轻松的一天吧'].filter(Boolean).join(' · ');
+    note.innerHTML = `${!entries.length ? `<span class="agenda-empty-mark">${uiIcon('sun')}</span>` : ''}<span>${escapeHtml(text)}</span>`;
     list.append(note);
   }
 

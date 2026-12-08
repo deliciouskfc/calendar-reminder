@@ -26,9 +26,9 @@ try {
 <link rel="preconnect" href="https://ygzgdtfkitymxhxuyrjt.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://ygzgdtfkitymxhxuyrjt.supabase.co">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0d1017">
+<meta name="theme-color" content="#faf5ee">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="日序">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.json">
@@ -38,7 +38,7 @@ try {
 <link rel="stylesheet" href="./planner-secondary.css">
 <link rel="stylesheet" href="./planner-entry.css">
 <script defer src="./entry-brand.js"></script>
-<title>日序 · CHRONO 校园日历与课表</title>
+<title>日序 · 校园日历与课表</title>
 </head>
 <body class="page-desktop">
 <script src="./icons.js"></script>
@@ -49,7 +49,7 @@ try {
   <div class="splash-content">
     <img id="splashCrest" src="./brand.svg" alt="应用图标" class="splash-crest">
     <h1 class="splash-title">日序</h1>
-    <p class="splash-sub" id="splashSub">CHRONO · CUHK-SHENZHEN 2026–27</p>
+    <p class="splash-sub" id="splashSub">CUHK-Shenzhen 2026–27</p>
   </div>
 </div>
 <!-- 独立兜底：即使主脚本报错，最多 6 秒也强制隐藏开屏 -->
@@ -69,7 +69,7 @@ try {
     <div class="app-wordmark">
       <img src="./brand.svg" class="brand-glyph" alt="">
       <h1>日序</h1>
-      <span class="app-descriptor">CHRONO</span>
+      <span class="app-descriptor">校园日程</span>
     </div>
     <nav class="view-tabs" aria-label="日历视图">
       <button type="button" class="view-tab active" data-view="calendar"><svg class="ui-icon" width="17" height="17" aria-hidden="true" focusable="false"><use href="#ui-calendar"></use></svg> 月历</button>
@@ -112,13 +112,13 @@ try {
         </div>
       </div>
       <div class="weekdays">
-        <div class="weekday weekend">日 SUN</div>
-        <div class="weekday">一 MON</div>
-        <div class="weekday">二 TUE</div>
-        <div class="weekday">三 WED</div>
-        <div class="weekday">四 THU</div>
-        <div class="weekday">五 FRI</div>
-        <div class="weekday weekend">六 SAT</div>
+        <div class="weekday weekend">周日</div>
+        <div class="weekday">周一</div>
+        <div class="weekday">周二</div>
+        <div class="weekday">周三</div>
+        <div class="weekday">周四</div>
+        <div class="weekday">周五</div>
+        <div class="weekday weekend">周六</div>
       </div>
       <div class="days" id="daysGrid"></div>
     </section>
@@ -129,7 +129,7 @@ try {
         <div class="agenda-top-copy">
           <div class="agenda-heading">
             <h2>当日安排</h2>
-            <span class="agenda-today-chip" id="agendaTodayChip">TODAY</span>
+            <span class="agenda-today-chip" id="agendaTodayChip">今天</span>
           </div>
           <div class="selected-date-label" id="selectedDateLabel"></div>
         </div>

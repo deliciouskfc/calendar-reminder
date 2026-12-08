@@ -1,21 +1,27 @@
 (() => {
   const THEME_KEY = 'calendar_theme';
   const stamp = '<img class="entry-stamp" src="./brand.svg" alt="">';
-  const dialArt = `<svg class="entry-dial-art" viewBox="0 0 280 280" fill="none" aria-hidden="true">
-    <circle cx="140" cy="140" r="118" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-    <circle cx="140" cy="140" r="88" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="4 6"/>
-    <circle cx="140" cy="140" r="52" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
-    <path d="M140 16V44M140 236V264M16 140H44M236 140H264" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M140 140L196 84" stroke="#FF4422" stroke-width="2" stroke-linecap="round"/>
-    <circle cx="196" cy="84" r="5" fill="#FF4422"/>
-    <circle cx="140" cy="140" r="4" fill="#F3F5F9"/>
+  const warmArt = `<svg class="entry-warm-art" viewBox="0 0 280 280" fill="none" aria-hidden="true">
+    <circle cx="170" cy="170" r="112" fill="rgba(255, 253, 249, 0.24)"/>
+    <circle cx="184" cy="184" r="76" fill="rgba(255, 253, 249, 0.28)"/>
+    <circle cx="196" cy="196" r="42" fill="rgba(242, 184, 102, 0.36)"/>
+    <path d="M98 188c18-32 54-52 94-52" stroke="rgba(255, 253, 249, 0.55)" stroke-width="2" stroke-linecap="round"/>
   </svg>`;
+
+  function timeGreeting() {
+    const h = new Date().getHours();
+    if (h < 6) return '夜深了，早点休息';
+    if (h < 11) return '早安';
+    if (h < 14) return '午安';
+    if (h < 18) return '下午好';
+    return '晚上好';
+  }
 
   function applyTheme(theme) {
     const resolved = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.dataset.theme = resolved;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = resolved === 'dark' ? '#0a0c11' : '#0d1017';
+    if (meta) meta.content = resolved === 'dark' ? '#181412' : '#faf5ee';
     const btn = document.getElementById('themeToggleBtn');
     if (btn) {
       const nextLabel = resolved === 'dark' ? '切换浅色模式' : '切换深色模式';
@@ -40,6 +46,8 @@
         applyTheme(next);
       });
     }
+    const desc = document.querySelector('.app-descriptor');
+    if (desc) desc.textContent = timeGreeting();
   }
 
   function enhanceCard(overlay) {
@@ -49,8 +57,9 @@
 
     const today = new Date();
     const dayNum = String(today.getDate()).padStart(2, '0');
-    const enMonth = today.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+    const monthDay = today.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long' });
     const weekday = today.toLocaleDateString('zh-CN', { weekday: 'long' });
+    const greet = timeGreeting();
 
     const shell = document.createElement('div');
     shell.className = 'entry-shell';
@@ -58,20 +67,21 @@
     const cover = document.createElement('aside');
     cover.className = 'entry-cover';
     cover.innerHTML = `
-      ${dialArt}
-      <div class="entry-wordmark">${stamp}<strong>日序</strong><span class="entry-tag">CHRONO</span></div>
+      ${warmArt}
+      <div class="entry-wordmark">${stamp}<strong>日序</strong><span class="entry-tag">校园日程</span></div>
       <div class="entry-hero">
         <div class="entry-day-display">
           <div class="entry-day-num">${dayNum}</div>
           <div class="entry-day-side">
-            <span class="entry-live-pill"><i></i>TODAY</span>
-            <time class="entry-date">${enMonth} ${today.getFullYear()}<br>${weekday}</time>
+            <span class="entry-live-pill"><i></i>${greet}</span>
+            <time class="entry-date">${monthDay}<br>${weekday}</time>
           </div>
         </div>
         <h1>校园日历与周课表</h1>
+        <p class="entry-wish">把课程、考试与生活小事，都安排得从容有序。</p>
       </div>
       <div class="entry-foot">
-        <span>CUHK-SHENZHEN 2026–27</span>
+        <span>CUHK-Shenzhen 2026–27</span>
         <span>·</span>
         <span>月历排期</span>
         <span>·</span>

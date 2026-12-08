@@ -4,8 +4,8 @@
    数据形状与校验在 js/model.js（CalendarModel）。
    顶层 let/const 只在本文件可见，所以渲染、账户、提醒留在这里。
 ================================================================ */
-const APP_VERSION = '2.15.0';
-const APP_VERSION_CODE = 59;
+const APP_VERSION = '2.15.1';
+const APP_VERSION_CODE = 60;
 if (!window.CalendarModel) throw new Error('js/model.js 未加载');
 const Model = window.CalendarModel;
 const VERSION_CHECK_URL = './version.json';
@@ -42,6 +42,10 @@ let undoStack = [];
 
 // 更新日志
 const CHANGELOG = [
+  { version: 'v2.15.1', date: '2026-12-08', items: [
+    '切换为暖阳亚麻与杏桃珊瑚温馨视觉风格，柔化圆角、卡片间距与柔和投影',
+    '浅色「晨光暖白」与深色「暖炉可可」双主题同步调优，新增时段问候语与柔彩学科课表'
+  ]},
   { version: 'v2.15.0', date: '2026-12-08', items: [
     '全新 Neo-Swiss 建筑感极简视觉系统，支持浅色画廊与深色黑曜石双主题一键切换',
     '重构月历与当日聚焦双栏布局：紧凑月份数字报头、大字号当日翻页卡与时长空档标签',

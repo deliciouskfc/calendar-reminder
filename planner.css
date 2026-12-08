@@ -1,105 +1,109 @@
 /* ================================================================
-   日序 CHRONO — Neo-Swiss Precision Studio Design System
-   Gallery Paper Light (default) + Obsidian Studio Dark
+   日序 — Warm Sunlit Linen & Apricot Cozy Design System
+   Sunlit Oat Cream (default) + Fireside Cocoa (dark)
    ================================================================ */
 :root {
   color-scheme: light;
-  --bg: #f2f3f6;
-  --bg-dot: rgba(13, 16, 23, 0.055);
-  --surface: #ffffff;
-  --surface-2: #f7f8fa;
-  --surface-hover: #eceef2;
-  --surface-glass: rgba(242, 243, 246, 0.84);
-  --ink: #0d1017;
-  --ink-2: #3b4252;
-  --muted: #6f7787;
-  --muted-2: #9ba3b4;
-  --line: #e2e5ec;
-  --line-strong: #cbd0dc;
+  --bg: #faf5ee;
+  --bg-glow-1: rgba(244, 186, 148, 0.24);
+  --bg-glow-2: rgba(249, 217, 168, 0.22);
+  --surface: #fffdf9;
+  --surface-2: #f6efe6;
+  --surface-hover: #efe5d8;
+  --surface-glass: rgba(250, 245, 238, 0.84);
 
-  --accent: #0d1017;
-  --accent-hover: #242a38;
-  --accent-ink: #ffffff;
+  --ink: #33261f;
+  --ink-2: #5f4e43;
+  --muted: #8e7b6e;
+  --muted-2: #bcaaa0;
+  --line: #efe6da;
+  --line-strong: #dfd2c2;
 
-  --signal: #e83e26;
-  --signal-hover: #cf311a;
-  --signal-soft: #fff0ed;
-  --signal-line: #f9c8bf;
+  --accent: #4c372c;
+  --accent-hover: #3b2a21;
+  --accent-ink: #fffdf9;
 
-  --cobalt: #2356f0;
-  --cobalt-soft: #edf2ff;
-  --cobalt-line: #c7d6fe;
+  --signal: #e06a4b;
+  --signal-hover: #cd5b3d;
+  --signal-soft: #fdeee8;
+  --signal-line: #f5cbbd;
 
-  --amber: #b86808;
-  --amber-soft: #fef6e7;
-  --amber-line: #f3d7a3;
+  --cobalt: #4b78bd;
+  --cobalt-soft: #eef4fc;
+  --cobalt-line: #cdddf5;
 
-  --emerald: #0b875d;
-  --emerald-soft: #eaf8f1;
-  --emerald-line: #b4e4cf;
+  --amber: #c77c1f;
+  --amber-soft: #fdf4e3;
+  --amber-line: #f2d9ad;
 
-  --violet: #6545f5;
-  --violet-soft: #f2efff;
-  --violet-line: #d4c9fe;
+  --emerald: #478a68;
+  --emerald-soft: #edf6f0;
+  --emerald-line: #c2e0cf;
 
-  --shadow-xs: 0 1px 2px rgba(13, 16, 23, 0.04);
-  --shadow-sm: 0 2px 10px rgba(13, 16, 23, 0.05);
-  --shadow-md: 0 14px 36px rgba(13, 16, 23, 0.12);
-  --shadow-lg: 0 24px 64px rgba(13, 16, 23, 0.18);
+  --violet: #8862b8;
+  --violet-soft: #f5effb;
+  --violet-line: #dcd0ee;
 
-  --sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', ui-monospace, Menlo, Consolas, monospace;
+  --shadow-xs: 0 2px 6px rgba(116, 78, 44, 0.05);
+  --shadow-sm: 0 6px 24px rgba(116, 78, 44, 0.065);
+  --shadow-md: 0 14px 38px rgba(102, 66, 36, 0.12);
+  --shadow-lg: 0 24px 64px rgba(84, 52, 28, 0.16);
 
-  --r-xs: 6px;
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 18px;
+  --sans: 'PingFang SC', 'Hiragino Sans GB', 'HarmonyOS Sans SC', 'Noto Sans SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --num: 'SF Pro Rounded', 'Plus Jakarta Sans', 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  --r-xs: 8px;
+  --r-sm: 13px;
+  --r-md: 16px;
+  --r-lg: 22px;
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0a0c11;
-  --bg-dot: rgba(255, 255, 255, 0.045);
-  --surface: #12151e;
-  --surface-2: #171b26;
-  --surface-hover: #1f2534;
-  --surface-glass: rgba(10, 12, 17, 0.84);
-  --ink: #f3f5f9;
-  --ink-2: #bcc4d4;
-  --muted: #7c8599;
-  --muted-2: #525a6c;
-  --line: #232837;
-  --line-strong: #32394d;
+  --bg: #181412;
+  --bg-glow-1: rgba(224, 122, 86, 0.12);
+  --bg-glow-2: rgba(214, 158, 92, 0.09);
+  --surface: #221c19;
+  --surface-2: #2a221e;
+  --surface-hover: #342a25;
+  --surface-glass: rgba(24, 20, 18, 0.85);
 
-  --accent: #f3f5f9;
-  --accent-hover: #dfe4ee;
-  --accent-ink: #0a0c11;
+  --ink: #f6efe7;
+  --ink-2: #cfc1b4;
+  --muted: #9e8d80;
+  --muted-2: #6d5f55;
+  --line: #342a24;
+  --line-strong: #473a32;
 
-  --signal: #ff5436;
-  --signal-hover: #ff6b52;
-  --signal-soft: rgba(255, 84, 54, 0.14);
-  --signal-line: rgba(255, 84, 54, 0.34);
+  --accent: #f3e8dc;
+  --accent-hover: #e5d6c6;
+  --accent-ink: #1e1815;
 
-  --cobalt: #5c8dff;
-  --cobalt-soft: rgba(92, 141, 255, 0.14);
-  --cobalt-line: rgba(92, 141, 255, 0.34);
+  --signal: #ef8263;
+  --signal-hover: #f59478;
+  --signal-soft: rgba(239, 130, 99, 0.16);
+  --signal-line: rgba(239, 130, 99, 0.36);
 
-  --amber: #f5a623;
-  --amber-soft: rgba(245, 166, 35, 0.14);
-  --amber-line: rgba(245, 166, 35, 0.32);
+  --cobalt: #7ea8ea;
+  --cobalt-soft: rgba(126, 168, 234, 0.15);
+  --cobalt-line: rgba(126, 168, 234, 0.34);
 
-  --emerald: #2ed39b;
-  --emerald-soft: rgba(46, 211, 155, 0.13);
-  --emerald-line: rgba(46, 211, 155, 0.3);
+  --amber: #f0b156;
+  --amber-soft: rgba(240, 177, 86, 0.15);
+  --amber-line: rgba(240, 177, 86, 0.34);
 
-  --violet: #a28bff;
-  --violet-soft: rgba(162, 139, 255, 0.14);
-  --violet-line: rgba(162, 139, 255, 0.32);
+  --emerald: #6ec498;
+  --emerald-soft: rgba(110, 196, 152, 0.14);
+  --emerald-line: rgba(110, 196, 152, 0.32);
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.32);
-  --shadow-md: 0 16px 42px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.65);
+  --violet: #b693e6;
+  --violet-soft: rgba(182, 147, 230, 0.15);
+  --violet-line: rgba(182, 147, 230, 0.32);
+
+  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 8px 26px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 16px 42px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.6);
 }
 
 *, *::before, *::after {
@@ -111,8 +115,10 @@ html, body {
   padding: 0;
   min-height: 100%;
   background-color: var(--bg);
-  background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-image:
+    radial-gradient(ellipse 68% 46% at 14% -6%, var(--bg-glow-1), transparent 62%),
+    radial-gradient(ellipse 58% 42% at 88% 4%, var(--bg-glow-2), transparent 60%);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -157,12 +163,12 @@ textarea:focus-visible,
 }
 
 /* ================================================================
-   App Shell & Sticky Glass Command Bar
+   App Shell & Soft Frosted Top Bar
    ================================================================ */
 .container {
-  max-width: 1460px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 clamp(18px, 3.2vw, 44px) 24px;
+  padding: 0 clamp(18px, 3.2vw, 44px) 28px;
 }
 
 .container > header {
@@ -172,12 +178,12 @@ textarea:focus-visible,
   display: flex;
   align-items: center;
   gap: clamp(12px, 2vw, 28px);
-  min-height: 68px;
+  min-height: 70px;
   margin: 0 calc(clamp(18px, 3.2vw, 44px) * -1) 20px;
   padding: 10px clamp(18px, 3.2vw, 44px);
   background: var(--surface-glass);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
   border-bottom: 1px solid var(--line);
 }
 
@@ -189,18 +195,18 @@ textarea:focus-visible,
 }
 
 .brand-glyph {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
   flex: none;
-  box-shadow: var(--shadow-xs);
+  box-shadow: 0 4px 12px rgba(224, 106, 75, 0.22);
 }
 
 .app-wordmark h1 {
   margin: 0;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   line-height: 1;
   color: var(--ink);
   white-space: nowrap;
@@ -209,28 +215,24 @@ textarea:focus-visible,
 .app-descriptor {
   display: inline-flex;
   align-items: center;
-  padding: 3px 7px;
-  border-radius: 5px;
-  background: var(--surface-hover);
-  border: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--signal-soft);
+  color: var(--signal);
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
   white-space: nowrap;
 }
 
-/* Segmented Switcher */
+/* Soft Pill Segmented Switcher */
 header .view-tabs {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 3px;
-  background: var(--surface-hover);
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface-2);
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: 999px;
   flex-shrink: 0;
 }
 
@@ -238,16 +240,16 @@ header .view-tabs {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
+  padding: 8px 16px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 999px;
   background: transparent;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.1;
   white-space: nowrap;
-  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .view-tab:hover {
@@ -255,16 +257,16 @@ header .view-tabs {
 }
 
 .view-tab.active {
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: var(--shadow-xs);
+  background: var(--surface);
+  color: var(--signal);
+  box-shadow: 0 2px 10px rgba(116, 78, 44, 0.1);
 }
 
-/* Header Action Cluster */
+/* Header Actions */
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   margin-left: auto;
   flex-wrap: nowrap;
 }
@@ -275,16 +277,16 @@ header .view-tabs {
   justify-content: center;
   gap: 6px;
   min-height: 36px;
-  padding: 7px 12px;
+  padding: 7px 14px;
   border: 1px solid var(--line);
-  border-radius: var(--r-sm);
+  border-radius: 999px;
   background: var(--surface);
   color: var(--ink-2);
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
-  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
 }
 
 .btn:hover {
@@ -294,7 +296,7 @@ header .view-tabs {
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .btn-ghost {
@@ -304,7 +306,7 @@ header .view-tabs {
 }
 
 .btn-ghost:hover {
-  background: var(--surface-hover);
+  background: var(--surface-2);
   border-color: transparent;
   color: var(--ink);
 }
@@ -318,23 +320,27 @@ header #todayBtn {
   background: var(--surface);
   border-color: var(--line-strong);
   color: var(--ink);
+  box-shadow: var(--shadow-xs);
 }
 
 header #todayBtn:hover {
-  border-color: var(--ink);
+  border-color: var(--signal-line);
+  color: var(--signal);
+  background: var(--signal-soft);
 }
 
 .btn-primary {
-  background: var(--signal);
-  border-color: var(--signal);
+  background: linear-gradient(135deg, #ea7c5b 0%, #dc6344 100%);
+  border-color: transparent;
   color: #ffffff;
-  box-shadow: 0 2px 10px rgba(232, 62, 38, 0.24);
+  box-shadow: 0 4px 14px rgba(224, 106, 75, 0.28);
 }
 
 .btn-primary:hover {
-  background: var(--signal-hover);
-  border-color: var(--signal-hover);
+  background: linear-gradient(135deg, #e16e4d 0%, #ce5537 100%);
+  border-color: transparent;
   color: #ffffff;
+  box-shadow: 0 6px 18px rgba(224, 106, 75, 0.34);
 }
 
 .btn-danger {
@@ -355,29 +361,28 @@ header #todayBtn:hover {
 
 #msgTopBadge {
   position: absolute;
-  top: -5px;
-  right: -5px;
+  top: -4px;
+  right: -4px;
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
   background: var(--signal);
   color: #ffffff;
-  font-family: var(--mono);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(232, 62, 38, 0.35);
+  box-shadow: 0 2px 6px rgba(224, 106, 75, 0.35);
 }
 
 /* ================================================================
-   Calendar View — Architectural 2-Column Split
+   Calendar View — Soft Warm 2-Column Layout
    ================================================================ */
 #calendarView {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 364px;
-  gap: 20px;
+  gap: 22px;
   align-items: start;
 }
 
@@ -392,33 +397,38 @@ header #todayBtn:hover {
 
 .calendar-section {
   overflow: hidden;
+  padding-bottom: 14px;
 }
 
-/* Integrated Editorial Calendar Masthead */
+/* Cozy Month Masthead */
 .calendar-masthead {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px 24px 18px;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  padding: 20px 24px 16px;
 }
 
 .masthead-left {
   display: flex;
-  align-items: flex-end;
-  gap: 16px;
+  align-items: center;
+  gap: 15px;
   min-width: 0;
 }
 
 .month-num {
-  font-family: var(--mono);
-  font-size: clamp(42px, 4.4vw, 56px);
-  font-weight: 800;
-  line-height: 0.88;
-  letter-spacing: -0.05em;
-  color: var(--ink);
+  display: grid;
+  place-items: center;
+  min-width: 56px;
+  height: 56px;
+  padding: 0 10px;
+  border-radius: 17px;
+  background: var(--signal-soft);
+  color: var(--signal);
+  font-family: var(--num);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
   user-select: none;
 }
@@ -431,12 +441,10 @@ header #todayBtn:hover {
 }
 
 .month-kicker {
-  font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.04em;
   color: var(--muted);
-  text-transform: uppercase;
 }
 
 .month-title-row {
@@ -448,21 +456,20 @@ header #todayBtn:hover {
 
 .month-title {
   margin: 0;
-  font-size: clamp(20px, 2vw, 24px);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  font-size: clamp(21px, 2vw, 25px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
   color: var(--ink);
 }
 
 .month-context {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+  gap: 5px;
+  padding: 4px 11px;
   border-radius: 999px;
   background: var(--surface-2);
-  border: 1px solid var(--line);
   color: var(--ink-2);
   font-size: 12px;
   font-weight: 600;
@@ -486,8 +493,8 @@ header #todayBtn:hover {
   align-items: center;
   gap: 12px;
   color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .month-legend span {
@@ -499,76 +506,72 @@ header #todayBtn:hover {
 
 .month-legend i {
   display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
 }
 
 .month-legend .leg-event i { background: var(--cobalt); }
 .month-legend .leg-exam i { background: var(--signal); }
 .month-legend .leg-deadline i { background: var(--amber); }
 
-/* Joined Precision Stepper */
+/* Soft Pill Stepper */
 .nav-buttons {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
-  background: var(--surface);
-  overflow: hidden;
+  gap: 5px;
 }
 
 .nav-btn {
   display: inline-grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  transition: background 0.14s ease, color 0.14s ease;
-}
-
-.nav-btn + .nav-btn {
-  border-left: 1px solid var(--line);
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
 
 .nav-btn:hover {
-  background: var(--surface-hover);
+  background: var(--signal-soft);
+  border-color: var(--signal-line);
+  color: var(--signal);
 }
 
 .nav-btn:active {
-  background: var(--line);
+  transform: scale(0.94);
 }
 
 /* Weekday Strip */
 .weekdays {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  border-bottom: 1px solid var(--line);
-  background: var(--surface-2);
+  gap: 7px;
+  padding: 6px 18px 8px;
 }
 
 .weekday {
-  padding: 9px 10px;
-  text-align: left;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--muted);
+  padding: 4px 0;
 }
 
 .weekday.weekend {
   color: var(--signal);
 }
 
-/* Month Days Grid */
+/* Pillowy Rounded Day Tiles */
 .days {
-  --cell-height: 94px;
+  --cell-height: 92px;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   grid-auto-rows: minmax(var(--cell-height), auto);
+  gap: 7px;
+  padding: 0 18px 6px;
 }
 
 .day {
@@ -580,24 +583,15 @@ header #todayBtn:hover {
   gap: 4px;
   min-width: 0;
   min-height: var(--cell-height);
-  padding: 8px 9px 7px;
-  border: 0;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  padding: 8px 8px 7px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
   background: var(--surface);
   color: var(--ink);
   text-align: left;
   user-select: none;
   overflow: hidden;
-  transition: background 0.12s ease, box-shadow 0.12s ease;
-}
-
-.day:nth-child(7n) {
-  border-right: 0;
-}
-
-.day:nth-last-child(-n + 7) {
-  border-bottom: 0;
+  transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
 }
 
 .day.is-open {
@@ -605,24 +599,30 @@ header #todayBtn:hover {
 }
 
 .day.is-open:hover {
+  background: #fffaf3;
+  border-color: var(--line-strong);
+  box-shadow: 0 5px 14px rgba(128, 86, 52, 0.08);
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] .day.is-open:hover {
   background: var(--surface-2);
 }
 
 .day.is-open:active {
-  background: var(--surface-hover);
+  transform: scale(0.98);
 }
 
-/* Distinct Closed / Past / Overflow Days */
+/* Gently Recessed Closed / Past / Overflow Days */
 .day.is-closed {
   cursor: default;
-  background-color: var(--surface-2);
-  background-image: radial-gradient(var(--line-strong) 0.75px, transparent 0.75px);
-  background-size: 10px 10px;
+  background: color-mix(in srgb, var(--surface-2) 65%, transparent);
+  border-color: transparent;
   color: var(--muted-2);
 }
 
 .day.is-closed .day-number {
-  opacity: 0.55;
+  opacity: 0.62;
   font-weight: 500;
 }
 
@@ -630,58 +630,42 @@ header #todayBtn:hover {
   display: none;
 }
 
-/* Special Period Subtle Architectural Washes (Open Days Only) */
+/* Warm Soft Period Washes (Open Days Only) */
 .day.is-open.holiday {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--signal-soft),
-    var(--signal-soft) 6px,
-    var(--surface) 6px,
-    var(--surface) 12px
-  );
+  background: var(--signal-soft);
+  border-color: var(--signal-line);
 }
 
 .day.is-open.exam {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--amber-soft),
-    var(--amber-soft) 6px,
-    var(--surface) 6px,
-    var(--surface) 12px
-  );
+  background: var(--amber-soft);
+  border-color: var(--amber-line);
 }
 
 .day.is-open.independent {
   background: var(--emerald-soft);
+  border-color: var(--emerald-line);
 }
 
 .day.is-open.makeup {
   background: var(--violet-soft);
+  border-color: var(--violet-line);
 }
 
-/* Today & Selected States (Unmistakably Distinct) */
-.day.is-open.today:not(.selected)::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2.5px;
-  background: var(--signal);
-}
-
+/* Warm Today & Cozy Selected States */
 .day.is-open.selected {
-  background: var(--surface-2);
-  box-shadow: inset 0 0 0 2px var(--ink);
+  background: var(--signal-soft);
+  border-color: var(--signal);
+  box-shadow: 0 0 0 1.5px var(--signal), 0 6px 16px rgba(224, 106, 75, 0.14);
   z-index: 2;
 }
 
 .day.is-open.selected:hover {
-  background: var(--surface-2);
+  background: var(--signal-soft);
+  transform: none;
 }
 
 .day:focus-visible {
-  outline-offset: -3px;
+  outline-offset: -2px;
   z-index: 3;
 }
 
@@ -693,34 +677,37 @@ header #todayBtn:hover {
   min-width: 26px;
   height: 26px;
   padding: 0 5px;
-  border-radius: 7px;
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 700;
+  border-radius: 50%;
+  font-family: var(--num);
+  font-size: 13.5px;
+  font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .day.is-open.today .day-number {
-  background: var(--signal);
+  background: linear-gradient(135deg, #ec7e5e 0%, #dc6344 100%);
   color: #ffffff;
-  border-radius: 999px;
-  box-shadow: 0 2px 8px rgba(232, 62, 38, 0.32);
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(224, 106, 75, 0.32);
 }
 
 .day-week-tag {
   position: absolute;
   top: 9px;
   right: 8px;
-  padding: 2px 5px;
-  border-radius: 4px;
-  background: var(--surface-hover);
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.1;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.day.is-open.selected .day-week-tag {
+  background: var(--surface);
+  color: var(--signal);
 }
 
 .day-events {
@@ -732,12 +719,11 @@ header #todayBtn:hover {
 
 .day-event-pill {
   display: block;
-  padding: 2px 6px;
-  border-radius: 4px;
-  border-left: 2.5px solid currentColor;
+  padding: 2px 7px;
+  border-radius: 6px;
   font-size: 10.5px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.38;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -753,9 +739,18 @@ header #todayBtn:hover {
   color: var(--signal);
 }
 
+.day.is-open.selected .pill-exam,
+.day.is-open.holiday .pill-exam {
+  background: var(--surface);
+}
+
 .pill-deadline {
   background: var(--amber-soft);
   color: var(--amber);
+}
+
+.day.is-open.exam .pill-deadline {
+  background: var(--surface);
 }
 
 .pill-course {
@@ -768,30 +763,28 @@ header #todayBtn:hover {
   display: inline-flex;
   align-self: flex-start;
   max-width: 100%;
-  padding: 1px 5px;
-  border-radius: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
   background: var(--surface);
-  border: 1px solid var(--signal-line);
   color: var(--signal) !important;
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .day.makeup .day-holiday-label {
-  border-color: var(--violet-line);
   color: var(--violet) !important;
 }
 
 /* ================================================================
-   Right Panel — Sticky Daily Focus Inspector
+   Right Panel — Cozy Sticky Daily Companion
    ================================================================ */
 .events-section {
   position: sticky;
-  top: 88px;
-  padding: 20px;
+  top: 90px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -808,23 +801,22 @@ header #todayBtn:hover {
 .agenda-hero-day {
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 13px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-family: var(--mono);
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--num);
+  font-size: 25px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   flex: none;
 }
 
 .agenda-hero-day.is-today {
-  background: var(--signal);
+  background: linear-gradient(135deg, #ee8262 0%, #dc6344 100%);
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(232, 62, 38, 0.28);
+  box-shadow: 0 6px 18px rgba(224, 106, 75, 0.28);
 }
 
 .agenda-top-copy {
@@ -841,22 +833,19 @@ header #todayBtn:hover {
 
 .agenda-heading h2 {
   margin: 0;
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: 16.5px;
+  font-weight: 700;
   color: var(--ink);
 }
 
 .agenda-today-chip {
   display: none;
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
   background: var(--signal-soft);
   color: var(--signal);
-  font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
 }
 
 .agenda-today-chip.visible {
@@ -865,7 +854,7 @@ header #todayBtn:hover {
 
 .selected-date-label {
   margin: 0;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.5;
   color: var(--muted);
   font-weight: 500;
@@ -874,23 +863,24 @@ header #todayBtn:hover {
 .jump-schedule-btn {
   display: none;
   width: 100%;
-  padding: 9px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   background: var(--surface-2);
-  color: var(--ink);
-  font-size: 12.5px;
-  font-weight: 700;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
   text-align: center;
-  transition: background 0.14s ease, border-color 0.14s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .jump-schedule-btn:hover {
-  background: var(--surface-hover);
-  border-color: var(--ink);
+  background: var(--signal-soft);
+  border-color: var(--signal-line);
+  color: var(--signal);
 }
 
-/* Telemetry Bento Strip */
+/* Warm Telemetry Bento Cards */
 .planner-insights {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
@@ -904,11 +894,11 @@ header #todayBtn:hover {
 
 .day-tally,
 .day-gaps {
-  border-radius: var(--r-sm);
-  padding: 12px 13px;
+  border-radius: 15px;
+  padding: 13px 14px;
   border: 1px solid var(--line);
   background: var(--surface-2);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -927,20 +917,20 @@ header #todayBtn:hover {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  padding: 9px 13px;
+  padding: 10px 14px;
 }
 
 .planner-insights:has(.day-gaps[open]) .day-tally strong {
-  font-size: 18px;
+  font-size: 19px;
   margin-bottom: 0;
 }
 
 .planner-insights strong {
   display: block;
   margin-bottom: 2px;
-  font-family: var(--mono);
-  font-size: 24px;
-  font-weight: 800;
+  font-family: var(--num);
+  font-size: 25px;
+  font-weight: 700;
   line-height: 1.05;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -971,7 +961,7 @@ header #todayBtn:hover {
   border-right: 1.75px solid currentColor;
   border-bottom: 1.75px solid currentColor;
   transform: rotate(45deg);
-  transition: transform 0.15s ease;
+  transition: transform 0.16s ease;
 }
 
 .day-gaps[open] summary::after {
@@ -981,16 +971,16 @@ header #todayBtn:hover {
 
 .gap-list {
   display: grid;
-  gap: 6px;
+  gap: 7px;
   margin-top: 10px;
-  padding-top: 9px;
+  padding-top: 10px;
   border-top: 1px solid var(--amber-line);
 }
 
 .gap-list small {
-  font-size: 10.5px;
-  line-height: 1.45;
-  opacity: 0.88;
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.9;
 }
 
 .gap-list button {
@@ -999,34 +989,38 @@ header #todayBtn:hover {
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border: 1px solid var(--amber-line);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--surface);
   color: var(--ink);
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--num);
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   text-align: left;
-  transition: background 0.12s ease, border-color 0.12s ease;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
 }
 
 .gap-list button:hover {
   border-color: var(--amber);
+  background: #fffcf5;
+}
+
+html[data-theme="dark"] .gap-list button:hover {
   background: var(--surface-2);
 }
 
 .gap-slot-dur {
-  padding: 1px 5px;
-  border-radius: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
   background: var(--amber-soft);
   color: var(--amber);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
 }
 
-/* Vertical Timeline Agenda Feed */
+/* Cozy Vertical Agenda Cards */
 .events-list {
   display: flex;
   flex-direction: column;
@@ -1038,27 +1032,32 @@ header #todayBtn:hover {
 
 .agenda-item {
   position: relative;
-  padding: 12px 13px 11px 15px;
+  padding: 13px 14px 12px 18px;
   border: 1px solid var(--line);
-  border-radius: var(--r-sm);
+  border-radius: 15px;
   background: var(--surface);
   overflow-wrap: anywhere;
-  transition: border-color 0.14s ease, background 0.14s ease;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
 .agenda-item:hover {
   border-color: var(--line-strong);
+  background: #fffaf4;
+  box-shadow: var(--shadow-xs);
+}
+
+html[data-theme="dark"] .agenda-item:hover {
   background: var(--surface-2);
 }
 
 .agenda-item::before {
   content: '';
   position: absolute;
-  left: 0;
-  top: 10px;
-  bottom: 10px;
-  width: 3.5px;
-  border-radius: 0 3px 3px 0;
+  left: 6px;
+  top: 13px;
+  bottom: 13px;
+  width: 4px;
+  border-radius: 999px;
   background: var(--cobalt);
 }
 
@@ -1072,22 +1071,22 @@ header #todayBtn:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--muted);
 }
 
 .agenda-meta time {
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--num);
+  font-size: 12px;
   font-weight: 700;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
 .agenda-meta span {
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: var(--surface-hover);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
   font-size: 10.5px;
   font-weight: 600;
   color: var(--ink-2);
@@ -1097,8 +1096,8 @@ header #todayBtn:hover {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
   background: var(--signal-soft);
   color: var(--signal);
   font-size: 10.5px;
@@ -1109,14 +1108,14 @@ header #todayBtn:hover {
   margin: 6px 0 3px;
   font-size: 14.5px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--ink);
 }
 
 .event-location {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   font-size: 12px;
   color: var(--muted);
   margin-top: 2px;
@@ -1125,46 +1124,46 @@ header #todayBtn:hover {
 .event-location .ui-icon {
   width: 13px;
   height: 13px;
-  opacity: 0.75;
+  color: var(--signal);
+  opacity: 0.78;
 }
 
 .agenda-item .event-notes {
-  margin-top: 6px;
-  padding: 6px 8px;
-  border-radius: 6px;
+  margin-top: 7px;
+  padding: 7px 10px;
+  border-radius: 10px;
   background: var(--surface-2);
-  border: 1px solid var(--line);
   white-space: pre-wrap;
   color: var(--ink-2);
   font-size: 12px;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .agenda-item small {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-top: 5px;
-  font-size: 11px;
+  margin-top: 6px;
+  font-size: 11.5px;
   color: var(--muted);
 }
 
 .event-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 9px;
+  gap: 7px;
+  margin-top: 10px;
 }
 
 .event-actions button {
-  padding: 4px 10px;
+  padding: 5px 12px;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
+  border-radius: 999px;
+  background: var(--surface-2);
   color: var(--ink-2);
   font-size: 11.5px;
   font-weight: 600;
-  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
 .event-actions button:hover {
@@ -1191,27 +1190,27 @@ header #todayBtn:hover {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 120px;
+  min-height: 132px;
   margin: 0;
-  padding: 20px 14px;
+  padding: 22px 16px;
   border: 1px dashed var(--line-strong);
-  border-radius: var(--r-sm);
+  border-radius: 16px;
   background: var(--surface-2);
   color: var(--muted);
   text-align: center;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.65;
 }
 
 .agenda-empty-mark {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--signal);
+  box-shadow: var(--shadow-xs);
 }
 
 .agenda-empty-mark .ui-icon {
@@ -1247,11 +1246,11 @@ header #todayBtn:hover {
     gap: 10px;
   }
   .brand-glyph {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
   }
   .app-wordmark h1 {
-    font-size: 17px;
+    font-size: 18px;
   }
   header .view-tabs {
     order: 3;
@@ -1268,7 +1267,7 @@ header #todayBtn:hover {
   }
   header .btn {
     min-height: 34px;
-    padding: 6px 10px;
+    padding: 6px 11px;
     font-size: 12.5px;
   }
   header #refreshPageBtn,
@@ -1288,36 +1287,43 @@ header #todayBtn:hover {
   }
   .events-section {
     position: static;
-    padding: 16px;
+    padding: 18px;
   }
   .events-list {
     max-height: none;
     overflow: visible;
   }
   .calendar-masthead {
-    padding: 14px 16px 12px;
-    align-items: center;
+    padding: 15px 16px 12px;
   }
   .month-num {
-    font-size: 36px;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    font-size: 21px;
   }
   .month-title {
     font-size: 19px;
   }
   .month-context {
     font-size: 11px;
-    padding: 3px 8px;
+    padding: 3px 9px;
+  }
+  .weekdays {
+    gap: 4px;
+    padding: 4px 10px 6px;
   }
   .weekday {
-    text-align: center;
-    padding: 7px 2px;
-    font-size: 10.5px;
+    font-size: 11px;
   }
   .days {
-    --cell-height: 60px;
+    --cell-height: 58px;
+    gap: 4px;
+    padding: 0 10px 2px;
   }
   .day {
-    padding: 5px 3px 4px;
+    padding: 5px 4px 4px;
+    border-radius: 11px;
     gap: 2px;
   }
   .day-number {
@@ -1329,16 +1335,16 @@ header #todayBtn:hover {
     top: 4px;
     right: 3px;
     font-size: 7.5px;
-    padding: 1px 3px;
+    padding: 1px 4px;
   }
   .day-event-pill {
     font-size: 9px;
-    padding: 1px 3px;
-    border-left-width: 2px;
+    padding: 1px 4px;
+    border-radius: 4px;
   }
   .day-holiday-label {
     font-size: 8px;
-    padding: 0 3px;
+    padding: 0 4px;
   }
 }
 
@@ -1357,7 +1363,7 @@ header #todayBtn:hover {
     gap: 4px;
   }
   header #todayBtn {
-    padding: 6px 8px;
+    padding: 6px 9px;
   }
 }
 
