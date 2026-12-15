@@ -2,9 +2,9 @@
   "schema": 1,
   "state": "active",
   "packageName": "com.calendar.app.rixu.release",
-  "versionCode": 83,
-  "versionName": "2.24.1",
-  "apk": "Rixu-Official-2.24.1.apk",
-  "sha256": "2977587aa1819c13c85f272b64dd2b5f8c839ed7aa72793024f45c678557932d",
+  "versionCode": 84,
+  "versionName": "2.25.0",
+  "apk": "Rixu-Official-2.25.0.apk",
+  "sha256": "7f42ef1d4454aa9b94c22959a9c3ae855b4f17e91f03d80c89563e7dd585bfed",
   "signerSha256": "2f8edcfa65f126c45d25bcd0b08549285080819da2e48cc68ec00d83487784a2"
 }
